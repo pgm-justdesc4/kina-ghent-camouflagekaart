@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <title>Geluid knop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+
+<body>
+  <h1>Geluid knop</h1>
+
+  <div class="info">
+    <p>LED: <span id="led-status">OFF</span></p>
+    <p>Sound: <span id="sound-status">OFF</span></p>
+  </div>
+
+  <audio id="audioPlayer" preload="auto">
+    <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/wav">
+  </audio>
+
+  <script>
+    const audio = document.getElementById('audioPlayer');
+    const ledStatus = document.getElementById('led-status');
+    const soundStatus = document.getElementById('sound-status');
+
+    let isPlaying = false;
+    let lastButtonTimestamp = 0;
+    let audioUnlocked = false;
+
+    function unlockAudio() {
+      if (!audioUnlocked) {
+        audio.play().then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audioUnlocked = true;
+        }).catch(() => { });
+      }
+    }
+
+    async function playSound() {
+      if (isPlaying) return;
+
+      try {
+        const res = await fetch('/play', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        await res.json();
+
+        audio.currentTime = 0;
+        const playPromise = audio.play();
+
+        if (playPromise !== undefined) {
+          await playPromise;
+          isPlaying = true;
+          ledStatus.textContent = 'ON';
+          soundStatus.textContent = 'ON';
+        }
+
+      } catch (err) {
+        ledStatus.textContent = 'OFF';
+        soundStatus.textContent = 'OFF';
+        await fetch('/stop', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+    }
+
+    audio.addEventListener('ended', async () => {
+      isPlaying = false;
+      ledStatus.textContent = 'OFF';
+      soundStatus.textContent = 'OFF';
+
+      await fetch('/stop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+    });
+
+    audio.addEventListener('error', () => {
+      isPlaying = false;
+      ledStatus.textContent = 'OFF';
+      soundStatus.textContent = 'OFF';
+    });
+
+    document.addEventListener('click', unlockAudio, { once: true });
+
+    setInterval(async () => {
+      if (isPlaying) return;
+
+      try {
+        const res = await fetch('/button_status');
+        const data = await res.json();
+
+        if (data.pressed && data.timestamp !== lastButtonTimestamp) {
+          lastButtonTimestamp = data.timestamp;
+          await playSound();
+        }
+      } catch (err) { }
+    }, 200);
+  </script>
+</body>
+
+</html>

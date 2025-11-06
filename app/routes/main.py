@@ -1,0 +1,70 @@
+from flask import Blueprint, render_template, jsonify, current_app
+from app.services.led import led_blink, led_off, led_state, set_button_callback, initialize_hardware
+import wave
+import time
+
+AUDIO_FILE = 'animal-sound.wav'
+
+bp = Blueprint('main', __name__)
+
+_app = None
+_last_button_press = 0 
+
+
+def get_audio_duration() -> float:
+    try:
+        audio_path = current_app.root_path + f'/static/audio/{AUDIO_FILE}'
+        with wave.open(audio_path, 'rb') as wav:
+            frames = wav.getnframes()
+            rate = wav.getframerate()
+            duration = frames / float(rate)
+            return duration
+    except Exception:
+        return 3.0
+
+
+def _on_button_press():
+    global _last_button_press
+    _last_button_press = time.time()
+    if _app:
+        with _app.app_context():
+            duration = get_audio_duration()
+            led_blink(duration)
+    else:
+        led_blink(3.0)
+
+
+def initialize_gpio():
+    global _app
+    _app = current_app._get_current_object()
+    initialize_hardware()
+    set_button_callback(_on_button_press)
+
+
+@bp.get('/')
+def index():
+    return render_template('index.html', state=led_state(), audio_file=AUDIO_FILE)
+
+
+@bp.get('/button_status')
+def button_status():
+    global _last_button_press
+    current_time = time.time()
+
+    # button pressed in last 0.5 seconds, notify browser
+    if current_time - _last_button_press < 0.5:
+        return jsonify(pressed=True, timestamp=_last_button_press)
+    return jsonify(pressed=False)
+
+
+@bp.post('/play')
+def play_sound():
+    duration = get_audio_duration()
+    led_blink(duration)
+    return jsonify(state='playing', duration=duration)
+
+
+@bp.post('/stop')
+def stop_sound():
+    led_off()
+    return jsonify(state='stopped')
