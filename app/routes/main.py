@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, jsonify, current_app
-from app.services.led import led_blink, led_off, led_state, set_button_callback, initialize_hardware
+from app.services.soundButton import play_with_duration, stop_playing, playing_state, set_button_callback, initialize_hardware
 import wave
 import time
 
@@ -29,9 +29,9 @@ def _on_button_press():
     if _app:
         with _app.app_context():
             duration = get_audio_duration()
-            led_blink(duration)
+            play_with_duration(duration)
     else:
-        led_blink(3.0)
+        play_with_duration(3.0)
 
 
 def initialize_gpio():
@@ -43,7 +43,7 @@ def initialize_gpio():
 
 @bp.get('/')
 def index():
-    return render_template('index.html', state=led_state(), audio_file=AUDIO_FILE)
+    return render_template('index.html', state=playing_state(), audio_file=AUDIO_FILE)
 
 
 @bp.get('/button_status')
@@ -60,11 +60,11 @@ def button_status():
 @bp.post('/play')
 def play_sound():
     duration = get_audio_duration()
-    led_blink(duration)
+    play_with_duration(duration)
     return jsonify(state='playing', duration=duration)
 
 
 @bp.post('/stop')
 def stop_sound():
-    led_off()
+    stop_playing()
     return jsonify(state='stopped')
