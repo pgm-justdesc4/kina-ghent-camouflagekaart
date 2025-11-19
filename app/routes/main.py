@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, jsonify, current_app
 from app.services.soundButton import play_with_duration, stop_playing, playing_state, set_button_callback, initialize_hardware
 from app.services.continentButtons import start_game, stop_game, game_state, initialize_makey
+from app import socketio
 import wave
 import time
 
@@ -27,6 +28,10 @@ def get_audio_duration() -> float:
 def _on_button_press():
     global _last_button_press
     _last_button_press = time.time()
+    
+    # Emit WebSocket event to all connected clients
+    socketio.emit('button_pressed', {'pressed': True, 'timestamp': _last_button_press})
+    
     if _app:
         with _app.app_context():
             duration = get_audio_duration()

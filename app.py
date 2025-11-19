@@ -1,4 +1,4 @@
-from app import create_app
+from app import create_app, socketio
 import os
 
 app = create_app()
@@ -6,4 +6,4 @@ app = create_app()
 if __name__ == '__main__':
     host = os.getenv('HOST', '0.0.0.0')
     port = int(os.getenv('PORT', '5000'))
-    app.run(host=host, port=port)
+    socketio.run(app, host=host, port=port, allow_unsafe_werkzeug=True)
