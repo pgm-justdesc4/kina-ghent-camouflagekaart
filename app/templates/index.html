@@ -3,18 +3,96 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Geluid knop</title>
+  <title>Makey Makey Game</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/static/app.css">
+  <style>
+    body {
+      text-align: center;
+      background-color: #f5f5f5;
+    }
+
+    h1 {
+      color: #4a90e2;
+      background-color: #e0f0ff;
+      padding: 20px 0;
+      margin: 0 0 20px 0;
+      font-size: 2em;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .info {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: #333;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .info p {
+      margin: 5px 0;
+    }
+
+    .info .on {
+      color: #4caf50;
+      font-weight: bold;
+    }
+
+    .photo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+      gap: 20px;
+    }
+
+    .photo-container img {
+      display: none;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .photo-container img.show {
+      display: block;
+    }
+
+    #timer {
+      font-size: 3em;
+      margin-top: 30px;
+      font-family: "Courier New", monospace;
+      color: #222;
+      background: #fff;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+
+    .game-info {
+      margin: 20px 0;
+      font-size: 1.2em;
+      color: #666;
+    }
+  </style>
 </head>
 
 <body>
-  <h1>Geluid knop</h1>
 
-  <div class="info">
-    <p>LED: <span id="led-status">OFF</span></p>
-    <p>Sound: <span id="sound-status">OFF</span></p>
+  <div class="game-info">
+    <strong>SPACE</strong> of <strong>PIJL OMHOOG</strong>
   </div>
+
+  <div class="photo-container">
+    <img id="photo1" src="{{ url_for('static', filename='images/download.jpg') }}" alt="Foto 1">
+    <img id="photo2" src="{{ url_for('static', filename='images/images.jpg') }}" alt="Foto 2">
+  </div>
+
+  <div id="timer">00:00</div>
 
   <audio id="audioPlayer" preload="auto">
     <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/wav">
@@ -22,9 +100,11 @@
 
   <script>
     const audio = document.getElementById('audioPlayer');
-    const ledStatus = document.getElementById('led-status');
     const soundStatus = document.getElementById('sound-status');
 
+    let keysPressed = {};
+    let timerInterval = null;
+    let gameActive = false;
     let isPlaying = false;
     let lastButtonTimestamp = 0;
     let audioUnlocked = false;
@@ -55,13 +135,13 @@
         if (playPromise !== undefined) {
           await playPromise;
           isPlaying = true;
-          ledStatus.textContent = 'ON';
           soundStatus.textContent = 'ON';
+          soundStatus.classList.add('on');
         }
 
       } catch (err) {
-        ledStatus.textContent = 'OFF';
         soundStatus.textContent = 'OFF';
+        soundStatus.classList.remove('on');
         await fetch('/stop', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' }
@@ -71,8 +151,8 @@
 
     audio.addEventListener('ended', async () => {
       isPlaying = false;
-      ledStatus.textContent = 'OFF';
       soundStatus.textContent = 'OFF';
+      soundStatus.classList.remove('on');
 
       await fetch('/stop', {
         method: 'POST',
@@ -82,12 +162,13 @@
 
     audio.addEventListener('error', () => {
       isPlaying = false;
-      ledStatus.textContent = 'OFF';
       soundStatus.textContent = 'OFF';
+      soundStatus.classList.remove('on');
     });
 
     document.addEventListener('click', unlockAudio, { once: true });
 
+    // Sound button polling
     setInterval(async () => {
       if (isPlaying) return;
 
@@ -101,6 +182,71 @@
         }
       } catch (err) { }
     }, 200);
+
+    // Makey Makey game logic
+    function startTimer(duration) {
+      clearInterval(timerInterval);
+      let timeLeft = duration;
+      const display = document.getElementById("timer");
+      display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          display.textContent = "00:00";
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function startGame(photoId) {
+      if (gameActive) return;
+      gameActive = true;
+
+      // Show photo
+      document.getElementById("photo1").classList.remove("show");
+      document.getElementById("photo2").classList.remove("show");
+      document.getElementById(photoId).classList.add("show");
+
+      // Start LEDs (white)
+      fetch('/makey/start', { method: 'POST' })
+        .then(r => r.json())
+        .then(data => console.log('Game started:', data));
+
+      // Start timer
+      startTimer(10);
+    }
+
+    function endGame() {
+      gameActive = false;
+
+      // Hide photos
+      document.getElementById("photo1").classList.remove("show");
+      document.getElementById("photo2").classList.remove("show");
+
+      // Stop LEDs (red)
+      fetch('/makey/stop', { method: 'POST' })
+        .then(r => r.json())
+        .then(data => console.log('Game stopped:', data));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (keysPressed[event.code]) return;
+      keysPressed[event.code] = true;
+
+      if (event.code === "Space") {
+        startGame("photo1");
+      } else if (event.code === "ArrowUp") {
+        startGame("photo2");
+      }
+    });
+
+    document.addEventListener("keyup", (event) => {
+      keysPressed[event.code] = false;
+    });
   </script>
 </body>
 

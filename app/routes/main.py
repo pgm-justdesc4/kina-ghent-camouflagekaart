@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, jsonify, current_app
 from app.services.soundButton import play_with_duration, stop_playing, playing_state, set_button_callback, initialize_hardware
+from app.services.continentButtons import start_game, stop_game, game_state, initialize_makey
 import wave
 import time
 
@@ -38,6 +39,7 @@ def initialize_gpio():
     global _app
     _app = current_app._get_current_object()
     initialize_hardware()
+    initialize_makey()
     set_button_callback(_on_button_press)
 
 
@@ -68,3 +70,15 @@ def play_sound():
 def stop_sound():
     stop_playing()
     return jsonify(state='stopped')
+
+
+@bp.post('/makey/start')
+def makey_start():
+    start_game()
+    return jsonify(state='active', game_state=game_state())
+
+
+@bp.post('/makey/stop')
+def makey_stop():
+    stop_game()
+    return jsonify(state='idle', game_state=game_state())

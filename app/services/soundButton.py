@@ -18,9 +18,12 @@ except ImportError:
 
 def _find_arduino_port():
     """Find the Arduino serial port automatically"""
-    ports = glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*')
+    ports = sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))
+    print(f"Available ports: {ports}")
     if ports:
+        print(f"Sound Button Arduino using: {ports[0]}")
         return ports[0]
+    print("No ports found for Sound Button Arduino!")
     return None
 
 
@@ -29,7 +32,7 @@ class ArduinoController:
         self.port = port or _find_arduino_port()
         self.baudrate = baudrate
         self.serial = None
-        self._is_playing = False  # Track if sound is playing
+        self._is_playing = False 
         self._button_callback: Callable[[], None] | None = None
         self._reader_thread = None
         self._running = False
@@ -37,11 +40,14 @@ class ArduinoController:
         if self.port and SERIAL_AVAILABLE:
             try:
                 self.serial = serial.Serial(self.port, self.baudrate, timeout=1)
-                time.sleep(2)  # Wait for Arduino to reset
+                time.sleep(2)
+                print(f"Sound Button Arduino connected on {self.port}")
                 self._start_reader()
             except Exception as e:
-                print(f"Failed to connect to Arduino: {e}")
+                print(f"Failed to connect to Sound Button Arduino on {self.port}: {e}")
                 self.serial = None
+        else:
+            print(f"Sound Button Arduino: No port or serial not available")
     
     def _start_reader(self):
         """Start background thread to read button presses from Arduino"""
@@ -55,7 +61,7 @@ class ArduinoController:
             try:
                 if self.serial.in_waiting > 0:
                     line = self.serial.readline().decode('utf-8').strip()
-                    if line == "BUTTON_PRESSED" and self._button_callback:
+                    if line == "BUTTON1_PRESSED" and self._button_callback:
                         self._button_callback()
             except Exception as e:
                 print(f"Serial read error: {e}")
@@ -66,7 +72,7 @@ class ArduinoController:
         self._is_playing = True
         if self.serial:
             try:
-                self.serial.write(b"LED_ON\n")  # LED ON during playback
+                self.serial.write(b"LED_ON\n")
             except Exception as e:
                 print(f"Failed to send LED_ON: {e}")
     
@@ -75,7 +81,7 @@ class ArduinoController:
         self._is_playing = False
         if self.serial:
             try:
-                self.serial.write(b"LED_OFF\n")  # LED OFF when idle
+                self.serial.write(b"LED_OFF\n")
             except Exception as e:
                 print(f"Failed to send LED_OFF: {e}")
     
