@@ -11,7 +11,7 @@
         console.log('WebSocket disconnected');
     });
 
-    socket.on('sound-button_pressed', (data) => {
+    socket.on('button_pressed', (data) => {
         if (window.SoundButton) {
             window.SoundButton.handleButtonPress(data);
         }
