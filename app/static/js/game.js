@@ -25,9 +25,13 @@
         if (gameActive) return;
         gameActive = true;
 
+        // Emit game start event
+        document.dispatchEvent(new CustomEvent('game:start', { detail: { photoId } }));
+
         // Show photo
         document.getElementById("photo1").classList.remove("show");
         document.getElementById("photo2").classList.remove("show");
+        document.getElementById("photoCamouflage").classList.remove("show");
         document.getElementById(photoId).classList.add("show");
 
         // Start LEDs (white)
@@ -41,9 +45,19 @@
     function endGame() {
         gameActive = false;
 
+        // Emit game end event
+        document.dispatchEvent(new CustomEvent('game:end'));
+
         // Hide photos
         document.getElementById("photo1").classList.remove("show");
         document.getElementById("photo2").classList.remove("show");
+        document.getElementById("photoCamouflage").classList.remove("show");
+
+        // Hide hint image
+        const hintImage = document.getElementById('hint-image');
+        if (hintImage) {
+            hintImage.classList.remove('show');
+        }
 
         // Stop LEDs (red)
         fetch('/makey/stop', { method: 'POST' })
@@ -59,6 +73,8 @@
             startGame("photo1");
         } else if (event.code === "ArrowUp") {
             startGame("photo2");
+        } else if (event.code === "ArrowRight") {
+            startGame("photoCamouflage");
         }
     }
 

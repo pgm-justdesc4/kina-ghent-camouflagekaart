@@ -34,6 +34,7 @@ class ArduinoController:
         self.serial = None
         self._is_playing = False 
         self._button_callback: Callable[[], None] | None = None
+        self._button2_callback: Callable[[], None] | None = None
         self._reader_thread = None
         self._running = False
         
@@ -63,6 +64,8 @@ class ArduinoController:
                     line = self.serial.readline().decode('utf-8').strip()
                     if line == "BUTTON1_PRESSED" and self._button_callback:
                         self._button_callback()
+                    elif line == "BUTTON2_PRESSED" and self._button2_callback:
+                        self._button2_callback()
             except Exception as e:
                 print(f"Serial read error: {e}")
                 time.sleep(0.1)
@@ -93,6 +96,10 @@ class ArduinoController:
         """Set callback function for button press events"""
         self._button_callback = callback
     
+    def set_button2_callback(self, callback: Callable[[], None]):
+        """Set callback function for button 2 (hint button) press events"""
+        self._button2_callback = callback
+    
     def close(self):
         """Clean up serial connection"""
         self._running = False
@@ -102,6 +109,7 @@ class ArduinoController:
 
 _arduino = None
 _button_callback: Callable[[], None] | None = None
+_button2_callback: Callable[[], None] | None = None
 
 
 def initialize_hardware() -> None:
@@ -110,6 +118,8 @@ def initialize_hardware() -> None:
         _arduino = ArduinoController()
         if _button_callback:
             _arduino.set_button_callback(_button_callback)
+        if _button2_callback:
+            _arduino.set_button2_callback(_button2_callback)
 
 
 def start_playing() -> None:
@@ -148,3 +158,10 @@ def set_button_callback(callback: Callable[[], None]) -> None:
     _button_callback = callback
     if _arduino:
         _arduino.set_button_callback(callback)
+
+
+def set_button2_callback(callback: Callable[[], None]) -> None:
+    global _button2_callback
+    _button2_callback = callback
+    if _arduino:
+        _arduino.set_button2_callback(callback)

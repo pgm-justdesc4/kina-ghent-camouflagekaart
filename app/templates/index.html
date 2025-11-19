@@ -10,14 +10,17 @@
 
 <body>
   <div class="game-info">
-    <strong>SPACE</strong> of <strong>PIJL OMHOOG</strong>
+    <strong>SPACE</strong>, <strong>PIJL OMHOOG</strong> of <strong>PIJL RECHTS</strong>
   </div>
 
   <div class="photo-container">
     <img id="photo1" src="{{ url_for('static', filename='images/download.jpg') }}" alt="Foto 1">
     <img id="photo2" src="{{ url_for('static', filename='images/images.jpg') }}" alt="Foto 2">
+    <img id="photoCamouflage" src="{{ url_for('static', filename='images/CamouflageDier.png') }}" alt="Camouflage Dier">
+    <img id="hint-image" class="hint-overlay" alt="Hint">
   </div>
 
+  <div id="hint-counter" class="hint-counter">0/3</div>
   <div id="timer">00:00</div>
 
   <audio id="audioPlayer" preload="auto">
@@ -30,6 +33,7 @@
 
   <!-- Buttons -->
   <script src="{{ url_for('static', filename='js/buttons/soundButton.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/buttons/hintButton.js') }}"></script>
 
   <!-- Game -->
   <script src="{{ url_for('static', filename='js/game.js') }}"></script>

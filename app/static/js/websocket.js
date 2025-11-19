@@ -16,4 +16,10 @@
             window.SoundButton.handleButtonPress(data);
         }
     });
+
+    socket.on('hint-button_pressed', (data) => {
+        if (window.HintButton) {
+            window.HintButton.handleButtonPress(data);
+        }
+    });
 })();
