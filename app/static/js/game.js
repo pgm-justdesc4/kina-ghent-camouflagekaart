@@ -48,19 +48,28 @@
         }, 1000);
     }
 
-    function startGame(quiz) {
+    function startGame(quiz, continentKey) {
         if (gameActive || !quiz) return;
         gameActive = true;
         currentQuiz = quiz;
 
         console.log('Starting game with quiz:', quiz);
 
+        // Show continent name
+        if (continentKey && gameData.continents[continentKey]) {
+            const continentDisplay = document.getElementById('continent-name');
+            if (continentDisplay) {
+                continentDisplay.textContent = gameData.continents[continentKey].name;
+                continentDisplay.classList.add('show');
+            }
+        }
+
         // Emit game start event
         document.dispatchEvent(new CustomEvent('game:start', { detail: { quiz } }));
 
         // Update animal image
         const animalImg = document.getElementById("photo1");
-        animalImg.src = quiz.animalImage;
+        animalImg.src = quiz.camouflageImage;
         
         // Show photo
         document.getElementById("photo1").classList.remove("show");
@@ -81,6 +90,12 @@
 
         // Emit game end event
         document.dispatchEvent(new CustomEvent('game:end'));
+
+        // Hide continent name
+        const continentDisplay = document.getElementById('continent-name');
+        if (continentDisplay) {
+            continentDisplay.classList.remove('show');
+        }
 
         // Hide photos
         document.getElementById("photo1").classList.remove("show");
@@ -107,7 +122,7 @@
             case "Space": {
             const quiz = getRandomQuiz("afrika");
             if (quiz) {
-                startGame(quiz);
+                startGame(quiz, "afrika");
             }
             break;
             }

@@ -7,6 +7,7 @@
           "id": 1,
           "animalName": "Jachtluipaard",
           "animalImage": "/static/images/quizzes/afrika/jachtluipaard/jachtluipaard.png",
+          "camouflageImage": "/static/images/quizzes/afrika/jachtluipaard/camouflage-jachtluipaard.png",
           "hints": [
             "/static/images/quizzes/afrika/jachtluipaard/hint-1.png",
             "/static/images/quizzes/afrika/jachtluipaard/hint-2.png",
@@ -14,6 +15,32 @@
           ],
           "sound": "/static/audio/jachtluipaard.wav",
           "description": "Het jachtluipaard is het snelste landdier ter wereld. Het heeft een gestroomlijnd lichaam en kan snelheden tot wel 100 km/u bereiken. Dankzij zijn vlekkenpatroon kan het zich goed camoufleren in het gras."
+        },
+        {
+          "id": 2,
+          "animalName": "Afrikaanse olifant",
+          "animalImage": "/static/images/quizzes/afrika/afrikaanse-olifant/afrikaanse-olifant.png",
+          "camouflageImage": "/static/images/quizzes/afrika/afrikaanse-olifant/camouflage-afrikaanse-olifant.png",
+          "hints": [
+            "/static/images/quizzes/afrika/afrikaanse-olifant/hint-1.png",
+            "/static/images/quizzes/afrika/afrikaanse-olifant/hint-2.png",
+            "/static/images/quizzes/afrika/afrikaanse-olifant/hint-3.png"
+          ],
+          "sound": "/static/audio/afrikaanse_olifant.wav",
+          "description": "De Afrikaanse olifant is het grootste landdier ter wereld. Het heeft grote oren die helpen bij het reguleren van de lichaamstemperatuur en een grijze huid die helpt bij het camoufleren in de savanne."
+        },
+        {
+          "id": 3,
+          "animalName": "Leeuw",
+          "animalImage": "/static/images/quizzes/afrika/leeuw/leeuw.png",
+            "camouflageImage": "/static/images/quizzes/afrika/leeuw/camouflage-leeuw.png",
+          "hints": [
+            "/static/images/quizzes/afrika/leeuw/hint-1.png",
+            "/static/images/quizzes/afrika/leeuw/hint-2.png",
+            "/static/images/quizzes/afrika/leeuw/hint-3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
     },
