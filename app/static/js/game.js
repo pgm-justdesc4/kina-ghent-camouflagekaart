@@ -2,6 +2,33 @@
     let keysPressed = {};
     let timerInterval = null;
     let gameActive = false;
+    let gameData = null;
+    let currentQuiz = null;
+
+    async function loadGameData() {
+        try {
+            const response = await fetch('/static/data/data.json');
+            gameData = await response.json();
+            console.log('Game data loaded:', gameData);
+        } catch (error) {
+            console.error('Error loading game data:', error);
+        }
+    }
+
+    function getRandomQuiz(continentKey) {
+        if (!gameData || !gameData.continents[continentKey]) {
+            console.error('Game data not loaded or continent not found');
+            return null;
+        }
+
+        const quizzes = gameData.continents[continentKey].quizzes;
+        if (quizzes.length === 0) {
+            console.error('No quizzes available for continent:', continentKey);
+            return null;
+        }
+
+        return quizzes[Math.floor(Math.random() * quizzes.length)];
+    }
 
     function startTimer(duration) {
         clearInterval(timerInterval);
@@ -21,18 +48,25 @@
         }, 1000);
     }
 
-    function startGame(photoId) {
-        if (gameActive) return;
+    function startGame(quiz) {
+        if (gameActive || !quiz) return;
         gameActive = true;
+        currentQuiz = quiz;
+
+        console.log('Starting game with quiz:', quiz);
 
         // Emit game start event
-        document.dispatchEvent(new CustomEvent('game:start', { detail: { photoId } }));
+        document.dispatchEvent(new CustomEvent('game:start', { detail: { quiz } }));
 
+        // Update animal image
+        const animalImg = document.getElementById("photo1");
+        animalImg.src = quiz.animalImage;
+        
         // Show photo
         document.getElementById("photo1").classList.remove("show");
         document.getElementById("photo2").classList.remove("show");
         document.getElementById("photoCamouflage").classList.remove("show");
-        document.getElementById(photoId).classList.add("show");
+        animalImg.classList.add("show");
 
         // Start LEDs (white)
         fetch('/makey/start', { method: 'POST' })
@@ -69,12 +103,26 @@
         if (keysPressed[event.code]) return;
         keysPressed[event.code] = true;
 
-        if (event.code === "Space") {
-            startGame("photo1");
-        } else if (event.code === "ArrowUp") {
-            startGame("photo2");
-        } else if (event.code === "ArrowRight") {
-            startGame("photoCamouflage");
+        switch (event.code) {
+            case "Space": {
+            const quiz = getRandomQuiz("afrika");
+            if (quiz) {
+                startGame(quiz);
+            }
+            break;
+            }
+            case "ArrowUp": {
+            // TODO: Other continents
+            startGame(null);
+            break;
+            }
+            case "ArrowRight": {
+            // TODO: Other continents
+            startGame(null);
+            break;
+            }
+            default:
+            // no action
         }
     }
 
@@ -86,10 +134,14 @@
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("keyup", handleKeyUp);
 
+    // Load game data on page load
+    loadGameData();
+
     // Export to global scope
     window.Game = {
         startGame,
         endGame,
-        isActive: () => gameActive
+        isActive: () => gameActive,
+        getCurrentQuiz: () => currentQuiz
     };
 })();

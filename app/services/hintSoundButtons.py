@@ -1,8 +1,3 @@
-"""
-Arduino Serial Communication
-Button and LED are now controlled via Arduino connected to Raspberry Pi serial port
-"""
-
 from typing import Callable
 import threading
 import time
@@ -17,7 +12,6 @@ except ImportError:
 
 
 def _find_arduino_port():
-    """Find the Arduino serial port automatically"""
     ports = sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))
     print(f"Available ports: {ports}")
     if ports:

@@ -1,8 +1,3 @@
-"""
-Makey Makey Arduino Controller
-Controls LED strip via serial communication
-"""
-
 from typing import Callable
 import time
 import serial

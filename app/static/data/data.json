@@ -1,0 +1,45 @@
+{
+  "continents": {
+    "afrika": {
+      "name": "Afrika",
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Jachtluipaard",
+          "animalImage": "/static/images/quizzes/afrika/jachtluipaard/jachtluipaard.png",
+          "hints": [
+            "/static/images/quizzes/afrika/jachtluipaard/hint-1.png",
+            "/static/images/quizzes/afrika/jachtluipaard/hint-2.png",
+            "/static/images/quizzes/afrika/jachtluipaard/hint-3.png"
+          ],
+          "sound": "/static/audio/jachtluipaard.wav",
+          "description": "Het jachtluipaard is het snelste landdier ter wereld. Het heeft een gestroomlijnd lichaam en kan snelheden tot wel 100 km/u bereiken. Dankzij zijn vlekkenpatroon kan het zich goed camoufleren in het gras."
+        }
+      ]
+    },
+    "azie": {
+      "name": "Azië",
+      "quizzes": []
+    },
+    "europa": {
+      "name": "Europa",
+      "quizzes": []
+    },
+    "noord-amerika": {
+      "name": "Noord-Amerika",
+      "quizzes": []
+    },
+    "zuid-amerika": {
+      "name": "Zuid-Amerika",
+      "quizzes": []
+    },
+    "oceanie": {
+      "name": "Oceanië",
+      "quizzes": []
+    },
+    "antarctica": {
+      "name": "Antarctica",
+      "quizzes": []
+    }
+  }
+}

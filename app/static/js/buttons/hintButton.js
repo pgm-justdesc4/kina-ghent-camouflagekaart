@@ -3,14 +3,6 @@
     let lastHintTimestamp = 0;
     const MAX_HINTS = 3;
 
-    const hintImages = {
-        'CamouflageDier': [
-            '/static/images/CamouflageBlur1.png',
-            '/static/images/CamouflageBlur2.png',
-            '/static/images/CamouflageBlur3.png'
-        ]
-    };
-
     function updateHintDisplay() {
         const hintCounter = document.getElementById('hint-counter');
         const hintImage = document.getElementById('hint-image');
@@ -26,9 +18,11 @@
 
         // Update hint image overlay
         if (hintImage && hintLevel > 0) {
-            // currently hardcoded to CamouflageDier, expand later
-            hintImage.src = hintImages['CamouflageDier'][hintLevel - 1];
-            hintImage.classList.add('show');
+            const currentQuiz = window.Game && window.Game.getCurrentQuiz();
+            if (currentQuiz && currentQuiz.hints && currentQuiz.hints[hintLevel - 1]) {
+                hintImage.src = currentQuiz.hints[hintLevel - 1];
+                hintImage.classList.add('show');
+            }
         } else if (hintImage) {
             hintImage.classList.remove('show');
         }

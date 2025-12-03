@@ -6,7 +6,20 @@
     let lastButtonTimestamp = 0;
 
     async function playSound() {
+        if (!window.Game || !window.Game.isActive()) {
+            console.log('Game not active, sound button ignored');
+            return;
+        }
+
         if (isPlaying) return;
+
+        const currentQuiz = window.Game.getCurrentQuiz();
+        if (!currentQuiz || !currentQuiz.sound) {
+            console.log('No quiz or sound available');
+            return;
+        }
+
+        audio.src = currentQuiz.sound;
 
         try {
             const res = await fetch('/play', {
