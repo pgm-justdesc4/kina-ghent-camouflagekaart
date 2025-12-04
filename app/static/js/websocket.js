@@ -22,4 +22,10 @@
             window.HintButton.handleButtonPress(data);
         }
     });
+
+    socket.on('select-button_pressed', (data) => {
+        if (window.Game) {
+            window.Game.handleSelectButton(data);
+        }
+    });
 })();

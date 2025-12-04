@@ -12,12 +12,22 @@ except ImportError:
 
 def _find_makey_port():
     """Find the Makey Makey Arduino port"""
+    import subprocess
     ports = sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))
     print(f"Available ports for Makey: {ports}")
-    if len(ports) > 1:
-        print(f"Makey Makey Arduino using: {ports[1]}")
-        return ports[1]
-    print("Not enough ports found for Makey Makey Arduino!")
+    
+    # Look for SparkFun MaKey MaKey device
+    for port in ports:
+        try:
+            result = subprocess.run(['udevadm', 'info', '-q', 'property', '-n', port], 
+                                  capture_output=True, text=True, timeout=2)
+            if 'ID_VENDOR=SparkFun' in result.stdout or 'ID_MODEL=SparkFun_MaKey_MaKey' in result.stdout:
+                print(f"Makey Makey (SparkFun) found on: {port}")
+                return port
+        except Exception as e:
+            print(f"Error checking {port}: {e}")
+    
+    print("No SparkFun Makey Makey found!")
     return None
 
 

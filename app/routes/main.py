@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, jsonify, current_app
-from app.services.hintSoundButtons import play_with_duration, stop_playing, playing_state, set_button_callback, set_button2_callback, initialize_hardware
-from app.services.continentButtons import start_game, stop_game, game_state, initialize_makey
+from app.services.arduinoButtons import play_with_duration, stop_playing, playing_state, set_button_callback, set_button2_callback, set_button3_callback, initialize_hardware
+from app.services.makeyButtons import start_game, stop_game, game_state, initialize_makey
 from app import socketio
 import wave
 import time
@@ -11,7 +11,8 @@ bp = Blueprint('main', __name__)
 
 _app = None
 _last_button_press = 0
-_last_hint_press = 0 
+_last_hint_press = 0
+_last_select_press = 0 
 
 
 def get_audio_duration() -> float:
@@ -50,6 +51,15 @@ def _on_hint_button_press():
     print(f"Hint button pressed at {_last_hint_press}")
 
 
+def _on_select_button_press():
+    global _last_select_press
+    _last_select_press = time.time()
+    
+    # Emit WebSocket event to all connected clients
+    socketio.emit('select-button_pressed', {'pressed': True, 'timestamp': _last_select_press})
+    print(f"Select button pressed at {_last_select_press}")
+
+
 def initialize_gpio():
     global _app
     _app = current_app._get_current_object()
@@ -57,6 +67,7 @@ def initialize_gpio():
     initialize_makey()
     set_button_callback(_on_button_press)
     set_button2_callback(_on_hint_button_press)
+    set_button3_callback(_on_select_button_press)
 
 
 @bp.get('/')

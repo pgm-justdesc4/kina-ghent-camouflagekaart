@@ -12,12 +12,23 @@ except ImportError:
 
 
 def _find_arduino_port():
+    """Find the ATMEL Arduino port (Sound Button)"""
+    import subprocess
     ports = sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))
     print(f"Available ports: {ports}")
-    if ports:
-        print(f"Sound Button Arduino using: {ports[0]}")
-        return ports[0]
-    print("No ports found for Sound Button Arduino!")
+    
+    # Look for ATMEL device (Sound Button Arduino)
+    for port in ports:
+        try:
+            result = subprocess.run(['udevadm', 'info', '-q', 'property', '-n', port], 
+                                  capture_output=True, text=True, timeout=2)
+            if 'ID_VENDOR=ATMEL' in result.stdout or 'ID_VENDOR=Atmel' in result.stdout:
+                print(f"Sound Button Arduino (ATMEL) found on: {port}")
+                return port
+        except Exception as e:
+            print(f"Error checking {port}: {e}")
+    
+    print("No ATMEL Arduino found for Sound Button!")
     return None
 
 
@@ -29,6 +40,7 @@ class ArduinoController:
         self._is_playing = False 
         self._button_callback: Callable[[], None] | None = None
         self._button2_callback: Callable[[], None] | None = None
+        self._button3_callback: Callable[[], None] | None = None
         self._reader_thread = None
         self._running = False
         
@@ -60,6 +72,8 @@ class ArduinoController:
                         self._button_callback()
                     elif line == "BUTTON2_PRESSED" and self._button2_callback:
                         self._button2_callback()
+                    elif line == "BUTTON3_PRESSED" and self._button3_callback:
+                        self._button3_callback()
             except Exception as e:
                 print(f"Serial read error: {e}")
                 time.sleep(0.1)
@@ -69,18 +83,18 @@ class ArduinoController:
         self._is_playing = True
         if self.serial:
             try:
-                self.serial.write(b"LED_ON\n")
+                self.serial.write(b"LED1_ON\n")
             except Exception as e:
-                print(f"Failed to send LED_ON: {e}")
+                print(f"Failed to send LED1_ON: {e}")
     
     def stop_playing(self):
         """Sound stopped - turn LED OFF"""
         self._is_playing = False
         if self.serial:
             try:
-                self.serial.write(b"LED_OFF\n")
+                self.serial.write(b"LED1_OFF\n")
             except Exception as e:
-                print(f"Failed to send LED_OFF: {e}")
+                print(f"Failed to send LED1_OFF: {e}")
     
     @property
     def is_playing(self) -> bool:
@@ -94,6 +108,10 @@ class ArduinoController:
         """Set callback function for button 2 (hint button) press events"""
         self._button2_callback = callback
     
+    def set_button3_callback(self, callback: Callable[[], None]):
+        """Set callback function for button 3 (select button) press events"""
+        self._button3_callback = callback
+    
     def close(self):
         """Clean up serial connection"""
         self._running = False
@@ -104,6 +122,7 @@ class ArduinoController:
 _arduino = None
 _button_callback: Callable[[], None] | None = None
 _button2_callback: Callable[[], None] | None = None
+_button3_callback: Callable[[], None] | None = None
 
 
 def initialize_hardware() -> None:
@@ -114,6 +133,8 @@ def initialize_hardware() -> None:
             _arduino.set_button_callback(_button_callback)
         if _button2_callback:
             _arduino.set_button2_callback(_button2_callback)
+        if _button3_callback:
+            _arduino.set_button3_callback(_button3_callback)
 
 
 def start_playing() -> None:
@@ -159,3 +180,10 @@ def set_button2_callback(callback: Callable[[], None]) -> None:
     _button2_callback = callback
     if _arduino:
         _arduino.set_button2_callback(callback)
+
+
+def set_button3_callback(callback: Callable[[], None]) -> None:
+    global _button3_callback
+    _button3_callback = callback
+    if _arduino:
+        _arduino.set_button3_callback(callback)

@@ -6,7 +6,7 @@
         {
           "id": 1,
           "animalName": "Jachtluipaard",
-          "animalImage": "/static/images/quizzes/afrika/jachtluipaard/jachtluipaard.png",
+          "animalImage": "/static/images/quizzes/afrika/jachtluipaard/jachtluipaard.jpg",
           "camouflageImage": "/static/images/quizzes/afrika/jachtluipaard/camouflage-jachtluipaard.png",
           "hints": [
             "/static/images/quizzes/afrika/jachtluipaard/hint-1.png",
