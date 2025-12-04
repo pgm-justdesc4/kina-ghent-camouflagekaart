@@ -274,11 +274,11 @@
         document.dispatchEvent(new CustomEvent('game:start', { detail: { quiz } }));
 
         // Update animal image (show camouflage)
-        const animalImg = document.getElementById("photo1");
+        const animalImg = document.getElementById("photoCamouflage");
         animalImg.src = quiz.camouflageImage;
 
         // Show photo
-        document.getElementById("photo1").classList.remove("show");
+        document.getElementById("photoCamouflage").classList.remove("show");
         document.getElementById("photo2").classList.remove("show");
         document.getElementById("photoCamouflage").classList.remove("show");
         animalImg.classList.add("show");
@@ -331,7 +331,7 @@
         }
 
         // Hide photos
-        document.getElementById("photo1").classList.remove("show");
+        document.getElementById("photoCamouflage").classList.remove("show");
         document.getElementById("photo2").classList.remove("show");
         document.getElementById("photoCamouflage").classList.remove("show");
 
