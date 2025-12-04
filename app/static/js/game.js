@@ -123,6 +123,7 @@
     function showResult(isCorrect) {
         const resultScreen = document.getElementById('result-screen');
         const resultTitle = document.getElementById('result-title');
+        const highlightImage = document.getElementById('highlight-image');
         const resultImage = document.getElementById('result-image');
         const resultDescription = document.getElementById('result-description');
 
@@ -132,11 +133,13 @@
         if (isCorrect) {
             resultTitle.textContent = `Correct! Het is een ${currentQuiz.animalName}!`;
             resultTitle.className = 'success';
+            highlightImage.src = currentQuiz.highlightImage;
             resultImage.src = currentQuiz.animalImage;
             resultDescription.textContent = currentQuiz.description;
         } else {
             resultTitle.textContent = 'Helaas, dat was niet juist!';
             resultTitle.className = 'failure';
+            highlightImage.src = currentQuiz.highlightImage;
             resultImage.src = currentQuiz.animalImage;
             resultDescription.textContent = `Het juiste antwoord was: ${currentQuiz.animalName}. ${currentQuiz.description}`;
         }

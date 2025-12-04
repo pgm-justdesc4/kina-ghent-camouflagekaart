@@ -8,6 +8,7 @@
           "animalName": "Jachtluipaard",
           "animalImage": "/static/images/quizzes/afrika/jachtluipaard/jachtluipaard.jpg",
           "camouflageImage": "/static/images/quizzes/afrika/jachtluipaard/camouflage-jachtluipaard.png",
+          "highlightImage": "/static/images/quizzes/afrika/jachtluipaard/highlight-jachtluipaard.jpg",
           "hints": [
             "/static/images/quizzes/afrika/jachtluipaard/hint-1.png",
             "/static/images/quizzes/afrika/jachtluipaard/hint-2.png",
@@ -21,6 +22,7 @@
           "animalName": "Afrikaanse olifant",
           "animalImage": "/static/images/quizzes/afrika/afrikaanse-olifant/afrikaanse-olifant.png",
           "camouflageImage": "/static/images/quizzes/afrika/afrikaanse-olifant/camouflage-afrikaanse-olifant.png",
+          "highlightImage": "/static/images/quizzes/afrika/afrikaanse-olifant/highlight-afrikaanse-olifant.png",
           "hints": [
             "/static/images/quizzes/afrika/afrikaanse-olifant/hint-1.png",
             "/static/images/quizzes/afrika/afrikaanse-olifant/hint-2.png",
@@ -33,7 +35,8 @@
           "id": 3,
           "animalName": "Leeuw",
           "animalImage": "/static/images/quizzes/afrika/leeuw/leeuw.png",
-            "camouflageImage": "/static/images/quizzes/afrika/leeuw/camouflage-leeuw.png",
+          "camouflageImage": "/static/images/quizzes/afrika/leeuw/camouflage-leeuw.png",
+          "highlightImage": "/static/images/quizzes/afrika/leeuw/highlight-leeuw.png",
           "hints": [
             "/static/images/quizzes/afrika/leeuw/hint-1.png",
             "/static/images/quizzes/afrika/leeuw/hint-2.png",
