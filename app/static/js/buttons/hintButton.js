@@ -8,12 +8,9 @@
         const hintImage = document.getElementById('hint-image');
 
         if (hintCounter) {
-            if (hintLevel > 0) {
-                hintCounter.textContent = `${hintLevel}/${MAX_HINTS}`;
-                hintCounter.style.display = 'block';
-            } else {
-                hintCounter.style.display = 'none';
-            }
+            const remainingHints = MAX_HINTS - hintLevel;
+            hintCounter.textContent = `Hints: ${remainingHints}`;
+            hintCounter.style.display = 'block';
         }
 
         // Update hint image overlay

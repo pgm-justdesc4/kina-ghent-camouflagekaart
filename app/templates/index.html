@@ -10,6 +10,7 @@
 
 <body>
   <div class="game-info">
+    <h1>Selecteer een continent</h1>
     <strong>SPACE KEY = AFRIKA</strong>
   </div>
 
@@ -42,7 +43,24 @@
         <img id="result-image" src="" alt="Animal">
       </div>
       <p id="result-description"></p>
-      <button id="restart-button" class="restart-button">Nieuwe Quiz</button>
+      <button id="next-button" class="restart-button">Volgende</button>
+    </div>
+  </div>
+
+  <div id="menu-screen" class="menu-screen">
+    <div class="menu-content">
+      <h2>Wat wil je doen?</h2>
+      <div class="menu-options">
+        <div class="menu-option" data-action="continue">
+          <p>Verder spelen in hetzelfde continent</p>
+        </div>
+        <div class="menu-option" data-action="change">
+          <p>Veranderen van continent</p>
+        </div>
+        <div class="menu-option" data-action="stop">
+          <p>Stoppen met spelen</p>
+        </div>
+      </div>
     </div>
   </div>
 
