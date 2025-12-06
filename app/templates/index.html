@@ -1,72 +1,85 @@
 <!doctype html>
 <html lang="nl">
-
 <head>
   <meta charset="utf-8">
   <title>Camouflagekaart - Vind het dier!</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/static/app.css">
 </head>
-
 <body>
-  <div class="game-info">
-    <h1>Selecteer een continent</h1>
-    <strong>SPACE KEY = AFRIKA</strong>
-  </div>
-
-  <div id="continent-name" class="continent-name"></div>
-
-  <div class="photo-container">
-    <img id="photo1" src="{{ url_for('static', filename='images/download.jpg') }}" alt="Foto 1">
-    <img id="photo2" src="{{ url_for('static', filename='images/images.jpg') }}" alt="Foto 2">
-    <img id="photoCamouflage" src="{{ url_for('static', filename='images/CamouflageDier.png') }}" alt="Camouflage Dier">
-    <img id="hint-image" class="hint-overlay" alt="Hint">
-  </div>
-
-  <div id="quiz-choices" class="quiz-choices">
-    <div class="choice" data-index="0">
-      <img src="" alt="Choice 1">
-    </div>
-    <div class="choice" data-index="1">
-      <img src="" alt="Choice 2">
-    </div>
-    <div class="choice" data-index="2">
-      <img src="" alt="Choice 3">
-    </div>
-  </div>
-
-  <div id="result-screen" class="result-screen">
-    <div class="result-content">
-      <h2 id="result-title"></h2>
-      <div class="result-images">
-        <img id="highlight-image" src="" alt="Highlight animal">
-        <img id="result-image" src="" alt="Animal">
-      </div>
-      <p id="result-description"></p>
-      <button id="next-button" class="restart-button">Volgende</button>
-    </div>
-  </div>
-
-  <div id="menu-screen" class="menu-screen">
-    <div class="menu-content">
-      <h2>Wat wil je doen?</h2>
-      <div class="menu-options">
-        <div class="menu-option" data-action="continue">
-          <p>Verder spelen in hetzelfde continent</p>
-        </div>
-        <div class="menu-option" data-action="change">
-          <p>Veranderen van continent</p>
-        </div>
-        <div class="menu-option" data-action="stop">
-          <p>Stoppen met spelen</p>
-        </div>
+  <!-- Index Screen -->
+  <div id="screen-index" class="screen active">
+    <div class="index-screen">
+      <div class="game-info">
+        <h1>Selecteer een continent</h1>
+        <strong>SPACE KEY = AFRIKA</strong>
       </div>
     </div>
   </div>
 
-  <div id="hint-counter" class="hint-counter">0/3</div>
-  <div id="timer">00:00</div>
+  <!-- Quiz Screen -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-screen">
+      <div id="continent-name" class="continent-name"></div>
+      
+      <div class="photo-container">
+        <img id="photoCamouflage" class="active" src="" alt="Camouflage Dier">
+        <img id="hint-image" class="hint-overlay" alt="Hint">
+      </div>
 
+      <div id="quiz-choices" class="quiz-choices" style="display: none;">
+        <div class="choice" data-index="0">
+          <img src="" alt="Choice 1">
+        </div>
+        <div class="choice" data-index="1">
+          <img src="" alt="Choice 2">
+        </div>
+        <div class="choice" data-index="2">
+          <img src="" alt="Choice 3">
+        </div>
+      </div>
+
+      <div id="hint-counter" class="hint-counter">0/3</div>
+      <div id="timer">00:30</div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="screen-result" class="screen">
+    <div class="result-screen-page">
+      <div class="result-content">
+        <h2 id="result-title"></h2>
+        <div class="result-images">
+          <img id="result-highlight-image" src="" alt="Highlight animal">
+          <img id="result-animal-image" src="" alt="Animal">
+        </div>
+        <p id="result-description" class="result-description"></p>
+        <button id="next-button" class="restart-button">Volgende</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Screen -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-screen-page">
+      <div class="menu-content">
+        <h2>Wat wil je doen?</h2>
+        <div class="menu-options">
+          <div class="menu-option" data-action="continue">
+            <p>Verder spelen in hetzelfde continent</p>
+          </div>
+          <div class="menu-option" data-action="change">
+            <p>Veranderen van continent</p>
+          </div>
+          <div class="menu-option" data-action="stop">
+            <p>Stoppen met spelen</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio player -->
   <audio id="audioPlayer" preload="auto">
     <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/wav">
   </audio>
@@ -75,14 +88,11 @@
   <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
   <script src="{{ url_for('static', filename='js/websocket.js') }}"></script>
 
-  <!-- Buttons -->
+  <!-- Button handlers -->
   <script src="{{ url_for('static', filename='js/buttons/soundButton.js') }}"></script>
   <script src="{{ url_for('static', filename='js/buttons/hintButton.js') }}"></script>
 
-  <!-- Game -->
+  <!-- Main game logic -->
   <script src="{{ url_for('static', filename='js/game.js') }}"></script>
-  <script>
-  </script>
 </body>
-
 </html>

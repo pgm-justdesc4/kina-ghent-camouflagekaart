@@ -1,13 +1,45 @@
-from flask import Blueprint, render_template, jsonify, current_app
+from flask import Blueprint, render_template, jsonify, current_app, session, redirect, url_for
 from app.services.arduinoButtons import play_with_duration, stop_playing, playing_state, set_button_callback, set_button2_callback, set_button3_callback, initialize_hardware
 from app.services.makeyButtons import start_game, stop_game, game_state, initialize_makey
 from app import socketio
 import wave
 import time
+import json
+import random
 
 AUDIO_FILE = 'animal-sound.wav'
 
 bp = Blueprint('main', __name__)
+
+# Load game data
+def load_game_data():
+    data_path = current_app.root_path + '/static/data/data.json'
+    with open(data_path, 'r') as f:
+        return json.load(f)
+
+def get_random_quiz(continent_key):
+    game_data = load_game_data()
+    if continent_key not in game_data['continents']:
+        return None
+    quizzes = game_data['continents'][continent_key]['quizzes']
+    return random.choice(quizzes) if quizzes else None
+
+def generate_quiz_choices(correct_quiz, continent_key):
+    game_data = load_game_data()
+    all_quizzes = game_data['continents'][continent_key]['quizzes']
+    
+    if len(all_quizzes) < 3:
+        return None
+    
+    # Get 2 wrong answers
+    wrong_choices = [q for q in all_quizzes if q['id'] != correct_quiz['id']]
+    wrong_choices = random.sample(wrong_choices, 2)
+    
+    # Combine with correct answer and shuffle
+    choices = wrong_choices + [correct_quiz]
+    random.shuffle(choices)
+    
+    return choices
 
 _app = None
 _last_button_press = 0
@@ -72,7 +104,8 @@ def initialize_gpio():
 
 @bp.get('/')
 def index():
-    return render_template('index.html', state=playing_state(), audio_file=AUDIO_FILE)
+    """Single page application - all game screens in one HTML"""
+    return render_template('index.html', audio_file=AUDIO_FILE)
 
 
 @bp.get('/button_status')

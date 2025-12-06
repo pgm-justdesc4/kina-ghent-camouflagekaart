@@ -6,6 +6,7 @@
     let lastButtonTimestamp = 0;
 
     async function playSound() {
+        // Check if game is active
         if (!window.Game || !window.Game.isActive()) {
             console.log('Game not active, sound button ignored');
             return;

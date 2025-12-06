@@ -1,7 +1,11 @@
 (function () {
 
     // WebSocket for arduino button events
-    const socket = io();
+    const socket = io({
+        reconnection: true,
+        reconnectionDelay: 500,
+        reconnectionAttempts: 5
+    });
 
     socket.on('connect', () => {
         console.log('WebSocket connected');
@@ -24,8 +28,16 @@
     });
 
     socket.on('select-button_pressed', (data) => {
+        console.log('Select button pressed via websocket:', data);
+
+        // Route to Game handler
         if (window.Game) {
             window.Game.handleSelectButton(data);
+        } else {
+            console.log('Game object not found!');
         }
     });
+
+    // Export socket for other scripts to use
+    window.AppSocket = socket;
 })();

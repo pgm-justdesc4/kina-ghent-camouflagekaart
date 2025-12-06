@@ -1,16 +1,167 @@
 (function () {
+    // Game state
+    let gameActive = false;
+    let currentPhase = 'index';
+    let currentQuiz = null;
+    let quizChoices = [];
+    let currentContinentKey = null;
     let keysPressed = {};
     let timerInterval = null;
-    let gameActive = false;
-    let gameData = null;
-    let currentQuiz = null;
-    let currentContinentKey = null;
-    let quizChoices = [];
     let selectedChoiceIndex = 0;
-    let quizPhase = 'camouflage'; // 'camouflage', 'answer', 'result', or 'menu'
     let selectButtonDebounce = false;
     let selectedMenuIndex = 0;
+    let gameData = null;
 
+    // Screen management
+    function showScreen(screenId) {
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(screen => screen.classList.remove('active'));
+
+        const targetScreen = document.getElementById(screenId);
+        if (targetScreen) {
+            targetScreen.classList.add('active');
+            console.log('Showing screen:', screenId);
+        } else {
+            console.error('Screen not found:', screenId);
+        }
+    }
+
+    // Phase initialization
+    function setPhase(phase) {
+        currentPhase = phase;
+        console.log('Phase changed to:', phase);
+
+        switch (phase) {
+            case 'index':
+                initializeIndexPhase();
+                break;
+            case 'camouflage':
+                initializeCamouflagePhase();
+                break;
+            case 'answer':
+                initializeAnswerPhase();
+                break;
+            case 'result':
+                initializeResultPhase();
+                break;
+            case 'menu':
+                initializeMenuPhase();
+                break;
+        }
+    }
+
+    function initializeIndexPhase() {
+        showScreen('screen-index');
+    }
+
+    function initializeCamouflagePhase() {
+        showScreen('screen-quiz');
+
+        // Show continent name
+        if (currentContinentKey && gameData.continents[currentContinentKey]) {
+            const continentDisplay = document.getElementById('continent-name');
+            if (continentDisplay) {
+                continentDisplay.textContent = gameData.continents[currentContinentKey].name;
+            }
+        }
+
+        // Update animal image (show camouflage)
+        const animalImg = document.getElementById("photoCamouflage");
+        if (animalImg && currentQuiz) {
+            animalImg.src = currentQuiz.camouflageImage;
+        }
+
+        // Hide choices, show timer and hint counter
+        const choicesContainer = document.getElementById('quiz-choices');
+        if (choicesContainer) {
+            choicesContainer.style.display = 'none';
+        }
+
+        const timer = document.getElementById('timer');
+        if (timer) {
+            timer.style.display = 'inline-block';
+        }
+
+        const hintCounter = document.getElementById('hint-counter');
+        if (hintCounter) {
+            hintCounter.style.display = 'block';
+            hintCounter.textContent = '0/3';
+        }
+
+        // Hide hint image
+        const hintImage = document.getElementById('hint-image');
+        if (hintImage) {
+            hintImage.style.display = 'none';
+        }
+
+        // Emit game start event
+        document.dispatchEvent(new CustomEvent('game:start', { detail: { quiz: currentQuiz } }));
+
+        // Start LEDs (white)
+        fetch('/makey/start', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Game started:', data));
+
+        // Start timer
+        startTimer(30);
+    }
+
+    function initializeAnswerPhase() {
+        // Keep quiz screen visible
+        showScreen('screen-quiz');
+
+        // Show continent name
+        if (currentContinentKey && gameData.continents[currentContinentKey]) {
+            const continentDisplay = document.getElementById('continent-name');
+            if (continentDisplay) {
+                continentDisplay.textContent = gameData.continents[currentContinentKey].name;
+            }
+        }
+
+        // Display quiz choices
+        displayQuizChoices();
+
+        const timer = document.getElementById('timer');
+        if (timer) {
+            timer.style.display = 'inline-block';
+        }
+
+        const hintCounter = document.getElementById('hint-counter');
+        if (hintCounter) {
+            hintCounter.style.display = 'block';
+        }
+    }
+
+    function initializeResultPhase() {
+        showScreen('screen-result');
+        setupResultButton();
+    }
+
+    function initializeMenuPhase() {
+        showScreen('screen-menu');
+
+        const menuOptions = document.querySelectorAll('.menu-option');
+
+        // Reset and select first option
+        selectedMenuIndex = 0;
+        menuOptions.forEach((option, index) => {
+            option.classList.remove('selected');
+            if (index === 0) {
+                option.classList.add('selected');
+            }
+        });
+    }
+
+    function setupResultButton() {
+        const nextButton = document.getElementById('next-button');
+        if (nextButton) {
+            nextButton.onclick = () => {
+                setPhase('menu');
+            };
+        }
+    }
+
+    // Load game data from JSON
     async function loadGameData() {
         try {
             const response = await fetch('/static/data/data.json');
@@ -72,11 +223,11 @@
         // Select first choice by default
         selectedChoiceIndex = 0;
         choiceElements[0].classList.add('selected');
-        choicesContainer.classList.add('show');
+        choicesContainer.style.display = 'grid';
     }
 
     function moveSelection(direction) {
-        if (quizPhase === 'answer') {
+        if (currentPhase === 'answer') {
             const choicesContainer = document.getElementById('quiz-choices');
             const choiceElements = choicesContainer.querySelectorAll('.choice');
 
@@ -92,7 +243,7 @@
 
             // Add new selection
             choiceElements[selectedChoiceIndex].classList.add('selected');
-        } else if (quizPhase === 'menu') {
+        } else if (currentPhase === 'menu') {
             const menuOptions = document.querySelectorAll('.menu-option');
 
             // Remove current selection
@@ -111,7 +262,7 @@
     }
 
     function submitAnswer() {
-        if (quizPhase !== 'answer') return;
+        if (currentPhase !== 'answer') return;
 
         clearInterval(timerInterval);
 
@@ -137,52 +288,29 @@
     }
 
     function showResult(isCorrect) {
-        const resultScreen = document.getElementById('result-screen');
         const resultTitle = document.getElementById('result-title');
-        const highlightImage = document.getElementById('highlight-image');
-        const resultImage = document.getElementById('result-image');
+        const highlightImage = document.getElementById('result-highlight-image');
+        const resultImage = document.getElementById('result-animal-image');
         const resultDescription = document.getElementById('result-description');
-
-        // Change phase to 'result' so select button knows we're showing results
-        quizPhase = 'result';
 
         if (isCorrect) {
             resultTitle.textContent = `Correct! Het is een ${currentQuiz.animalName}!`;
             resultTitle.className = 'success';
-            highlightImage.src = currentQuiz.highlightImage;
-            resultImage.src = currentQuiz.animalImage;
-            resultDescription.textContent = currentQuiz.description;
         } else {
             resultTitle.textContent = 'Helaas, dat was niet juist!';
             resultTitle.className = 'failure';
-            highlightImage.src = currentQuiz.highlightImage;
-            resultImage.src = currentQuiz.animalImage;
+        }
+
+        highlightImage.src = currentQuiz.highlightImage;
+        resultImage.src = currentQuiz.animalImage;
+
+        if (isCorrect) {
+            resultDescription.textContent = currentQuiz.description;
+        } else {
             resultDescription.textContent = `Het juiste antwoord was: ${currentQuiz.animalName}. ${currentQuiz.description}`;
         }
 
-        resultScreen.classList.add('show');
-    }
-
-    function showMenu() {
-        // Hide result screen
-        const resultScreen = document.getElementById('result-screen');
-        resultScreen.classList.remove('show');
-
-        // Show menu screen
-        const menuScreen = document.getElementById('menu-screen');
-        const menuOptions = menuScreen.querySelectorAll('.menu-option');
-
-        // Reset and select first option
-        selectedMenuIndex = 0;
-        menuOptions.forEach((option, index) => {
-            option.classList.remove('selected');
-            if (index === 0) {
-                option.classList.add('selected');
-            }
-        });
-
-        quizPhase = 'menu';
-        menuScreen.classList.add('show');
+        setPhase('result');
     }
 
     function handleMenuSelection() {
@@ -190,25 +318,30 @@
         const selectedOption = menuOptions[selectedMenuIndex];
         const action = selectedOption.getAttribute('data-action');
 
-        // Hide menu
-        const menuScreen = document.getElementById('menu-screen');
-        menuScreen.classList.remove('show');
-
         switch (action) {
             case 'continue':
-                // Continue playing in same continent
-                const continentToUse = currentContinentKey || "afrika";
-                endGame();
+                // Save continent before ending game
+                const continentToRestart = currentContinentKey;
+                console.log('Continuing in continent:', continentToRestart);
+
+                // End current game but don't reset continent yet
+                gameActive = false;
+                clearInterval(timerInterval);
+                document.dispatchEvent(new CustomEvent('game:end'));
+                currentQuiz = null;
+                quizChoices = [];
+
+                // Start new game in same continent
                 setTimeout(() => {
-                    const quiz = getRandomQuiz(continentToUse);
+                    const quiz = getRandomQuiz(continentToRestart);
                     if (quiz) {
-                        startGame(quiz, continentToUse);
+                        startGame(quiz, continentToRestart);
                     }
                 }, 100);
                 break;
             case 'change':
-                // TODO: Change continent - not implemented yet
-                console.log('Change continent not implemented yet');
+                // Change continent - go back to start
+                console.log('Change continent - returning to start');
                 endGame();
                 break;
             case 'stop':
@@ -222,23 +355,28 @@
         clearInterval(timerInterval);
         let timeLeft = duration;
         const display = document.getElementById("timer");
-        display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+        if (display) {
+            display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+        }
 
         timerInterval = setInterval(() => {
             timeLeft--;
-            display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+            if (display) {
+                display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+            }
 
-            // Show choices immediately
-            if (timeLeft === 29 && quizPhase === 'camouflage') {
-                quizPhase = 'answer';
-                displayQuizChoices();
+            // Switch to answer phase at 29 seconds
+            if (timeLeft === 29 && currentPhase === 'camouflage') {
+                setPhase('answer');
             }
 
             if (timeLeft <= 0) {
                 clearInterval(timerInterval);
-                display.textContent = "00:00";
+                if (display) {
+                    display.textContent = "00:00";
+                }
 
-                if (quizPhase === 'answer') {
+                if (currentPhase === 'answer') {
                     submitAnswer();
                 }
             }
@@ -250,7 +388,6 @@
         gameActive = true;
         currentQuiz = quiz;
         currentContinentKey = continentKey;
-        quizPhase = 'camouflage';
 
         console.log('Starting game with quiz:', quiz);
 
@@ -261,48 +398,8 @@
             return;
         }
 
-        // Show continent name
-        if (continentKey && gameData.continents[continentKey]) {
-            const continentDisplay = document.getElementById('continent-name');
-            if (continentDisplay) {
-                continentDisplay.textContent = gameData.continents[continentKey].name;
-                continentDisplay.classList.add('show');
-            }
-        }
-
-        // Emit game start event
-        document.dispatchEvent(new CustomEvent('game:start', { detail: { quiz } }));
-
-        // Update animal image (show camouflage)
-        const animalImg = document.getElementById("photoCamouflage");
-        animalImg.src = quiz.camouflageImage;
-
-        // Show photo
-        document.getElementById("photoCamouflage").classList.remove("show");
-        document.getElementById("photo2").classList.remove("show");
-        document.getElementById("photoCamouflage").classList.remove("show");
-        animalImg.classList.add("show");
-
-        // Show timer and hint counter
-        const timer = document.getElementById('timer');
-        if (timer) {
-            timer.style.display = 'inline-block';
-        }
-        const hintCounter = document.getElementById('hint-counter');
-        if (hintCounter) {
-            hintCounter.style.display = 'block';
-        }
-
-        // Hide quiz choices initially
-        const choicesContainer = document.getElementById('quiz-choices');
-        choicesContainer.classList.remove('show');
-
-        // Start LEDs (white)
-        fetch('/makey/start', { method: 'POST' })
-            .then(r => r.json())
-            .then(data => console.log('Game started:', data));
-
-        startTimer(30);
+        // Start with camouflage phase
+        setPhase('camouflage');
     }
 
     function endGame() {
@@ -312,53 +409,13 @@
         // Emit game end event
         document.dispatchEvent(new CustomEvent('game:end'));
 
-        // Hide continent name
-        const continentDisplay = document.getElementById('continent-name');
-        if (continentDisplay) {
-            continentDisplay.classList.remove('show');
-        }
-
-        // Hide timer
-        const timer = document.getElementById('timer');
-        if (timer) {
-            timer.style.display = 'none';
-        }
-
-        // Hide hint counter
-        const hintCounter = document.getElementById('hint-counter');
-        if (hintCounter) {
-            hintCounter.style.display = 'none';
-        }
-
-        // Hide photos
-        document.getElementById("photoCamouflage").classList.remove("show");
-        document.getElementById("photo2").classList.remove("show");
-        document.getElementById("photoCamouflage").classList.remove("show");
-
-        // Hide hint image
-        const hintImage = document.getElementById('hint-image');
-        if (hintImage) {
-            hintImage.classList.remove('show');
-        }
-
-        // Hide quiz choices
-        const choicesContainer = document.getElementById('quiz-choices');
-        choicesContainer.classList.remove('show');
-
-        // Hide result screen
-        const resultScreen = document.getElementById('result-screen');
-        resultScreen.classList.remove('show');
-
-        // Hide menu screen
-        const menuScreen = document.getElementById('menu-screen');
-        if (menuScreen) {
-            menuScreen.classList.remove('show');
-        }
-
-        // Reset quiz phase
-        quizPhase = 'camouflage';
+        // Reset state
         currentQuiz = null;
         quizChoices = [];
+        currentContinentKey = null;
+
+        // Return to start screen
+        setPhase('index');
 
         // Stop LEDs (red)
         fetch('/makey/stop', { method: 'POST' })
@@ -371,7 +428,7 @@
         keysPressed[event.code] = true;
 
         // Handle quiz navigation and selection
-        if (gameActive && quizPhase === 'answer') {
+        if (gameActive && currentPhase === 'answer') {
             if (event.code === 'KeyA') {
                 moveSelection('left');
                 return;
@@ -382,7 +439,7 @@
         }
 
         // Handle menu navigation
-        if (quizPhase === 'menu') {
+        if (currentPhase === 'menu') {
             if (event.code === 'KeyD') {
                 moveSelection('down');
                 return;
@@ -393,7 +450,7 @@
         }
 
         // Start new game
-        if (!gameActive) {
+        if (!gameActive && currentPhase === 'index') {
             switch (event.code) {
                 case "Space": {
                     const quiz = getRandomQuiz("afrika");
@@ -420,23 +477,10 @@
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("keyup", handleKeyUp);
 
-    // Next button handler (replaces restart button)
-    const nextButton = document.getElementById('next-button');
-    if (nextButton) {
-        nextButton.addEventListener('click', () => {
-            showMenu();
-        });
-    }
-
-
-
-    // Load game data on page load
-    loadGameData();
-
     // Handle physical select button press
     function handleSelectButton(data) {
         console.log('Select button pressed:', data);
-        console.log('Current state - gameActive:', gameActive, 'quizPhase:', quizPhase);
+        console.log('Current state - gameActive:', gameActive, 'currentPhase:', currentPhase);
 
         // Debounce to prevent multiple rapid presses
         if (selectButtonDebounce) {
@@ -447,26 +491,38 @@
         setTimeout(() => { selectButtonDebounce = false; }, 500);
 
         // Check if on menu screen
-        if (quizPhase === 'menu') {
+        if (currentPhase === 'menu') {
             console.log('Menu selection confirmed');
             handleMenuSelection();
             return;
         }
 
         // Check if on result screen
-        const resultScreen = document.getElementById('result-screen');
-        if (resultScreen && resultScreen.classList.contains('show')) {
+        if (currentPhase === 'result') {
             console.log('Moving to menu from result screen');
-            showMenu();
+            setPhase('menu');
             return;
         }
 
         // Submit answer if in quiz and answering phase
-        if (gameActive && quizPhase === 'answer') {
+        if (gameActive && currentPhase === 'answer') {
             console.log('Submitting answer');
             submitAnswer();
             return;
         }
+    }
+
+    // Initialize application
+    async function initialize() {
+        await loadGameData();
+        setPhase('index');
+    }
+
+    // Start initialization when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialize);
+    } else {
+        initialize();
     }
 
     // Export to global scope

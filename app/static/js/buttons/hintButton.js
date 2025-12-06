@@ -18,14 +18,15 @@
             const currentQuiz = window.Game && window.Game.getCurrentQuiz();
             if (currentQuiz && currentQuiz.hints && currentQuiz.hints[hintLevel - 1]) {
                 hintImage.src = currentQuiz.hints[hintLevel - 1];
-                hintImage.classList.add('show');
+                hintImage.style.display = 'block';
             }
         } else if (hintImage) {
-            hintImage.classList.remove('show');
+            hintImage.style.display = 'none';
         }
     }
 
     function showNextHint() {
+        // Check if game is active
         if (!window.Game || !window.Game.isActive()) {
             console.log('Game not active, hint button ignored');
             return;
