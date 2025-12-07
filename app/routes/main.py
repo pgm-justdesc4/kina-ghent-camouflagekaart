@@ -160,3 +160,24 @@ def hint_led_off_route():
 def hint_led_blink_route():
     hint_led_blink()
     return jsonify(state='blink')
+
+
+@bp.post('/sound/led/on')
+def sound_led_on_route():
+    from app.services.arduinoButtons import sound_led_on
+    sound_led_on()
+    return jsonify(state='on')
+
+
+@bp.post('/sound/led/off')
+def sound_led_off_route():
+    from app.services.arduinoButtons import sound_led_off
+    sound_led_off()
+    return jsonify(state='off')
+
+
+@bp.post('/sound/led/blink')
+def sound_led_blink_route():
+    from app.services.arduinoButtons import sound_led_blink
+    sound_led_blink()
+    return jsonify(state='blink')

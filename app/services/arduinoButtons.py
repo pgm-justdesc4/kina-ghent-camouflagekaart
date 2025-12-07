@@ -79,22 +79,12 @@ class ArduinoController:
                 time.sleep(0.1)
     
     def start_playing(self):
-        """Sound started - turn LED ON"""
+        """Sound started - track state only"""
         self._is_playing = True
-        if self.serial:
-            try:
-                self.serial.write(b"LED1_ON\n")
-            except Exception as e:
-                print(f"Failed to send LED1_ON: {e}")
     
     def stop_playing(self):
-        """Sound stopped - turn LED OFF"""
+        """Sound stopped - track state only"""
         self._is_playing = False
-        if self.serial:
-            try:
-                self.serial.write(b"LED1_OFF\n")
-            except Exception as e:
-                print(f"Failed to send LED1_OFF: {e}")
     
     def hint_led_on(self):
         """Turn hint LED (LED2) ON"""
@@ -119,6 +109,30 @@ class ArduinoController:
                 self.serial.write(b"LED2_BLINK\n")
             except Exception as e:
                 print(f"Failed to send LED2_BLINK: {e}")
+    
+    def sound_led_on(self):
+        """Turn sound LED (LED1) ON"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED1_ON\n")
+            except Exception as e:
+                print(f"Failed to send LED1_ON: {e}")
+    
+    def sound_led_off(self):
+        """Turn sound LED (LED1) OFF"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED1_OFF\n")
+            except Exception as e:
+                print(f"Failed to send LED1_OFF: {e}")
+    
+    def sound_led_blink(self):
+        """Blink sound LED (LED1)"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED1_BLINK\n")
+            except Exception as e:
+                print(f"Failed to send LED1_BLINK: {e}")
     
     @property
     def is_playing(self) -> bool:
@@ -162,15 +176,15 @@ def initialize_hardware() -> None:
 
 
 def start_playing() -> None:
-    """Start sound playback - LED turns OFF"""
+    """Start sound playback - no LED control"""
     if _arduino:
-        _arduino.start_playing()
+        _arduino._is_playing = True
 
 
 def stop_playing() -> None:
-    """Stop sound playback - LED turns ON"""
+    """Stop sound playback - no LED control"""
     if _arduino:
-        _arduino.stop_playing()
+        _arduino._is_playing = False
 
 
 def play_with_duration(duration: float) -> None:
@@ -229,3 +243,21 @@ def hint_led_blink() -> None:
     """Blink hint LED"""
     if _arduino:
         _arduino.hint_led_blink()
+
+
+def sound_led_on() -> None:
+    """Turn sound LED ON"""
+    if _arduino:
+        _arduino.sound_led_on()
+
+
+def sound_led_off() -> None:
+    """Turn sound LED OFF"""
+    if _arduino:
+        _arduino.sound_led_off()
+
+
+def sound_led_blink() -> None:
+    """Blink sound LED"""
+    if _arduino:
+        _arduino.sound_led_blink()

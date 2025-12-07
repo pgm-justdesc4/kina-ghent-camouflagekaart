@@ -118,6 +118,11 @@
             window.HintButton.resetHints();
         }
 
+        // Reset sounds
+        if (window.SoundButton) {
+            window.SoundButton.resetSounds();
+        }
+
         // Show continent name
         if (currentContinentKey && gameData.continents[currentContinentKey]) {
             const continentDisplay = document.getElementById('continent-name');
@@ -143,6 +148,10 @@
 
         if (window.HintButton && window.HintButton.stopHintTimer) {
             window.HintButton.stopHintTimer();
+        }
+
+        if (window.SoundButton && window.SoundButton.stopSoundTimer) {
+            window.SoundButton.stopSoundTimer();
         }
     }
 
@@ -447,6 +456,11 @@
             window.HintButton.stopHintTimer();
         }
 
+        // Stop sound timer
+        if (window.SoundButton) {
+            window.SoundButton.stopSoundTimer();
+        }
+
         // Reset state
         currentQuiz = null;
         quizChoices = [];
@@ -468,6 +482,11 @@
         // Stop hint timer
         if (window.HintButton) {
             window.HintButton.stopHintTimer();
+        }
+
+        // Stop sound timer
+        if (window.SoundButton) {
+            window.SoundButton.stopSoundTimer();
         }
 
         // Reset state
