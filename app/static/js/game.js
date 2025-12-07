@@ -1,7 +1,7 @@
 (function () {
     // Game state
     let gameActive = false;
-    let currentPhase = 'index';
+    let currentPhase = 'main-menu';
     let currentQuiz = null;
     let quizChoices = [];
     let currentContinentKey = null;
@@ -10,16 +10,17 @@
     let selectedChoiceIndex = 0;
     let selectButtonDebounce = false;
     let selectedMenuIndex = 0;
+    let selectedMainMenuIndex = 0;
     let gameData = null;
 
     // Screen management
     function showScreen(screenId) {
         const screens = document.querySelectorAll('.screen');
-        screens.forEach(screen => screen.classList.remove('active'));
+        screens.forEach(screen => screen.classList.remove('screen--active'));
 
         const targetScreen = document.getElementById(screenId);
         if (targetScreen) {
-            targetScreen.classList.add('active');
+            targetScreen.classList.add('screen--active');
             console.log('Showing screen:', screenId);
         } else {
             console.error('Screen not found:', screenId);
@@ -32,14 +33,20 @@
         console.log('Phase changed to:', phase);
 
         switch (phase) {
-            case 'index':
-                initializeIndexPhase();
+            case 'main-menu':
+                initializeMainMenuPhase();
                 break;
-            case 'camouflage':
-                initializeCamouflagePhase();
+            case 'info':
+                initializeInfoPhase();
+                break;
+            case 'continents':
+                initializeContinentsPhase();
+                break;
+            case 'quiz':
+                initializeQuizPhase();
                 break;
             case 'answer':
-                initializeAnswerPhase();
+                showScreen('screen-quiz');
                 break;
             case 'result':
                 initializeResultPhase();
@@ -50,11 +57,30 @@
         }
     }
 
-    function initializeIndexPhase() {
-        showScreen('screen-index');
+    function initializeMainMenuPhase() {
+        showScreen('screen-main-menu');
+
+        const menuOptions = document.querySelectorAll('.main-menu__option');
+
+        // Reset and select first option
+        selectedMainMenuIndex = 0;
+        menuOptions.forEach((option, index) => {
+            option.classList.remove('main-menu__option--selected');
+            if (index === 0) {
+                option.classList.add('main-menu__option--selected');
+            }
+        });
     }
 
-    function initializeCamouflagePhase() {
+    function initializeInfoPhase() {
+        showScreen('screen-info');
+    }
+
+    function initializeContinentsPhase() {
+        showScreen('screen-continents');
+    }
+
+    function initializeQuizPhase() {
         showScreen('screen-quiz');
 
         // Show continent name
@@ -65,7 +91,7 @@
             }
         }
 
-        // Update animal image (show camouflage)
+        // Show camouflage image
         const animalImg = document.getElementById("photoCamouflage");
         if (animalImg && currentQuiz) {
             animalImg.src = currentQuiz.camouflageImage;
@@ -85,30 +111,12 @@
         const hintCounter = document.getElementById('hint-counter');
         if (hintCounter) {
             hintCounter.style.display = 'block';
-            hintCounter.textContent = '0/3';
         }
 
-        // Hide hint image
-        const hintImage = document.getElementById('hint-image');
-        if (hintImage) {
-            hintImage.style.display = 'none';
+        // Reset hints
+        if (window.HintButton) {
+            window.HintButton.resetHints();
         }
-
-        // Emit game start event
-        document.dispatchEvent(new CustomEvent('game:start', { detail: { quiz: currentQuiz } }));
-
-        // Start LEDs (white)
-        fetch('/makey/start', { method: 'POST' })
-            .then(r => r.json())
-            .then(data => console.log('Game started:', data));
-
-        // Start timer
-        startTimer(30);
-    }
-
-    function initializeAnswerPhase() {
-        // Keep quiz screen visible
-        showScreen('screen-quiz');
 
         // Show continent name
         if (currentContinentKey && gameData.continents[currentContinentKey]) {
@@ -118,47 +126,39 @@
             }
         }
 
-        // Display quiz choices
+        // Prepare quiz choices (hidden until answer phase)
         displayQuizChoices();
 
-        const timer = document.getElementById('timer');
-        if (timer) {
-            timer.style.display = 'inline-block';
-        }
+        // Start LEDs (white)
+        fetch('/makey/start', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Game started:', data));
 
-        const hintCounter = document.getElementById('hint-counter');
-        if (hintCounter) {
-            hintCounter.style.display = 'block';
-        }
+        // Start timer
+        startTimer(120);
     }
 
     function initializeResultPhase() {
         showScreen('screen-result');
-        setupResultButton();
+
+        if (window.HintButton && window.HintButton.stopHintTimer) {
+            window.HintButton.stopHintTimer();
+        }
     }
 
     function initializeMenuPhase() {
         showScreen('screen-menu');
 
-        const menuOptions = document.querySelectorAll('.menu-option');
+        const menuOptions = document.querySelectorAll('.menu__option');
 
         // Reset and select first option
         selectedMenuIndex = 0;
         menuOptions.forEach((option, index) => {
-            option.classList.remove('selected');
+            option.classList.remove('menu__option--selected');
             if (index === 0) {
-                option.classList.add('selected');
+                option.classList.add('menu__option--selected');
             }
         });
-    }
-
-    function setupResultButton() {
-        const nextButton = document.getElementById('next-button');
-        if (nextButton) {
-            nextButton.onclick = () => {
-                setPhase('menu');
-            };
-        }
     }
 
     // Load game data from JSON
@@ -210,29 +210,44 @@
 
     function displayQuizChoices() {
         const choicesContainer = document.getElementById('quiz-choices');
-        const choiceElements = choicesContainer.querySelectorAll('.choice');
+        const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
 
         quizChoices.forEach((quiz, index) => {
             const choiceEl = choiceElements[index];
             const img = choiceEl.querySelector('img');
             img.src = quiz.animalImage;
             img.alt = quiz.animalName;
-            choiceEl.classList.remove('selected', 'correct', 'incorrect');
+            choiceEl.classList.remove('quiz__choice--selected', 'quiz__choice--correct', 'quiz__choice--incorrect');
         });
 
         // Select first choice by default
         selectedChoiceIndex = 0;
-        choiceElements[0].classList.add('selected');
+        choiceElements[0].classList.add('quiz__choice--selected');
         choicesContainer.style.display = 'grid';
     }
 
     function moveSelection(direction) {
-        if (currentPhase === 'answer') {
-            const choicesContainer = document.getElementById('quiz-choices');
-            const choiceElements = choicesContainer.querySelectorAll('.choice');
+        if (currentPhase === 'main-menu') {
+            const menuOptions = document.querySelectorAll('.main-menu__option');
 
             // Remove current selection
-            choiceElements[selectedChoiceIndex].classList.remove('selected');
+            menuOptions[selectedMainMenuIndex].classList.remove('main-menu__option--selected');
+
+            // Update selection (2 options: start/info)
+            if (direction === 'up') {
+                selectedMainMenuIndex = (selectedMainMenuIndex - 1 + 2) % 2;
+            } else if (direction === 'down') {
+                selectedMainMenuIndex = (selectedMainMenuIndex + 1) % 2;
+            }
+
+            // Add new selection
+            menuOptions[selectedMainMenuIndex].classList.add('main-menu__option--selected');
+        } else if (currentPhase === 'answer') {
+            const choicesContainer = document.getElementById('quiz-choices');
+            const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
+
+            // Remove current selection
+            choiceElements[selectedChoiceIndex].classList.remove('quiz__choice--selected');
 
             // Update selection (3 choices total)
             if (direction === 'left') {
@@ -242,12 +257,12 @@
             }
 
             // Add new selection
-            choiceElements[selectedChoiceIndex].classList.add('selected');
+            choiceElements[selectedChoiceIndex].classList.add('quiz__choice--selected');
         } else if (currentPhase === 'menu') {
-            const menuOptions = document.querySelectorAll('.menu-option');
+            const menuOptions = document.querySelectorAll('.menu__option');
 
             // Remove current selection
-            menuOptions[selectedMenuIndex].classList.remove('selected');
+            menuOptions[selectedMenuIndex].classList.remove('menu__option--selected');
 
             // Update selection (3 menu options total)
             if (direction === 'up') {
@@ -257,7 +272,7 @@
             }
 
             // Add new selection
-            menuOptions[selectedMenuIndex].classList.add('selected');
+            menuOptions[selectedMenuIndex].classList.add('menu__option--selected');
         }
     }
 
@@ -271,13 +286,13 @@
 
         // Show correct/incorrect styling
         const choicesContainer = document.getElementById('quiz-choices');
-        const choiceElements = choicesContainer.querySelectorAll('.choice');
+        const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
 
         quizChoices.forEach((quiz, index) => {
             if (quiz.id === currentQuiz.id) {
-                choiceElements[index].classList.add('correct');
+                choiceElements[index].classList.add('quiz__choice--correct');
             } else if (index === selectedChoiceIndex && !isCorrect) {
-                choiceElements[index].classList.add('incorrect');
+                choiceElements[index].classList.add('quiz__choice--incorrect');
             }
         });
 
@@ -295,10 +310,10 @@
 
         if (isCorrect) {
             resultTitle.textContent = `Correct! Het is een ${currentQuiz.animalName}!`;
-            resultTitle.className = 'success';
+            resultTitle.className = 'result__title result__title--success';
         } else {
             resultTitle.textContent = 'Helaas, dat was niet juist!';
-            resultTitle.className = 'failure';
+            resultTitle.className = 'result__title result__title--failure';
         }
 
         highlightImage.src = currentQuiz.highlightImage;
@@ -313,8 +328,25 @@
         setPhase('result');
     }
 
+    function handleMainMenuSelection() {
+        const menuOptions = document.querySelectorAll('.main-menu__option');
+        const selectedOption = menuOptions[selectedMainMenuIndex];
+        const action = selectedOption.getAttribute('data-action');
+
+        switch (action) {
+            case 'start':
+                console.log('Starting game - going to continents');
+                setPhase('continents');
+                break;
+            case 'info':
+                console.log('Opening info screen');
+                setPhase('info');
+                break;
+        }
+    }
+
     function handleMenuSelection() {
-        const menuOptions = document.querySelectorAll('.menu-option');
+        const menuOptions = document.querySelectorAll('.menu__option');
         const selectedOption = menuOptions[selectedMenuIndex];
         const action = selectedOption.getAttribute('data-action');
 
@@ -340,12 +372,9 @@
                 }, 100);
                 break;
             case 'change':
-                // Change continent - go back to start
-                console.log('Change continent - returning to start');
-                endGame();
+                returnToContinents();
                 break;
             case 'stop':
-                // Stop playing - go back to start screen
                 endGame();
                 break;
         }
@@ -355,18 +384,25 @@
         clearInterval(timerInterval);
         let timeLeft = duration;
         const display = document.getElementById("timer");
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins < 10 ? "0" : ""}${mins}:${secs < 10 ? "0" : ""}${secs}`;
+        }
+
         if (display) {
-            display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+            display.textContent = formatTime(timeLeft);
         }
 
         timerInterval = setInterval(() => {
             timeLeft--;
             if (display) {
-                display.textContent = `00:${timeLeft < 10 ? "0" : ""}${timeLeft}`;
+                display.textContent = formatTime(timeLeft);
             }
 
-            // Switch to answer phase at 29 seconds
-            if (timeLeft === 29 && currentPhase === 'camouflage') {
+            // Switch to answer phase at 119 seconds (after 1 second)
+            if (timeLeft === 119 && currentPhase === 'quiz') {
                 setPhase('answer');
             }
 
@@ -398,26 +434,51 @@
             return;
         }
 
-        // Start with camouflage phase
-        setPhase('camouflage');
+        // Start with quiz phase
+        setPhase('quiz');
     }
 
     function endGame() {
         gameActive = false;
         clearInterval(timerInterval);
 
-        // Emit game end event
-        document.dispatchEvent(new CustomEvent('game:end'));
+        // Stop hint timer
+        if (window.HintButton) {
+            window.HintButton.stopHintTimer();
+        }
 
         // Reset state
         currentQuiz = null;
         quizChoices = [];
         currentContinentKey = null;
 
-        // Return to start screen
-        setPhase('index');
+        // Return to main menu
+        setPhase('main-menu');
 
         // Stop LEDs (red)
+        fetch('/makey/stop', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Game stopped:', data));
+    }
+
+    function returnToContinents() {
+        gameActive = false;
+        clearInterval(timerInterval);
+
+        // Stop hint timer
+        if (window.HintButton) {
+            window.HintButton.stopHintTimer();
+        }
+
+        // Reset state
+        currentQuiz = null;
+        quizChoices = [];
+        currentContinentKey = null;
+
+        // Go to continents screen
+        setPhase('continents');
+
+        // Stop LEDs
         fetch('/makey/stop', { method: 'POST' })
             .then(r => r.json())
             .then(data => console.log('Game stopped:', data));
@@ -426,6 +487,17 @@
     function handleKeyDown(event) {
         if (keysPressed[event.code]) return;
         keysPressed[event.code] = true;
+
+        // Handle main menu navigation
+        if (currentPhase === 'main-menu') {
+            if (event.code === 'KeyW') {
+                moveSelection('up');
+                return;
+            } else if (event.code === 'KeyS') {
+                moveSelection('down');
+                return;
+            }
+        }
 
         // Handle quiz navigation and selection
         if (gameActive && currentPhase === 'answer') {
@@ -449,8 +521,8 @@
             }
         }
 
-        // Start new game
-        if (!gameActive && currentPhase === 'index') {
+        // Start new game from continents screen
+        if (!gameActive && currentPhase === 'continents') {
             switch (event.code) {
                 case "Space": {
                     const quiz = getRandomQuiz("afrika");
@@ -490,6 +562,20 @@
         selectButtonDebounce = true;
         setTimeout(() => { selectButtonDebounce = false; }, 500);
 
+        // Check if on main menu
+        if (currentPhase === 'main-menu') {
+            console.log('Main menu selection confirmed');
+            handleMainMenuSelection();
+            return;
+        }
+
+        // Check if on info screen - go back to main menu
+        if (currentPhase === 'info') {
+            console.log('Returning to main menu from info screen');
+            setPhase('main-menu');
+            return;
+        }
+
         // Check if on menu screen
         if (currentPhase === 'menu') {
             console.log('Menu selection confirmed');
@@ -504,7 +590,7 @@
             return;
         }
 
-        // Submit answer if in quiz and answering phase
+        // Submit answer if in answer phase
         if (gameActive && currentPhase === 'answer') {
             console.log('Submitting answer');
             submitAnswer();
@@ -515,7 +601,7 @@
     // Initialize application
     async function initialize() {
         await loadGameData();
-        setPhase('index');
+        setPhase('main-menu');
     }
 
     // Start initialization when DOM is ready

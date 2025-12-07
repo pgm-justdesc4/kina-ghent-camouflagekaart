@@ -96,6 +96,30 @@ class ArduinoController:
             except Exception as e:
                 print(f"Failed to send LED1_OFF: {e}")
     
+    def hint_led_on(self):
+        """Turn hint LED (LED2) ON"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED2_ON\n")
+            except Exception as e:
+                print(f"Failed to send LED2_ON: {e}")
+    
+    def hint_led_off(self):
+        """Turn hint LED (LED2) OFF"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED2_OFF\n")
+            except Exception as e:
+                print(f"Failed to send LED2_OFF: {e}")
+    
+    def hint_led_blink(self):
+        """Blink hint LED (LED2)"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED2_BLINK\n")
+            except Exception as e:
+                print(f"Failed to send LED2_BLINK: {e}")
+    
     @property
     def is_playing(self) -> bool:
         return self._is_playing
@@ -187,3 +211,21 @@ def set_button3_callback(callback: Callable[[], None]) -> None:
     _button3_callback = callback
     if _arduino:
         _arduino.set_button3_callback(callback)
+
+
+def hint_led_on() -> None:
+    """Turn hint LED ON"""
+    if _arduino:
+        _arduino.hint_led_on()
+
+
+def hint_led_off() -> None:
+    """Turn hint LED OFF"""
+    if _arduino:
+        _arduino.hint_led_off()
+
+
+def hint_led_blink() -> None:
+    """Blink hint LED"""
+    if _arduino:
+        _arduino.hint_led_blink()

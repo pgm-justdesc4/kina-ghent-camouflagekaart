@@ -7,72 +7,100 @@
   <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
-  <!-- Index Screen -->
-  <div id="screen-index" class="screen active">
-    <div class="index-screen">
-      <div class="game-info">
-        <h1>Selecteer een continent</h1>
-        <strong>SPACE KEY = AFRIKA</strong>
+  <!-- Main Menu Screen -->
+  <div id="screen-main-menu" class="screen screen--active">
+    <div class="main-menu">
+      <h1 class="main-menu__title">Camouflagekaart Quiz</h1>
+      <div class="main-menu__options">
+        <div class="main-menu__option" data-action="start">
+          <p class="main-menu__option-text">Start</p>
+        </div>
+        <div class="main-menu__option" data-action="info">
+          <p class="main-menu__option-text">Uitleg</p>
+        </div>
+      </div>
+      <div class="main-menu__instructions">
+        <p>Gebruik de Joystick om te navigeren en de Bevestig knop om te kiezen</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Screen -->
+  <div id="screen-info" class="screen">
+    <div class="info">
+      <h1 class="info__title">Uitleg</h1>
+      <div class="info__content">
+        <p class="info__footer">Druk op de Bevestig knop om terug te gaan naar het hoofdmenu</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continents Screen -->
+  <div id="screen-continents" class="screen">
+    <div class="continents">
+      <div class="continents__info">
+        <h1 class="continents__title">Selecteer een continent</h1>
+        <strong class="continents__instruction">SPACE KEY = AFRIKA</strong>
       </div>
     </div>
   </div>
 
   <!-- Quiz Screen -->
   <div id="screen-quiz" class="screen">
-    <div class="quiz-screen">
-      <div id="continent-name" class="continent-name"></div>
+    <div class="quiz">
+      <div id="continent-name" class="quiz__continent"></div>
       
-      <div class="photo-container">
-        <img id="photoCamouflage" class="active" src="" alt="Camouflage Dier">
-        <img id="hint-image" class="hint-overlay" alt="Hint">
+      <div class="quiz__photo-container">
+        <img id="photoCamouflage" class="quiz__photo quiz__photo--active" src="" alt="Camouflage Dier">
+        <img id="hint-image" class="quiz__photo-hint" alt="Hint">
       </div>
 
-      <div id="quiz-choices" class="quiz-choices" style="display: none;">
-        <div class="choice" data-index="0">
-          <img src="" alt="Choice 1">
+      <div id="quiz-choices" class="quiz__choices" style="display: none;">
+        <div class="quiz__choice" data-index="0">
+          <img class="quiz__choice-img" src="" alt="Choice 1">
         </div>
-        <div class="choice" data-index="1">
-          <img src="" alt="Choice 2">
+        <div class="quiz__choice" data-index="1">
+          <img class="quiz__choice-img" src="" alt="Choice 2">
         </div>
-        <div class="choice" data-index="2">
-          <img src="" alt="Choice 3">
+        <div class="quiz__choice" data-index="2">
+          <img class="quiz__choice-img" src="" alt="Choice 3">
         </div>
       </div>
 
-      <div id="hint-counter" class="hint-counter">0/3</div>
-      <div id="timer">00:30</div>
+      <div id="hint-counter" class="quiz__hint-counter">0/3</div>
+      <div id="timer" class="quiz__timer">00:30</div>
     </div>
   </div>
 
   <!-- Result Screen -->
   <div id="screen-result" class="screen">
-    <div class="result-screen-page">
-      <div class="result-content">
-        <h2 id="result-title"></h2>
-        <div class="result-images">
-          <img id="result-highlight-image" src="" alt="Highlight animal">
-          <img id="result-animal-image" src="" alt="Animal">
+    <div class="result">
+      <div class="result__content">
+        <h2 id="result-title" class="result__title"></h2>
+        <div class="result__images">
+          <img id="result-highlight-image" class="result__image" src="" alt="Highlight animal">
+          <img id="result-animal-image" class="result__image" src="" alt="Animal">
         </div>
-        <p id="result-description" class="result-description"></p>
-        <button id="next-button" class="restart-button">Volgende</button>
+        <p id="result-description" class="result__description"></p>
+        <p class="result__instruction">Druk op de Bevestig knop om door te gaan</p>
       </div>
     </div>
   </div>
 
   <!-- Menu Screen -->
   <div id="screen-menu" class="screen">
-    <div class="menu-screen-page">
-      <div class="menu-content">
-        <h2>Wat wil je doen?</h2>
-        <div class="menu-options">
-          <div class="menu-option" data-action="continue">
-            <p>Verder spelen in hetzelfde continent</p>
+    <div class="menu">
+      <div class="menu__content">
+        <h2 class="menu__title">Wat wil je doen?</h2>
+        <div class="menu__options">
+          <div class="menu__option" data-action="continue">
+            <p class="menu__option-text">Verder spelen in hetzelfde continent</p>
           </div>
-          <div class="menu-option" data-action="change">
-            <p>Veranderen van continent</p>
+          <div class="menu__option" data-action="change">
+            <p class="menu__option-text">Veranderen van continent</p>
           </div>
-          <div class="menu-option" data-action="stop">
-            <p>Stoppen met spelen</p>
+          <div class="menu__option" data-action="stop">
+            <p class="menu__option-text">Stoppen met spelen</p>
           </div>
         </div>
       </div>
