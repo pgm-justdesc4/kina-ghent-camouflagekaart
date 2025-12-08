@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, jsonify, current_app, session, redirect, url_for
-from app.services.arduinoButtons import play_with_duration, stop_playing, playing_state, set_button_callback, set_button2_callback, set_button3_callback, initialize_hardware, hint_led_on, hint_led_off, hint_led_blink
+from app.services.arduinoButtons import play_with_duration, stop_playing, playing_state, set_button_callback, set_button2_callback, set_button3_callback, initialize_hardware, hint_led_on, hint_led_off, hint_led_blink, select_led_on, select_led_off, select_led_blink
 from app.services.makeyButtons import start_game, stop_game, game_state, initialize_makey
 from app import socketio
 import wave
@@ -180,4 +180,22 @@ def sound_led_off_route():
 def sound_led_blink_route():
     from app.services.arduinoButtons import sound_led_blink
     sound_led_blink()
+    return jsonify(state='blink')
+
+
+@bp.post('/select/led/on')
+def select_led_on_route():
+    select_led_on()
+    return jsonify(state='on')
+
+
+@bp.post('/select/led/off')
+def select_led_off_route():
+    select_led_off()
+    return jsonify(state='off')
+
+
+@bp.post('/select/led/blink')
+def select_led_blink_route():
+    select_led_blink()
     return jsonify(state='blink')

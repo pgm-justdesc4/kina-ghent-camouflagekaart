@@ -134,6 +134,30 @@ class ArduinoController:
             except Exception as e:
                 print(f"Failed to send LED1_BLINK: {e}")
     
+    def select_led_on(self):
+        """Turn select LED (LED3) ON"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED3_ON\n")
+            except Exception as e:
+                print(f"Failed to send LED3_ON: {e}")
+    
+    def select_led_off(self):
+        """Turn select LED (LED3) OFF"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED3_OFF\n")
+            except Exception as e:
+                print(f"Failed to send LED3_OFF: {e}")
+    
+    def select_led_blink(self):
+        """Blink select LED (LED3)"""
+        if self.serial:
+            try:
+                self.serial.write(b"LED3_BLINK\n")
+            except Exception as e:
+                print(f"Failed to send LED3_BLINK: {e}")
+    
     @property
     def is_playing(self) -> bool:
         return self._is_playing
@@ -261,3 +285,21 @@ def sound_led_blink() -> None:
     """Blink sound LED"""
     if _arduino:
         _arduino.sound_led_blink()
+
+
+def select_led_on() -> None:
+    """Turn select LED ON"""
+    if _arduino:
+        _arduino.select_led_on()
+
+
+def select_led_off() -> None:
+    """Turn select LED OFF"""
+    if _arduino:
+        _arduino.select_led_off()
+
+
+def select_led_blink() -> None:
+    """Blink select LED"""
+    if _arduino:
+        _arduino.select_led_blink()

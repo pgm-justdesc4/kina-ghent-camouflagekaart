@@ -5,6 +5,31 @@
     let lastSelectTimestamp = 0;
     const DEBOUNCE_DELAY = 500;
 
+    let mainMenuLEDInterval = null;
+
+    function startMainMenuLED() {
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on (main menu):', data));
+
+        // Clear any existing interval
+        stopMainMenuLED();
+
+        // Blink every 30 seconds
+        mainMenuLEDInterval = setInterval(() => {
+            fetch('/select/led/blink', { method: 'POST' })
+                .then(r => r.json())
+                .then(data => console.log('Select LED periodic blink:', data));
+        }, 30000);
+    }
+
+    function stopMainMenuLED() {
+        if (mainMenuLEDInterval) {
+            clearInterval(mainMenuLEDInterval);
+            mainMenuLEDInterval = null;
+        }
+    }
+
     function handleSelectButton(data) {
         console.log('Select button pressed:', data);
 
@@ -69,6 +94,8 @@
 
     window.SelectButton = {
         handleButtonPress,
-        handleSelectButton
+        handleSelectButton,
+        startMainMenuLED,
+        stopMainMenuLED
     };
 })();

@@ -33,7 +33,7 @@ void setup() {
 
   pinMode(buttonPin3, INPUT_PULLUP);
   pinMode(ledPin3, OUTPUT);
-  digitalWrite(ledPin3, HIGH);
+  digitalWrite(ledPin3, LOW);
 
   Serial.begin(9600);
 }
@@ -69,7 +69,7 @@ void loop() {
   if (led3Blinking) {
     if (currentTime - led3BlinkStart >= LED_BLINK_DURATION) {
       led3Blinking = false;
-      digitalWrite(ledPin3, HIGH);
+      digitalWrite(ledPin3, LOW);
     } 
     else if (currentTime - led3LastToggle >= LED_BLINK_INTERVAL) {
       digitalWrite(ledPin3, !digitalRead(ledPin3));
@@ -130,15 +130,15 @@ void loop() {
       digitalWrite(ledPin2, HIGH);
     } else if (command == "LED3_ON") {
       led3Blinking = false;
-      digitalWrite(ledPin3, HIGH);
+      digitalWrite(ledPin3, LOW);
     } else if (command == "LED3_OFF") {
       led3Blinking = false;
-      digitalWrite(ledPin3, LOW);
+      digitalWrite(ledPin3, HIGH);
     } else if (command == "LED3_BLINK") {
       led3Blinking = true;
       led3BlinkStart = millis();
       led3LastToggle = millis();
-      digitalWrite(ledPin3, HIGH);
+      digitalWrite(ledPin3, LOW);
     }
   }
 }

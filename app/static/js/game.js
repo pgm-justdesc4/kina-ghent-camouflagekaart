@@ -71,10 +71,18 @@
                 option.classList.add('main-menu__option--selected');
             }
         });
+
+        if (window.SelectButton) {
+            window.SelectButton.startMainMenuLED();
+        }
     }
 
     function infoPhase() {
         showScreen('screen-info');
+
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on:', data));
     }
 
     function continentsPhase() {
@@ -83,6 +91,13 @@
         if (window.Continents) {
             window.Continents.activate();
         }
+
+        if (window.SelectButton) {
+            window.SelectButton.stopMainMenuLED();
+        }
+        fetch('/select/led/off', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED off:', data));
     }
 
 
@@ -135,6 +150,10 @@
             .then(r => r.json())
             .then(data => console.log('Game started:', data));
 
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on:', data));
+
         // Start timer
         startTimer(120);
     }
@@ -149,6 +168,16 @@
         if (window.SoundButton && window.SoundButton.stopSoundTimer) {
             window.SoundButton.stopSoundTimer();
         }
+
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on:', data));
+
+        setTimeout(() => {
+            fetch('/select/led/blink', { method: 'POST' })
+                .then(r => r.json())
+                .then(data => console.log('Select LED blinking:', data));
+        }, 10000);
     }
 
     function menuPhase() {
@@ -164,6 +193,10 @@
                 option.classList.add('menu__option--selected');
             }
         });
+
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on:', data));
     }
 
     // Load game data from JSON
