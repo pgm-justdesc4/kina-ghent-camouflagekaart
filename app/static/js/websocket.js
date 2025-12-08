@@ -28,13 +28,8 @@
     });
 
     socket.on('select-button_pressed', (data) => {
-        console.log('Select button pressed via websocket:', data);
-
-        // Route to Game handler
-        if (window.Game) {
-            window.Game.handleSelectButton(data);
-        } else {
-            console.log('Game object not found!');
+        if (window.SelectButton) {
+            window.SelectButton.handleButtonPress(data);
         }
     });
 
