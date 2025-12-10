@@ -92,6 +92,14 @@
         }
     }
 
+    // DEBUG: Enter key handler (temporary)
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            console.log('DEBUG: Enter key pressed - triggering select button');
+            handleSelectButton({ timestamp: Date.now(), pressed: true });
+        }
+    });
+
     window.SelectButton = {
         handleButtonPress,
         handleSelectButton,

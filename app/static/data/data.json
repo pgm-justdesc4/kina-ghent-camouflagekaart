@@ -2,6 +2,7 @@
   "continents": {
     "afrika": {
       "name": "Afrika",
+      "color": "64",
       "quizzes": [
         {
           "id": 1,
@@ -49,22 +50,27 @@
     },
     "azie": {
       "name": "Azië",
+      "color": "0",
       "quizzes": []
     },
     "europa": {
       "name": "Europa",
+      "color": "160",
       "quizzes": []
     },
     "noord-amerika": {
       "name": "Noord-Amerika",
+      "color": "32",
       "quizzes": []
     },
     "zuid-amerika": {
       "name": "Zuid-Amerika",
+      "color": "96",
       "quizzes": []
     },
     "oceanie": {
       "name": "Oceanië",
+      "color": "128",
       "quizzes": []
     },
     "antarctica": {
