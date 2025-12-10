@@ -92,7 +92,7 @@
         }
     }
 
-    // DEBUG: Enter key handler (temporary)
+    // DEBUG: Enter key handler
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Enter') {
             console.log('DEBUG: Enter key pressed - triggering select button');

@@ -33,7 +33,7 @@ def _find_arduino_port():
 
 
 class ArduinoController:
-    def __init__(self, port: str = None, baudrate: int = 9600):
+    def __init__(self, port: str = None, baudrate: int = 115200):
         self.port = port or _find_arduino_port()
         self.baudrate = baudrate
         self.serial = None
