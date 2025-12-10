@@ -199,3 +199,23 @@ def select_led_off_route():
 def select_led_blink_route():
     select_led_blink()
     return jsonify(state='blink')
+
+
+@bp.post('/ledstrip/color')
+def ledstrip_color():
+    """Set LED strip color based on hue value or white"""
+    from flask import request
+    data = request.get_json()
+    color_value = data.get('color')
+    
+    from app.services.arduinoButtons import set_ledstrip_color
+    set_ledstrip_color(color_value)
+    return jsonify(state='color_set', color=color_value)
+
+
+@bp.post('/ledstrip/off')
+def ledstrip_off():
+    """Turn off LED strips"""
+    from app.services.arduinoButtons import turn_off_ledstrip
+    turn_off_ledstrip()
+    return jsonify(state='off')

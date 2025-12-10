@@ -70,6 +70,13 @@
                 return { selectedMainMenuIndex, selectedChoiceIndex, selectedMenuIndex };
             }
 
+            case 'selected-continent': {
+                if (window.Game && window.Game.handleSelectedContinentJoystick) {
+                    window.Game.handleSelectedContinentJoystick(direction);
+                }
+                return { selectedMainMenuIndex, selectedChoiceIndex, selectedMenuIndex };
+            }
+
             default:
                 return { selectedMainMenuIndex, selectedChoiceIndex, selectedMenuIndex };
         }

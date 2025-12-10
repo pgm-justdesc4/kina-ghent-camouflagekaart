@@ -39,6 +39,9 @@
             case 'continents':
                 continentsPhase();
                 break;
+            case 'selected-continent':
+                selectedContinentPhase();
+                break;
             case 'quiz':
                 quizPhase();
                 break;
@@ -98,6 +101,90 @@
         fetch('/select/led/off', { method: 'POST' })
             .then(r => r.json())
             .then(data => console.log('Select LED off:', data));
+    }
+
+    let selectedContinentOptionIndex = 1;
+
+    function selectedContinentPhase() {
+        showScreen('screen-selected-continent');
+
+        // Display continent name
+        const continentNameEl = document.getElementById('selected-continent-name');
+        if (continentNameEl && currentContinentKey && gameData.continents[currentContinentKey]) {
+            continentNameEl.textContent = gameData.continents[currentContinentKey].name;
+        }
+
+        // Reset and select default option
+        const options = document.querySelectorAll('.selected-continent__option');
+        options.forEach((option, index) => {
+            option.classList.remove('selected-continent__option--selected');
+            if (index === selectedContinentOptionIndex) {
+                option.classList.add('selected-continent__option--selected');
+            }
+        });
+
+        // Set LED strip color based on continent
+        if (currentContinentKey && gameData.continents[currentContinentKey]) {
+            const color = gameData.continents[currentContinentKey].color;
+            fetch('/ledstrip/color', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ color: color })
+            })
+                .then(r => r.json())
+                .then(data => console.log('LED strip color set:', data));
+        }
+
+        // Turn on select LED
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on (selected continent):', data));
+    }
+
+    // Handle joystick
+    function handleSelectedContinentJoystick(direction) {
+        const options = document.querySelectorAll('.selected-continent__option');
+        if (options.length === 0) return;
+
+        options[selectedContinentOptionIndex].classList.remove('selected-continent__option--selected');
+
+        if (direction === 'left') {
+            selectedContinentOptionIndex = Math.max(0, selectedContinentOptionIndex - 1);
+        } else if (direction === 'right') {
+            selectedContinentOptionIndex = Math.min(options.length - 1, selectedContinentOptionIndex + 1);
+        }
+
+        // Add new selection
+        options[selectedContinentOptionIndex].classList.add('selected-continent__option--selected');
+    }
+
+    function handleSelectedContinentSelection() {
+        const options = document.querySelectorAll('.selected-continent__option');
+        const selectedOption = options[selectedContinentOptionIndex];
+        const action = selectedOption.getAttribute('data-action');
+
+        // Turn off LED strip when leaving this screen
+        fetch('/ledstrip/off', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('LED strip turned off:', data))
+            .catch(err => console.error('Failed to turn off LED strip:', err));
+
+        switch (action) {
+            case 'back':
+                console.log('Going back to continent selection');
+                currentContinentKey = null;
+                setPhase('continents');
+                break;
+            case 'start':
+                console.log('Starting game with continent:', currentContinentKey);
+                if (!gameActive && currentContinentKey) {
+                    const quiz = getRandomQuiz(currentContinentKey);
+                    if (quiz) {
+                        startGame(quiz, currentContinentKey);
+                    }
+                }
+                break;
+        }
     }
 
 
@@ -229,10 +316,8 @@
     // Handle continent selection
     function continentSelection(continentKey) {
         if (!gameActive) {
-            const quiz = getRandomQuiz(continentKey);
-            if (quiz) {
-                startGame(quiz, continentKey);
-            }
+            currentContinentKey = continentKey;
+            setPhase('selected-continent');
         }
     }
 
@@ -508,6 +593,8 @@
         setPhase,
         submitAnswer,
         handleMainMenuSelection,
-        handleMenuSelection
+        handleMenuSelection,
+        handleSelectedContinentJoystick,
+        handleSelectedContinentSelection
     };
 })();

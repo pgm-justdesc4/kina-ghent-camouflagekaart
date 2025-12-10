@@ -148,8 +148,6 @@ void loop() {
 
     else if (cmd == "LEDSTRIP_OFF") {
       ledsEnabled = false;
-      FastLED.clear();
-      FastLED.show();
     }
   }
 

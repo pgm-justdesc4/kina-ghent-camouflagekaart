@@ -157,10 +157,34 @@ class ArduinoController:
                 self.serial.write(b"LED3_BLINK\n")
             except Exception as e:
                 print(f"Failed to send LED3_BLINK: {e}")
-    
+
+    def set_ledstrip_color(self, color_value: str):
+        """Set LED strip color - can be hue value (0-255) or 'SET_WHITE'"""
+        if self.serial:
+            try:
+                if color_value == "SET_WHITE":
+                    self.serial.write(b"SET_WHITE\n")
+                    print(f"LED strip set to white")
+                else:
+                    # Send hue value
+                    cmd = f"SET_HUE {color_value}\n"
+                    self.serial.write(cmd.encode())
+                    print(f"LED strip set to hue: {color_value}")
+            except Exception as e:
+                print(f"Failed to set LED strip color: {e}")
+
+    def turn_off_ledstrip(self):
+        """Turn off LED strips"""
+        if self.serial:
+            try:
+                self.serial.write(b"LEDSTRIP_OFF\n")
+                print(f"LED strip turned off")
+            except Exception as e:
+                print(f"Failed to turn off LED strip: {e}")
+
     @property
     def is_playing(self) -> bool:
-        return self._is_playing
+        return self._is_playing    
     
     def set_button_callback(self, callback: Callable[[], None]):
         """Set callback function for button press events"""
@@ -303,3 +327,15 @@ def select_led_blink() -> None:
     """Blink select LED"""
     if _arduino:
         _arduino.select_led_blink()
+
+
+def set_ledstrip_color(color_value: str) -> None:
+    """Set LED strip color - can be hue value (0-255) or 'SET_WHITE'"""
+    if _arduino:
+        _arduino.set_ledstrip_color(color_value)
+
+
+def turn_off_ledstrip() -> None:
+    """Turn off LED strips"""
+    if _arduino:
+        _arduino.turn_off_ledstrip()

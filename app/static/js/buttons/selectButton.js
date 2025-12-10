@@ -56,14 +56,20 @@
         console.log('Current state - gameActive:', gameActive, 'currentPhase:', currentPhase);
 
         if (currentPhase === 'main-menu') {
-            console.log('Main menu selection confirmed');
-            window.Game.handleMainMenuSelection();
+            console.log('Moving from main menu to info screen');
+            window.Game.setPhase('info');
             return;
         }
 
         if (currentPhase === 'info') {
-            console.log('Returning to main menu from info screen');
-            window.Game.setPhase('main-menu');
+            console.log('Moving from info screen to continents');
+            window.Game.setPhase('continents');
+            return;
+        }
+
+        if (currentPhase === 'selected-continent') {
+            console.log('Selected continent option confirmed');
+            window.Game.handleSelectedContinentSelection();
             return;
         }
 

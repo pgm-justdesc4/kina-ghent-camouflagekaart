@@ -11,16 +11,8 @@
   <div id="screen-main-menu" class="screen screen--active">
     <div class="main-menu">
       <h1 class="main-menu__title">Camouflagekaart Quiz</h1>
-      <div class="main-menu__options">
-        <div class="main-menu__option" data-action="start">
-          <p class="main-menu__option-text">Start</p>
-        </div>
-        <div class="main-menu__option" data-action="info">
-          <p class="main-menu__option-text">Uitleg</p>
-        </div>
-      </div>
       <div class="main-menu__instructions">
-        <p>Gebruik de Joystick om te navigeren en de Bevestig knop om te kiezen</p>
+        <p>Druk op de Witte knop om te starten</p>
       </div>
     </div>
   </div>
@@ -30,7 +22,7 @@
     <div class="info">
       <h1 class="info__title">Uitleg</h1>
       <div class="info__content">
-        <p class="info__footer">Druk op de Bevestig knop om terug te gaan naar het hoofdmenu</p>
+        <p class="info__footer">Druk op de Witte knop om door te gaan</p>
       </div>
     </div>
   </div>
@@ -41,6 +33,24 @@
       <div class="continents__info">
         <h1 class="continents__title">Selecteer een continent</h1>
         <strong class="continents__instruction">SPACE KEY = AFRIKA</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected Continent Screen -->
+  <div id="screen-selected-continent" class="screen">
+    <div class="selected-continent">
+      <h1 id="selected-continent-name" class="selected-continent__title"></h1>
+      <div class="selected-continent__options">
+        <div class="selected-continent__option" data-action="back">
+          <p class="selected-continent__option-text">Terug</p>
+        </div>
+        <div class="selected-continent__option selected-continent__option--selected" data-action="start">
+          <p class="selected-continent__option-text">Start</p>
+        </div>
+      </div>
+      <div class="selected-continent__instructions">
+        <p>Beweeg met de Joystick en bevestig met de Witte knop</p>
       </div>
     </div>
   </div>
