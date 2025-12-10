@@ -108,13 +108,11 @@
     function selectedContinentPhase() {
         showScreen('screen-selected-continent');
 
-        // Display continent name
         const continentNameEl = document.getElementById('selected-continent-name');
         if (continentNameEl && currentContinentKey && gameData.continents[currentContinentKey]) {
             continentNameEl.textContent = gameData.continents[currentContinentKey].name;
         }
 
-        // Reset and select default option
         const options = document.querySelectorAll('.selected-continent__option');
         options.forEach((option, index) => {
             option.classList.remove('selected-continent__option--selected');
@@ -123,7 +121,6 @@
             }
         });
 
-        // Set LED strip color based on continent
         if (currentContinentKey && gameData.continents[currentContinentKey]) {
             const color = gameData.continents[currentContinentKey].color;
             fetch('/ledstrip/color', {
@@ -154,7 +151,6 @@
             selectedContinentOptionIndex = Math.min(options.length - 1, selectedContinentOptionIndex + 1);
         }
 
-        // Add new selection
         options[selectedContinentOptionIndex].classList.add('selected-continent__option--selected');
     }
 
@@ -199,13 +195,20 @@
             }
         }
 
-        // Show camouflage image
         const animalImg = document.getElementById("photoCamouflage");
+        const hintImg = document.getElementById("hint-image");
+
         if (animalImg && currentQuiz) {
             animalImg.src = currentQuiz.camouflageImage;
+            animalImg.style.opacity = '1';
         }
 
-        // Hide choices, show timer and hint counter
+        if (hintImg) {
+            hintImg.style.display = 'none';
+            hintImg.style.opacity = '1';
+            hintImg.src = '';
+        }
+
         const choicesContainer = document.getElementById('quiz-choices');
         if (choicesContainer) {
             choicesContainer.style.display = 'none';
@@ -377,7 +380,7 @@
                 }
 
                 if (currentPhase === 'answer') {
-                    submitAnswer();
+                    endGame('menu', true);
                 }
             }
         }, 1000);
@@ -445,52 +448,70 @@
         const selectedQuiz = quizChoices[selectedChoiceIndex];
         const isCorrect = selectedQuiz.id === currentQuiz.id;
 
-        // Show correct/incorrect styling
         const choicesContainer = document.getElementById('quiz-choices');
         const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
 
-        quizChoices.forEach((quiz, index) => {
-            if (quiz.id === currentQuiz.id) {
-                choiceElements[index].classList.add('quiz__choice--correct');
-            } else if (index === selectedChoiceIndex && !isCorrect) {
-                choiceElements[index].classList.add('quiz__choice--incorrect');
+        if (isCorrect) {
+            // Stop hint timer
+            if (window.HintButton && window.HintButton.stopHintTimer) {
+                window.HintButton.stopHintTimer();
             }
-        });
 
-        setTimeout(() => {
-            showResult(isCorrect);
-        }, 1500);
+            quizChoices.forEach((quiz, index) => {
+                if (quiz.id === currentQuiz.id) {
+                    choiceElements[index].classList.add('quiz__choice--correct');
+                }
+            });
+
+            // Show highlight image after delay
+            setTimeout(() => {
+                const camouflageImg = document.getElementById('photoCamouflage');
+                const hintImg = document.getElementById('hint-image');
+
+                if (camouflageImg && hintImg && currentQuiz.highlightImage) {
+                    hintImg.src = currentQuiz.highlightImage;
+                    hintImg.style.display = 'block';
+                    hintImg.style.opacity = '1';
+                    camouflageImg.style.opacity = '0';
+                }
+            }, 1500);
+
+            setTimeout(() => {
+                showResult(isCorrect);
+            }, 4000);
+        } else {
+            choiceElements[selectedChoiceIndex].classList.add('quiz__choice--incorrect');
+
+            setTimeout(() => {
+                choiceElements.forEach(el => {
+                    el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct', 'quiz__choice--selected');
+                });
+
+                selectedChoiceIndex = 0;
+                choiceElements[0].classList.add('quiz__choice--selected');
+
+                setPhase('answer');
+            }, 1500);
+        }
     }
 
-    // Show result screen
+    // Show result
     function showResult(isCorrect) {
         const resultTitle = document.getElementById('result-title');
-        const highlightImage = document.getElementById('result-highlight-image');
         const resultImage = document.getElementById('result-animal-image');
         const resultDescription = document.getElementById('result-description');
 
-        if (isCorrect) {
-            resultTitle.textContent = `Correct! Het is een ${currentQuiz.animalName}!`;
-            resultTitle.className = 'result__title result__title--success';
-        } else {
-            resultTitle.textContent = 'Helaas, dat was niet juist!';
-            resultTitle.className = 'result__title result__title--failure';
-        }
+        resultTitle.textContent = `${currentQuiz.animalName}!`;
+        resultTitle.className = 'result__title';
 
-        highlightImage.src = currentQuiz.highlightImage;
         resultImage.src = currentQuiz.animalImage;
-
-        if (isCorrect) {
-            resultDescription.textContent = currentQuiz.description;
-        } else {
-            resultDescription.textContent = `Het juiste antwoord was: ${currentQuiz.animalName}. ${currentQuiz.description}`;
-        }
+        resultDescription.textContent = currentQuiz.description;
 
         setPhase('result');
     }
 
     // End game
-    function endGame(targetPhase = 'main-menu') {
+    function endGame(targetPhase = 'main-menu', keepContinent = false) {
         gameActive = false;
         clearInterval(timerInterval);
 
@@ -508,7 +529,10 @@
 
         currentQuiz = null;
         quizChoices = [];
-        currentContinentKey = null;
+
+        if (!keepContinent) {
+            currentContinentKey = null;
+        }
 
         // Stop LEDs
         fetch('/makey/stop', { method: 'POST' })

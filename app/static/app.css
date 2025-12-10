@@ -371,14 +371,6 @@ body {
   color: #333;
 }
 
-.result__title--success {
-  color: #4caf50;
-}
-
-.result__title--failure {
-  color: #f44336;
-}
-
 .result__images {
   display: flex;
   gap: 20px;

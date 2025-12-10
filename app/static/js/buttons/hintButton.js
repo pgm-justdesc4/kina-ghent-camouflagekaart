@@ -18,7 +18,6 @@
             hintCounter.style.display = 'block';
         }
 
-        // Update hint image overlay based on hints used
         if (hintImage && hintsUsed > 0) {
             const currentQuiz = window.Game && window.Game.getCurrentQuiz();
             if (currentQuiz && currentQuiz.hints && currentQuiz.hints[hintsUsed - 1]) {
@@ -55,7 +54,6 @@
             hintTimeLeft--;
             updateHintDisplay();
 
-            // Timer reached 0 - add a new hint
             if (hintTimeLeft <= 0) {
                 if (hintsAvailable < MAX_HINTS) {
                     hintsAvailable++;
@@ -63,7 +61,6 @@
 
                     fetch('/hint/led/blink', { method: 'POST' })
                         .then(() => {
-                            // After blink, update LED state (will turn off since hints > 0)
                             setTimeout(() => updateHintLed(), 3000);
                         })
                         .catch(e => console.error('Failed to blink hint LED:', e));
@@ -87,7 +84,6 @@
             return;
         }
 
-        // Check if hints are available
         if (hintsAvailable <= 0) {
             console.log('No hints available yet');
             return;
@@ -120,12 +116,6 @@
         hintsAvailable = 0;
         hintsUsed = 0;
         hintTimeLeft = 30;
-
-        // Hide hint display
-        const hintCounter = document.getElementById('hint-counter');
-        if (hintCounter) {
-            hintCounter.style.display = 'none';
-        }
 
         const hintImage = document.getElementById('hint-image');
         if (hintImage) {
