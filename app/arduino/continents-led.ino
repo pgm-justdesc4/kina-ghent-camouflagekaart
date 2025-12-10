@@ -1,35 +1,51 @@
 #include <FastLED.h>
- 
-#define LED_PIN     6
-#define NUM_LEDS    8
-#define BRIGHTNESS  100
-#define LED_TYPE    WS2812B
-#define COLOR_ORDER GRB
- 
-CRGB leds[NUM_LEDS];
- 
+
+#define NUM_LEDS 144
+
+#define DATA_PIN_1 12
+#define DATA_PIN_2 8
+
+CRGB leds1[NUM_LEDS];
+CRGB leds2[NUM_LEDS];
+
+uint8_t currentHue = 0;
+bool useWhite = false;
+
 void setup() {
-  Serial.begin(9600);
-  FastLED.addLeds<LED_TYPE, LED_PIN, COLOR_ORDER>(leds, NUM_LEDS);
-  FastLED.setBrightness(BRIGHTNESS);
- 
-  // LED standaard rood
-  fill_solid(leds, NUM_LEDS, CRGB::Red);
+  Serial.begin(115200);
+
+  FastLED.addLeds<WS2812B, DATA_PIN_1, GRB>(leds1, NUM_LEDS);
+  FastLED.addLeds<WS2812B, DATA_PIN_2, GRB>(leds2, NUM_LEDS);
+
+  FastLED.clear();
   FastLED.show();
 }
- 
+
 void loop() {
+
+  // ---------- RECEIVE COLOR CODE ----------
   if (Serial.available() > 0) {
-    String command = Serial.readStringUntil('\n');
-    command.trim();
- 
-    if (command == "BUTTON_DOWN") {
-      fill_solid(leds, NUM_LEDS, CRGB::White); // knop ingedrukt → wit
-      FastLED.show();
-    }
-    else if (command == "BUTTON_UP") {
-      fill_solid(leds, NUM_LEDS, CRGB::Red); // knop losgelaten → rood
-      FastLED.show();
+    int received = Serial.parseInt();
+
+    if (received == 255) {      // white
+      useWhite = true;
+    } 
+    else if (received >= 0 && received <= 255) {
+      currentHue = received;
+      useWhite = false;
     }
   }
+
+  // ---------- APPLY COLOR ----------
+  for (int i = 0; i < NUM_LEDS; i++) {
+    if (useWhite) {
+      leds1[i] = CHSV(0, 0, 255);   // pure white
+      leds2[i] = CHSV(0, 0, 255);
+    } else {
+      leds1[i] = CHSV(currentHue, 255, 255);
+      leds2[i] = CHSV(currentHue, 255, 255);
+    }
+  }
+
+  FastLED.show();
 }

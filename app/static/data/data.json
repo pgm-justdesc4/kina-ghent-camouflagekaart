@@ -75,6 +75,7 @@
     },
     "antarctica": {
       "name": "Antarctica",
+      "color": "255",
       "quizzes": []
     }
   }
