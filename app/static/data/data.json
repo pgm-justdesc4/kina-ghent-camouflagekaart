@@ -6,42 +6,42 @@
       "quizzes": [
         {
           "id": 1,
-          "animalName": "Jachtluipaard",
-          "animalImage": "/static/images/quizzes/afrika/jachtluipaard/jachtluipaard.jpg",
-          "camouflageImage": "/static/images/quizzes/afrika/jachtluipaard/camouflage-jachtluipaard.png",
-          "highlightImage": "/static/images/quizzes/afrika/jachtluipaard/highlight-jachtluipaard.jpg",
+          "animalName": "Mosbladstaartgekko",
+          "animalImage": "/static/images/quizzes/afrika/gekko/Uroplates sikorae wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/afrika/gekko/gekko.webp",
+          "highlightImage": "/static/images/quizzes/afrika/gekko/uroplatus sikorae gevonden.png",
           "hints": [
-            "/static/images/quizzes/afrika/jachtluipaard/hint-1.png",
-            "/static/images/quizzes/afrika/jachtluipaard/hint-2.png",
-            "/static/images/quizzes/afrika/jachtluipaard/hint-3.png"
+            "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur1.png",
+            "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur2.png",
+            "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur3.png"
           ],
           "sound": "/static/audio/jachtluipaard.wav",
           "description": "Het jachtluipaard is het snelste landdier ter wereld. Het heeft een gestroomlijnd lichaam en kan snelheden tot wel 100 km/u bereiken. Dankzij zijn vlekkenpatroon kan het zich goed camoufleren in het gras."
         },
         {
           "id": 2,
-          "animalName": "Afrikaanse olifant",
-          "animalImage": "/static/images/quizzes/afrika/afrikaanse-olifant/afrikaanse-olifant.png",
-          "camouflageImage": "/static/images/quizzes/afrika/afrikaanse-olifant/camouflage-afrikaanse-olifant.png",
-          "highlightImage": "/static/images/quizzes/afrika/afrikaanse-olifant/highlight-afrikaanse-olifant.png",
+          "animalName": "Giraf",
+          "animalImage": "/static/images/quizzes/afrika/giraf/giraf wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/afrika/giraf/giraf.webp",
+          "highlightImage": "/static/images/quizzes/afrika/giraf/giraf gevonden.png",
           "hints": [
-            "/static/images/quizzes/afrika/afrikaanse-olifant/hint-1.png",
-            "/static/images/quizzes/afrika/afrikaanse-olifant/hint-2.png",
-            "/static/images/quizzes/afrika/afrikaanse-olifant/hint-3.png"
+            "/static/images/quizzes/afrika/giraf/giraf blur1.png",
+            "/static/images/quizzes/afrika/giraf/giraf blur2.png",
+            "/static/images/quizzes/afrika/giraf/giraf blur3.png"
           ],
           "sound": "/static/audio/afrikaanse_olifant.wav",
           "description": "De Afrikaanse olifant is het grootste landdier ter wereld. Het heeft grote oren die helpen bij het reguleren van de lichaamstemperatuur en een grijze huid die helpt bij het camoufleren in de savanne."
         },
         {
           "id": 3,
-          "animalName": "Leeuw",
-          "animalImage": "/static/images/quizzes/afrika/leeuw/leeuw.png",
-          "camouflageImage": "/static/images/quizzes/afrika/leeuw/camouflage-leeuw.png",
-          "highlightImage": "/static/images/quizzes/afrika/leeuw/highlight-leeuw.png",
+          "animalName": "Luipaard",
+          "animalImage": "/static/images/quizzes/afrika/luipaard/luipaard wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/afrika/luipaard/luipaard.jpg",
+          "highlightImage": "/static/images/quizzes/afrika/luipaard/luipaard gevonden.png",
           "hints": [
-            "/static/images/quizzes/afrika/leeuw/hint-1.png",
-            "/static/images/quizzes/afrika/leeuw/hint-2.png",
-            "/static/images/quizzes/afrika/leeuw/hint-3.png"
+            "/static/images/quizzes/afrika/luipaard/luipaard blur1.png",
+            "/static/images/quizzes/afrika/luipaard/luipaard blur2.png",
+            "/static/images/quizzes/afrika/luipaard/luipaard blur3.png"
           ],
           "sound": "/static/audio/leeuw.wav",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
@@ -51,32 +51,332 @@
     "azie": {
       "name": "Azië",
       "color": "0",
-      "quizzes": []
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Panda",
+          "animalImage": "/static/images/quizzes/Azië/Panda/panda wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Azië/Panda/Panda.jpg",
+          "highlightImage": "/static/images/quizzes/Azië/Panda/panda gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Azië/Panda/panda blur1.png",
+            "/static/images/quizzes/Azië/Panda/panda blur2.png",
+            "/static/images/quizzes/Azië/Panda/panda blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 2,
+          "animalName": "Sneeuwpanter",
+          "animalImage": "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter.jpg",
+          "highlightImage": "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur1.png",
+            "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur2.png",
+            "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 3,
+          "animalName": "Spookkrab",
+          "animalImage": "/static/images/quizzes/Azië/spookkrab/spookkrab wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Azië/spookkrab/spookkrab.webp",
+          "highlightImage": "/static/images/quizzes/Azië/spookkrab/spookkrab gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Azië/spookkrab/spookkrab blur1.png",
+            "/static/images/quizzes/Azië/spookkrab/spookkrab blur2.png",
+            "/static/images/quizzes/Azië/spookkrab/spookkrab blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 4,
+          "animalName": "Bengaalse tijger",
+          "animalImage": "/static/images/quizzes/Azië/tijger/bengaalse tijger wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Azië/tijger/tijger.webp",
+          "highlightImage": "/static/images/quizzes/Azië/tijger/bengaalse tijger gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Azië/tijger/bengaalse tijger blur1.png",
+            "/static/images/quizzes/Azië/tijger/bengaalse tijger blur2.png",
+            "/static/images/quizzes/Azië/tijger/bengaalse tijger blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        }
+      ]
     },
     "europa": {
       "name": "Europa",
       "color": "160",
-      "quizzes": []
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Goudplevier",
+          "animalImage": "/static/images/quizzes/Europa/goudplevier/goudplevier wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Europa/goudplevier/kuikentje.jpg",
+          "highlightImage": "/static/images/quizzes/Europa/goudplevier/goudplevier gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Europa/goudplevier/goudplevier blur1.png",
+            "/static/images/quizzes/Europa/goudplevier/goudplevier blur2.png",
+            "/static/images/quizzes/Europa/goudplevier/goudplevier blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 2,
+          "animalName": "Nachtzwaluw",
+          "animalImage": "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw.jpg",
+          "highlightImage": "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur1.png",
+            "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur2.png",
+            "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 3,
+          "animalName": "Paarse strandloper",
+          "animalImage": "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper.jpg",
+          "highlightImage": "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur1.png",
+            "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur2.png",
+            "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 4,
+          "animalName": "Zonnespin",
+          "animalImage": "/static/images/quizzes/Europa/zonnespin/zonnespin wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Europa/zonnespin/zonnespin.jpg",
+          "highlightImage": "/static/images/quizzes/Europa/zonnespin/zonnespin gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Europa/zonnespin/zonnespin blur1.png",
+            "/static/images/quizzes/Europa/zonnespin/zonnespin blur2.png",
+            "/static/images/quizzes/Europa/zonnespin/zonnespin blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 5,
+          "animalName": "Vos",
+          "animalImage": "/static/images/quizzes/Europa/vos/vos wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Europa/vos/vos.jpg",
+          "highlightImage": "/static/images/quizzes/Europa/vos/vos gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Europa/vos/vos blur1.png",
+            "/static/images/quizzes/Europa/vos/vos blur2.png",
+            "/static/images/quizzes/Europa/vos/vos blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        }
+      ]
     },
     "noord-amerika": {
       "name": "Noord-Amerika",
       "color": "32",
-      "quizzes": []
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Padhagedis",
+          "animalImage": "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis.jpg",
+          "highlightImage": "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis gevonden.png",
+          "hints": [
+            "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur1.png",
+            "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur2.png",
+            "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 2,
+          "animalName": "Kolibrie",
+          "animalImage": "/static/images/quizzes/NoordAmerika/kolibri/kolibri wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/NoordAmerika/kolibri/kolibri.jpg",
+          "highlightImage": "/static/images/quizzes/NoordAmerika/kolibri/kolibri gevonden.png",
+          "hints": [
+            "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur1.png",
+            "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur2.png",
+            "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 3,
+          "animalName": "Rode Lynx",
+          "animalImage": "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx.jpg",
+          "highlightImage": "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx gevonden.png",
+          "hints": [
+            "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur1.png",
+            "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur2.png",
+            "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 4,
+          "animalName": "Sneeuwuil",
+          "animalImage": "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil.jpg",
+          "highlightImage": "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil gevonden.png",
+          "hints": [
+            "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur1.png",
+            "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur2.png",
+            "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        }
+      ]
     },
     "zuid-amerika": {
       "name": "Zuid-Amerika",
       "color": "96",
-      "quizzes": []
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Jaguar",
+          "animalImage": "/static/images/quizzes/ZuidAmerika/jaguar/jaguar wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/ZuidAmerika/jaguar/jaguar.jpg",
+          "highlightImage": "/static/images/quizzes/ZuidAmerika/jaguar/jaguar gevonden.png",
+          "hints": [
+            "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur1.png",
+            "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur2.png",
+            "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 2,
+          "animalName": "Koperkop",
+          "animalImage": "/static/images/quizzes/ZuidAmerika/koperkop/koperkop wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/ZuidAmerika/koperkop/koperkop.jpg",
+          "highlightImage": "/static/images/quizzes/ZuidAmerika/koperkop/koperkop gevonden.png",
+          "hints": [
+            "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur1.png",
+            "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur2.png",
+            "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 3,
+          "animalName": "Pijlgifkikker",
+          "animalImage": "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker wiki.webp",
+          "camouflageImage": "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker.jpg",
+          "highlightImage": "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker gevonden.png",
+          "hints": [
+            "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur1.png",
+            "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur2.png",
+            "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        }
+      ]
     },
     "oceanie": {
       "name": "Oceanië",
       "color": "128",
-      "quizzes": []
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Bladstaartsalamander",
+          "animalImage": "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander.jpg",
+          "highlightImage": "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur1.png",
+            "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur2.png",
+            "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 2,
+          "animalName": "Koala",
+          "animalImage": "/static/images/quizzes/Oceanie/koala/koala wiki.webp",
+          "camouflageImage": "/static/images/quizzes/Oceanie/koala/koala.webp",
+          "highlightImage": "/static/images/quizzes/Oceanie/koala/koala gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Oceanie/koala/koala blur1.png",
+            "/static/images/quizzes/Oceanie/koala/koala blur2.png",
+            "/static/images/quizzes/Oceanie/koala/koala blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 3,
+          "animalName": "Steenvis",
+          "animalImage": "/static/images/quizzes/Oceanie/steenvis/steenvis wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Oceanie/steenvis/steenvis.jpg",
+          "highlightImage": "/static/images/quizzes/Oceanie/steenvis/steenvis gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Oceanie/steenvis/steenvis blur1.png",
+            "/static/images/quizzes/Oceanie/steenvis/steenvis blur2.png",
+            "/static/images/quizzes/Oceanie/steenvis/steenvis blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        }
+      ]
     },
     "antarctica": {
       "name": "Antarctica",
       "color": "SET_WHITE",
-      "quizzes": []
+      "quizzes": [
+        {
+          "id": 1,
+          "animalName": "Poolvos",
+          "animalImage": "/static/images/quizzes/Antartica/poolvos/poolvos wiki.webp",
+          "camouflageImage": "/static/images/quizzes/Antartica/poolvos/poolvos.jpg",
+          "highlightImage": "/static/images/quizzes/Antartica/poolvos/poolvos gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Antartica/poolvos/poolvos blur1.png",
+            "/static/images/quizzes/Antartica/poolvos/poolvos blur2.png",
+            "/static/images/quizzes/Antartica/poolvos/poolvos blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        },
+        {
+          "id": 2,
+          "animalName": "Sneeuwstormvogel",
+          "animalImage": "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel wiki.jpg",
+          "camouflageImage": "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel.webp",
+          "highlightImage": "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel gevonden.png",
+          "hints": [
+            "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur1.png",
+            "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur2.png",
+            "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur3.png"
+          ],
+          "sound": "/static/audio/leeuw.wav",
+          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+        }
+      ]
     }
   }
 }
