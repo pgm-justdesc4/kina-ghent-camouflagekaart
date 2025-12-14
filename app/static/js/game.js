@@ -505,7 +505,7 @@
         resultTitle.className = 'result__title';
 
         resultImage.src = currentQuiz.animalImage;
-        resultDescription.textContent = currentQuiz.description;
+        resultDescription.innerHTML = currentQuiz.description;
 
         setPhase('result');
     }
