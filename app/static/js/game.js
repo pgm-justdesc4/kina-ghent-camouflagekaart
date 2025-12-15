@@ -450,7 +450,7 @@
             }, 1500);
 
             setTimeout(() => {
-                showResult(isCorrect);
+                showResult();
             }, 4000);
         } else {
             choiceElements[selectedChoiceIndex].classList.add('quiz__choice--incorrect');
@@ -469,7 +469,7 @@
     }
 
     // Show result
-    function showResult(isCorrect) {
+    function showResult() {
         const resultTitle = document.getElementById('result-title');
         const resultImage = document.getElementById('result-animal-image');
         const resultDescription = document.getElementById('result-description');
