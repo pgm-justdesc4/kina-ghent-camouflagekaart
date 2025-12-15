@@ -1,12 +1,12 @@
-from flask import Blueprint, render_template, jsonify, current_app, session, redirect, url_for
-from app.services.arduino import play_with_duration, stop_playing, playing_state, set_button_callback, set_button2_callback, set_button3_callback, initialize_hardware, hint_led_on, hint_led_off, hint_led_blink, select_led_on, select_led_off, select_led_blink
+from flask import Blueprint, render_template, jsonify, current_app
+from app.services.arduino import set_button_callback, set_button2_callback, set_button3_callback, initialize_hardware, hint_led_on, hint_led_off, hint_led_blink, select_led_on, select_led_off, select_led_blink
 from app import socketio
 import wave
 import time
 import json
 import random
 
-AUDIO_FILE = 'animal-sound.wav'
+AUDIO_FILE = ''
 
 bp = Blueprint('main', __name__)
 
@@ -22,23 +22,6 @@ def get_random_quiz(continent_key):
         return None
     quizzes = game_data['continents'][continent_key]['quizzes']
     return random.choice(quizzes) if quizzes else None
-
-def generate_quiz_choices(correct_quiz, continent_key):
-    game_data = load_game_data()
-    all_quizzes = game_data['continents'][continent_key]['quizzes']
-    
-    if len(all_quizzes) < 3:
-        return None
-    
-    # Get 2 wrong answers
-    wrong_choices = [q for q in all_quizzes if q['id'] != correct_quiz['id']]
-    wrong_choices = random.sample(wrong_choices, 2)
-    
-    # Combine with correct answer and shuffle
-    choices = wrong_choices + [correct_quiz]
-    random.shuffle(choices)
-    
-    return choices
 
 _app = None
 _last_button_press = 0
@@ -64,20 +47,13 @@ def _on_button_press():
     
     # Emit WebSocket event to all connected clients
     socketio.emit('button_pressed', {'pressed': True, 'timestamp': _last_button_press})
-    
-    if _app:
-        with _app.app_context():
-            duration = get_audio_duration()
-            play_with_duration(duration)
-    else:
-        play_with_duration(3.0)
 
 
 def _on_hint_button_press():
     global _last_hint_press
     _last_hint_press = time.time()
     
-    # Emit WebSocket event to all connected clients
+    # Emit WebSocket event
     socketio.emit('hint-button_pressed', {'pressed': True, 'timestamp': _last_hint_press})
     print(f"Hint button pressed at {_last_hint_press}")
 
@@ -86,7 +62,7 @@ def _on_select_button_press():
     global _last_select_press
     _last_select_press = time.time()
     
-    # Emit WebSocket event to all connected clients
+    # Emit WebSocket event
     socketio.emit('select-button_pressed', {'pressed': True, 'timestamp': _last_select_press})
     print(f"Select button pressed at {_last_select_press}")
 
@@ -102,7 +78,6 @@ def initialize_gpio():
 
 @bp.get('/')
 def index():
-    """Single page application - all game screens in one HTML"""
     return render_template('index.html', audio_file=AUDIO_FILE)
 
 
@@ -120,13 +95,11 @@ def button_status():
 @bp.post('/play')
 def play_sound():
     duration = get_audio_duration()
-    play_with_duration(duration)
     return jsonify(state='playing', duration=duration)
 
 
 @bp.post('/stop')
 def stop_sound():
-    stop_playing()
     return jsonify(state='stopped')
 
 
@@ -189,7 +162,6 @@ def select_led_blink_route():
 
 @bp.post('/ledstrip/color')
 def ledstrip_color():
-    """Set LED strip color based on hue value or white"""
     from flask import request
     data = request.get_json()
     color_value = data.get('color')
@@ -201,7 +173,6 @@ def ledstrip_color():
 
 @bp.post('/ledstrip/off')
 def ledstrip_off():
-    """Turn off LED strips"""
     from app.services.arduino import turn_off_ledstrip
     turn_off_ledstrip()
     return jsonify(state='off')

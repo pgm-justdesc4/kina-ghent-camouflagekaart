@@ -15,6 +15,11 @@
             "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur2.png",
             "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur3.png"
           ],
+          "choices": [
+            "Mosbladstaartgekko",
+            "Wandelende tak",
+            "Kameleon"
+          ],
           "sound": "/static/audio/jachtluipaard.wav",
           "description": "<h2>Uilen zijn <strong>meesters in verstoppen !</strong></h2> <ul><li>Ze verstoppen zich tussen de takken voor grotere roofvogels die hen willen vangen.</li> <li>Ook helpt camouflage bij het jagen. Muizen zien de uil niet aankomen</li></ul>"
         },
@@ -29,6 +34,11 @@
             "/static/images/quizzes/afrika/giraf/giraf blur2.png",
             "/static/images/quizzes/afrika/giraf/giraf blur3.png"
           ],
+          "choices": [
+            "Giraf",
+            "Struisvogel",
+            "Neushoorn"
+          ],
           "sound": "/static/audio/afrikaanse_olifant.wav",
           "description": "De Afrikaanse olifant is het grootste landdier ter wereld. Het heeft grote oren die helpen bij het reguleren van de lichaamstemperatuur en een grijze huid die helpt bij het camoufleren in de savanne."
         },
@@ -42,6 +52,11 @@
             "/static/images/quizzes/afrika/luipaard/luipaard blur1.png",
             "/static/images/quizzes/afrika/luipaard/luipaard blur2.png",
             "/static/images/quizzes/afrika/luipaard/luipaard blur3.png"
+          ],
+          "choices": [
+            "Luipaard",
+            "Cheetah",
+            "Jachtluipaard"
           ],
           "sound": "/static/audio/leeuw.wav",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."

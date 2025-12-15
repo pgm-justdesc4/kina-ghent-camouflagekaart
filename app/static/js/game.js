@@ -319,26 +319,16 @@
         }
     }
 
-    // Generate choices
+    // Generate choices from quiz data and randomize order
     function generateQuizChoices(correctQuiz, continentKey) {
-        const allQuizzes = gameData.continents[continentKey].quizzes;
-
-        if (allQuizzes.length < 3) {
-            console.error('Not enough quizzes for multiple choice (need at least 3)');
+        if (!correctQuiz.choices || correctQuiz.choices.length < 3) {
+            console.error('Quiz does not have valid choices defined');
             return null;
         }
 
-        // Get 2 wrong answers
-        const wrongChoices = allQuizzes
-            .filter(q => q.id !== correctQuiz.id)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 2);
-
-        // Combine with correct answer and shuffle
-        const choices = [...wrongChoices, correctQuiz]
+        return correctQuiz.choices
+            .slice()
             .sort(() => Math.random() - 0.5);
-
-        return choices;
     }
 
     // Start timer
@@ -404,11 +394,10 @@
         const choicesContainer = document.getElementById('quiz-choices');
         const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
 
-        quizChoices.forEach((quiz, index) => {
+        quizChoices.forEach((choiceName, index) => {
             const choiceEl = choiceElements[index];
-            const img = choiceEl.querySelector('img');
-            img.src = quiz.animalImage;
-            img.alt = quiz.animalName;
+            const textEl = choiceEl.querySelector('.quiz__choice-text');
+            textEl.textContent = choiceName;
             choiceEl.classList.remove('quiz__choice--selected', 'quiz__choice--correct', 'quiz__choice--incorrect');
         });
 
@@ -440,8 +429,8 @@
 
         clearInterval(timerInterval);
 
-        const selectedQuiz = quizChoices[selectedChoiceIndex];
-        const isCorrect = selectedQuiz.id === currentQuiz.id;
+        const selectedChoiceName = quizChoices[selectedChoiceIndex];
+        const isCorrect = selectedChoiceName === currentQuiz.animalName;
 
         const choicesContainer = document.getElementById('quiz-choices');
         const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
@@ -452,11 +441,8 @@
                 window.HintButton.stopHintTimer();
             }
 
-            quizChoices.forEach((quiz, index) => {
-                if (quiz.id === currentQuiz.id) {
-                    choiceElements[index].classList.add('quiz__choice--correct');
-                }
-            });
+            // Mark the selected choice as correct
+            choiceElements[selectedChoiceIndex].classList.add('quiz__choice--correct');
 
             // Show highlight image after delay
             setTimeout(() => {
