@@ -187,14 +187,6 @@
     function quizPhase() {
         showScreen('screen-quiz');
 
-        // Show continent name
-        if (currentContinentKey && gameData.continents[currentContinentKey]) {
-            const continentDisplay = document.getElementById('continent-name');
-            if (continentDisplay) {
-                continentDisplay.textContent = gameData.continents[currentContinentKey].name;
-            }
-        }
-
         const animalImg = document.getElementById("photoCamouflage");
         const hintImg = document.getElementById("hint-image");
 
@@ -482,7 +474,7 @@
         const resultImage = document.getElementById('result-animal-image');
         const resultDescription = document.getElementById('result-description');
 
-        resultTitle.textContent = `${currentQuiz.animalName}!`;
+        resultTitle.textContent = currentQuiz.animalName;
         resultTitle.className = 'result__title';
 
         resultImage.src = currentQuiz.animalImage;
