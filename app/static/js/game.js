@@ -235,11 +235,6 @@
         // Display choices
         displayQuizChoices();
 
-        // Start LEDs (white)
-        fetch('/makey/start', { method: 'POST' })
-            .then(r => r.json())
-            .then(data => console.log('Game started:', data));
-
         fetch('/select/led/on', { method: 'POST' })
             .then(r => r.json())
             .then(data => console.log('Select LED on:', data));
@@ -533,11 +528,6 @@
         if (!keepContinent) {
             currentContinentKey = null;
         }
-
-        // Stop LEDs
-        fetch('/makey/stop', { method: 'POST' })
-            .then(r => r.json())
-            .then(data => console.log('Game stopped:', data));
 
         setPhase(targetPhase);
     }
