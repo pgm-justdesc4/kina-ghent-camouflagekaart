@@ -15,7 +15,7 @@
             "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur2.png",
             "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur3.png"
           ],
-          "sound": "/static/audio/jachtluipaard.wav",
+          "sound": "/static/audio/gekko.m4a",
           "description": "Het jachtluipaard is het snelste landdier ter wereld. Het heeft een gestroomlijnd lichaam en kan snelheden tot wel 100 km/u bereiken. Dankzij zijn vlekkenpatroon kan het zich goed camoufleren in het gras."
         },
         {
@@ -29,7 +29,7 @@
             "/static/images/quizzes/afrika/giraf/giraf blur2.png",
             "/static/images/quizzes/afrika/giraf/giraf blur3.png"
           ],
-          "sound": "/static/audio/afrikaanse_olifant.wav",
+          "sound": "/static/audio/giraf.mp3",
           "description": "De Afrikaanse olifant is het grootste landdier ter wereld. Het heeft grote oren die helpen bij het reguleren van de lichaamstemperatuur en een grijze huid die helpt bij het camoufleren in de savanne."
         },
         {
@@ -43,7 +43,7 @@
             "/static/images/quizzes/afrika/luipaard/luipaard blur2.png",
             "/static/images/quizzes/afrika/luipaard/luipaard blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/luipaard.wav",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
@@ -63,7 +63,7 @@
             "/static/images/quizzes/Azië/Panda/panda blur2.png",
             "/static/images/quizzes/Azië/Panda/panda blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/panda.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -77,7 +77,7 @@
             "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur2.png",
             "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/sneeuwpanter.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -91,7 +91,7 @@
             "/static/images/quizzes/Azië/spookkrab/spookkrab blur2.png",
             "/static/images/quizzes/Azië/spookkrab/spookkrab blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/spookkrab.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -105,7 +105,7 @@
             "/static/images/quizzes/Azië/tijger/bengaalse tijger blur2.png",
             "/static/images/quizzes/Azië/tijger/bengaalse tijger blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/tijger.mp3",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
@@ -125,7 +125,7 @@
             "/static/images/quizzes/Europa/goudplevier/goudplevier blur2.png",
             "/static/images/quizzes/Europa/goudplevier/goudplevier blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/goudplevier.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -139,7 +139,7 @@
             "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur2.png",
             "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/nachtzwaluw.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -153,7 +153,7 @@
             "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur2.png",
             "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/paarse strandloper.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -167,7 +167,7 @@
             "/static/images/quizzes/Europa/zonnespin/zonnespin blur2.png",
             "/static/images/quizzes/Europa/zonnespin/zonnespin blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/spin.mp3",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -181,7 +181,7 @@
             "/static/images/quizzes/Europa/vos/vos blur2.png",
             "/static/images/quizzes/Europa/vos/vos blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/vos.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
@@ -201,7 +201,7 @@
             "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur2.png",
             "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/gekko.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -215,7 +215,7 @@
             "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur2.png",
             "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/kolibrie.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -229,7 +229,7 @@
             "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur2.png",
             "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/rode lynx.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -243,7 +243,7 @@
             "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur2.png",
             "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/sneeuwuil.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
@@ -263,7 +263,7 @@
             "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur2.png",
             "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/jaguar.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -277,7 +277,7 @@
             "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur2.png",
             "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/koperkop.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -291,7 +291,7 @@
             "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur2.png",
             "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/pijlgifkikker.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
@@ -311,7 +311,7 @@
             "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur2.png",
             "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/gekko.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -325,7 +325,7 @@
             "/static/images/quizzes/Oceanie/koala/koala blur2.png",
             "/static/images/quizzes/Oceanie/koala/koala blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/koala.mp3",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -339,7 +339,7 @@
             "/static/images/quizzes/Oceanie/steenvis/steenvis blur2.png",
             "/static/images/quizzes/Oceanie/steenvis/steenvis blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/steenvis.mp3",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
@@ -359,7 +359,7 @@
             "/static/images/quizzes/Antartica/poolvos/poolvos blur2.png",
             "/static/images/quizzes/Antartica/poolvos/poolvos blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/poolvos.m4a",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
         {
@@ -373,7 +373,7 @@
             "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur2.png",
             "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur3.png"
           ],
-          "sound": "/static/audio/leeuw.wav",
+          "sound": "/static/audio/sneeuwstormvogel.mp3",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         }
       ]
