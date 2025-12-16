@@ -203,7 +203,7 @@
 
         const choicesContainer = document.getElementById('quiz-choices');
         if (choicesContainer) {
-            choicesContainer.style.display = 'none';
+            choicesContainer.style.display = 'flex';
         }
 
         const timer = document.getElementById('timer');
@@ -396,7 +396,7 @@
         // Select first choice by default
         selectedChoiceIndex = 0;
         choiceElements[0].classList.add('quiz__choice--selected');
-        choicesContainer.style.display = 'grid';
+        choicesContainer.style.display = 'flex';
     }
 
     // Joystick navigation
@@ -475,7 +475,6 @@
         const resultDescription = document.getElementById('result-description');
 
         resultTitle.textContent = currentQuiz.animalName;
-        resultTitle.className = 'result__title';
 
         resultImage.src = currentQuiz.animalImage;
         resultDescription.innerHTML = currentQuiz.description;
@@ -587,6 +586,7 @@
         handleMainMenuSelection,
         handleMenuSelection,
         handleSelectedContinentJoystick,
-        handleSelectedContinentSelection
+        handleSelectedContinentSelection,
+        handleContinentSelection: continentSelection
     };
 })();

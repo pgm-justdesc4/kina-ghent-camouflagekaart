@@ -1,18 +1,41 @@
 <div id="screen-menu" class="screen">
-  <div class="menu">
-    <div class="menu__content">
-      <h2 class="menu__title">Wat wil je doen?</h2>
-      <div class="menu__options">
-        <div class="menu__option" data-action="continue">
-          <p class="menu__option-text">Verder spelen in hetzelfde continent</p>
-        </div>
-        <div class="menu__option" data-action="change">
-          <p class="menu__option-text">Veranderen van continent</p>
-        </div>
-        <div class="menu__option" data-action="stop">
-          <p class="menu__option-text">Stoppen met spelen</p>
-        </div>
+  <main class="endpage__main">
+    <section class="endpage__section">
+      <h1 class="endpage__main--title">Wat wil je doen?</h1>
+
+      <div class="endpage__actions">
+        <button class="endpage_buttons menu__option" data-action="continue">
+          Verder spelen in hetzelfde continent?
+        </button>
+        <button class="endpage_buttons menu__option" data-action="change">
+          <img src="/static/img/Globe.png" alt="Globe" class="endpage_button-icon" />
+          Verwisselen van continent?
+        </button>
+        <button class="endpage_buttons menu__option" data-action="stop">
+          <img
+            src="/static/img/StopSign.png"
+            alt="Stop"
+            class="endpage_button-icon"
+          />
+          Stoppen met spelen?
+        </button>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <img
+      class="animals__giraffe--endpage"
+      src="/static/img/Giraffe.png"
+      alt="Giraffe"
+    />
+    <img
+      class="animals__leopard--endpage"
+      src="/static/img/Leopard.png"
+      alt="Leopard"
+    />
+    <img
+      class="animals__monkey--endpage"
+      src="/static/img/hangingMonkey.png"
+      alt="koala"
+    />
+  </main>
 </div>

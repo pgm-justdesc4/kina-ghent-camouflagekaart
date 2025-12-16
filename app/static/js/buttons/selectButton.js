@@ -67,6 +67,15 @@
             return;
         }
 
+        // DEBUG: Auto-select Afrika if on continents screen
+        if (currentPhase === 'continents') {
+            console.log('DEBUG: Auto-selecting Afrika continent');
+            if (window.Game.handleContinentSelection) {
+                window.Game.handleContinentSelection('afrika');
+            }
+            return;
+        }
+
         if (currentPhase === 'selected-continent') {
             console.log('Selected continent option confirmed');
             window.Game.handleSelectedContinentSelection();
