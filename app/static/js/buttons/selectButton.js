@@ -12,10 +12,8 @@
             .then(r => r.json())
             .then(data => console.log('Select LED on (main menu):', data));
 
-        // Clear any existing interval
         stopMainMenuLED();
 
-        // Blink every 30 seconds
         mainMenuLEDInterval = setInterval(() => {
             fetch('/select/led/blink', { method: 'POST' })
                 .then(r => r.json())
@@ -64,15 +62,6 @@
         if (currentPhase === 'info') {
             console.log('Moving from info screen to continents');
             window.Game.setPhase('continents');
-            return;
-        }
-
-        // DEBUG: Auto-select Afrika if on continents screen
-        if (currentPhase === 'continents') {
-            console.log('DEBUG: Auto-selecting Afrika continent');
-            if (window.Game.handleContinentSelection) {
-                window.Game.handleContinentSelection('afrika');
-            }
             return;
         }
 

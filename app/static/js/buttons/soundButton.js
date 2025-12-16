@@ -35,7 +35,6 @@
         soundTimerInterval = setInterval(() => {
             soundTimeLeft--;
 
-            // Timer reached 0 - add a new sound availability
             if (soundTimeLeft <= 0) {
                 if (soundsAvailable < MAX_SOUNDS) {
                     soundsAvailable++;
@@ -43,7 +42,6 @@
 
                     fetch('/sound/led/blink', { method: 'POST' })
                         .then(() => {
-                            // After blink, update LED state (will turn off since sounds > 0)
                             setTimeout(() => updateSoundLed(), 3000);
                         })
                         .catch(e => console.error('Failed to blink sound LED:', e));
@@ -61,13 +59,11 @@
     }
 
     async function playSound() {
-        // Check if game is active
         if (!window.Game || !window.Game.isActive()) {
             console.log('Game not active, sound button ignored');
             return;
         }
 
-        // Check if sounds are available
         if (soundsAvailable <= 0) {
             console.log('No sounds available yet');
             return;
@@ -86,7 +82,6 @@
             return;
         }
 
-        // Use a sound
         soundsAvailable--;
         soundsUsed++;
         console.log(`Sound used: ${soundsUsed}/${MAX_SOUNDS}, Available: ${soundsAvailable}`);

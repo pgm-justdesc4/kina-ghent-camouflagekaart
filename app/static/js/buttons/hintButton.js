@@ -94,7 +94,6 @@
             return;
         }
 
-        // Use a hint
         hintsAvailable--;
         hintsUsed++;
         console.log(`Hint used: ${hintsUsed}/${MAX_HINTS}, Available: ${hintsAvailable}`);
