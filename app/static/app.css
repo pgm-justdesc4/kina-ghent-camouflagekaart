@@ -330,8 +330,8 @@ body {
 .continents-map {
   position: relative;
   width: 1400px;
-  left: 50%;
-  transform: translateX(-50%);
+  /* left: 50%;
+  transform: translateX(-50%); */
   perspective: 800px;
 }
 

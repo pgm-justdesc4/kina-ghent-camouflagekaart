@@ -83,6 +83,10 @@
             return;
         }
 
+        if (currentPhase === 'highlight-animal') {
+            return;
+        }
+
         if (gameActive && currentPhase === 'answer') {
             console.log('Submitting answer');
             window.Game.submitAnswer();

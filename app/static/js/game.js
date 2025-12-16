@@ -428,6 +428,8 @@
         const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
 
         if (isCorrect) {
+            setPhase('highlight-animal');
+
             // Stop hint timer
             if (window.HintButton && window.HintButton.stopHintTimer) {
                 window.HintButton.stopHintTimer();
