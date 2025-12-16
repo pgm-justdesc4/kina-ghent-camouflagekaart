@@ -20,6 +20,8 @@
             return;
         }
 
+        console.log('Continent key pressed:', event.code);
+
         let continentKey = null;
 
         switch (event.code) {
@@ -27,7 +29,22 @@
                 continentKey = "afrika";
                 break;
             case "ArrowUp":
-                // TODO: Other continents
+                continentKey = "azie";
+                break;
+            case "ArrowLeft":
+                continentKey = "europa";
+                break;
+            case "ArrowRight":
+                continentKey = "noord-amerika";
+                break;
+            case "ArrowDown":
+                continentKey = "zuid-amerika";
+                break;
+            case "KeyF":
+                continentKey = "oceanie";
+                break;
+            case "KeyG":
+                continentKey = "antarctica";
                 break;
             default:
                 return;
