@@ -120,6 +120,37 @@
             continentNameEl.textContent = gameData.continents[currentContinentKey].name;
         }
 
+        // Update continent SVG image and background color
+        const continentSvgEl = document.getElementById('selected-continent-svg');
+        const continentSvgContainer = document.querySelector('.selected-continent__svg-container');
+
+        if (continentSvgEl && currentContinentKey) {
+            const continentSvgMap = {
+                'afrika': '/static/img/Continents-AF.svg',
+                'azie': '/static/img/Continents-AS.svg',
+                'europa': '/static/img/Continents-EU.svg',
+                'noord-amerika': '/static/img/Continents-NA.svg',
+                'zuid-amerika': '/static/img/Continents-SA.svg',
+                'oceanie': '/static/img/Continents-AU.svg',
+                'antarctica': '/static/img/Antartica.svg'
+            };
+            continentSvgEl.src = continentSvgMap[currentContinentKey] || '';
+        }
+
+        // Set background color per continent
+        if (continentSvgContainer && currentContinentKey) {
+            const continentColorMap = {
+                'afrika': '#f7784f',
+                'azie': '#26d1a6',
+                'europa': '#f5f2e3',
+                'noord-amerika': '#2000f0ff',
+                'zuid-amerika': '#ff0707ff',
+                'oceanie': '#f7784f',
+                'antarctica': '#b5b1b1ff'
+            };
+            continentSvgContainer.style.backgroundColor = continentColorMap[currentContinentKey] || '#26d1a6';
+        }
+
         const options = document.querySelectorAll('.selected-continent__option');
         options.forEach((option, index) => {
             option.classList.remove('selected-continent__option--selected');
