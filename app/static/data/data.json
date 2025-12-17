@@ -116,6 +116,11 @@
             "/static/images/quizzes/Azië/spookkrab/spookkrab blur2.png",
             "/static/images/quizzes/Azië/spookkrab/spookkrab blur3.png"
           ],
+          "choices": [
+            "Spookkrab",
+            "Kluizenaarskreeft",
+            "Zeester"
+          ],
           "sound": "/static/audio/leeuw.wav",
           "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
         },
@@ -287,7 +292,7 @@
           "id": 3,
           "animalName": "Rode Lynx",
           "animalImage": "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx wiki.jpg",
-          "camouflageImage": "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx.jpg",
+          "camouflageImage": "/static/images/quizzes/NoordAmerika/rode lynx/bobcat.webp",
           "highlightImage": "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx gevonden.png",
           "hints": [
             "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur1.png",

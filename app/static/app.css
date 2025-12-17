@@ -353,7 +353,7 @@ body {
 .continents {
   position: relative;
   width: 1400px;
-  top: 11rem;
+  top: 7rem;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -361,7 +361,7 @@ body {
 .continent-antartica {
   position: relative;
   width: 1200px;
-  height: 250px;
+  height: 150px;
   left: 50%;
   transform: translateX(-50%);
 }
