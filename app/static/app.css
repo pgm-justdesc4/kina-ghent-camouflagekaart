@@ -989,7 +989,6 @@ body {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
-.endpage_buttons:hover,
 .endpage_buttons.is-selected,
 .menu__option--selected {
   background-color: #f06b00;

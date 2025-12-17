@@ -131,10 +131,10 @@
             hintImage.style.display = 'none';
         }
 
-        const hintCounter = document.getElementById('hint-counter');
-        if (hintCounter) {
-            hintCounter.style.display = 'none';
-        }
+        // const hintCounter = document.getElementById('hint-counter');
+        // if (hintCounter) {
+        //     hintCounter.style.display = 'none';
+        // }
 
         fetch('/hint/led/off', { method: 'POST' })
             .catch(e => console.error('Failed to turn hint LED off:', e));
