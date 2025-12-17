@@ -31,6 +31,10 @@
     function handleSelectButton(data) {
         console.log('Select button pressed:', data);
 
+        if (window.Game && window.Game.resetInactivityTimer) {
+            window.Game.resetInactivityTimer();
+        }
+
         if (data.timestamp <= lastSelectTimestamp) {
             console.log('Select button: ignoring old timestamp');
             return;
@@ -43,7 +47,6 @@
         selectButtonDebounce = true;
         setTimeout(() => { selectButtonDebounce = false; }, DEBOUNCE_DELAY);
 
-        // Close guide popup if it's open
         if (window._closeGuidePopup) {
             window._closeGuidePopup();
         }

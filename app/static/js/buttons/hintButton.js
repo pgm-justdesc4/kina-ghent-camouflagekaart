@@ -83,6 +83,15 @@
             return;
         }
 
+        if (window.Game.resetInactivityTimer) {
+            window.Game.resetInactivityTimer();
+        }
+
+        const currentPhase = window.Game.getCurrentPhase();
+        if (currentPhase !== 'quiz' && currentPhase !== 'answer') {
+            return;
+        }
+
         if (onCooldown) {
             console.log('Hint on cooldown');
             return;
@@ -126,6 +135,9 @@
         if (hintCounter) {
             hintCounter.style.display = 'none';
         }
+
+        fetch('/hint/led/off', { method: 'POST' })
+            .catch(e => console.error('Failed to turn hint LED off:', e));
     }
 
     function handleButtonPress(data) {
@@ -134,6 +146,13 @@
             useHint();
         }
     }
+
+    // DEBUG: H key for hint
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'h' || event.key === 'H') {
+            useHint();
+        }
+    });
 
     window.HintButton = {
         handleButtonPress,

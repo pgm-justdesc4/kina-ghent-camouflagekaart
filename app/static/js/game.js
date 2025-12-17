@@ -11,6 +11,26 @@
     let gameData = null;
     let lastQuizId = null;
     let answerCooldown = false;
+    let inactivityTimer = null;
+    const INACTIVITY_TIMEOUT = 60000;
+
+    function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+
+        if (currentPhase === 'main-menu') {
+            return;
+        }
+
+        inactivityTimer = setTimeout(() => {
+            console.log('Inactivity timeout - returning to main menu');
+            endGame('main-menu', false);
+        }, INACTIVITY_TIMEOUT);
+    }
+
+    function clearInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        inactivityTimer = null;
+    }
 
     // Screen management
     function showScreen(screenId) {
@@ -30,6 +50,9 @@
     function setPhase(phase) {
         currentPhase = phase;
         console.log('Phase changed to:', phase);
+
+        // Reset inactivity timer on phase change
+        resetInactivityTimer();
 
         switch (phase) {
             case 'main-menu':
@@ -61,6 +84,9 @@
 
     function mainMenuPhase() {
         showScreen('screen-main-menu');
+
+        // Clear inactivity timer on main menu
+        clearInactivityTimer();
 
         if (window.Continents) {
             window.Continents.deactivate();
@@ -185,6 +211,8 @@
 
     // Handle joystick
     function handleSelectedContinentJoystick(direction) {
+        resetInactivityTimer();
+
         const options = document.querySelectorAll('.selected-continent__option');
         if (options.length === 0) return;
 
@@ -200,6 +228,8 @@
     }
 
     function handleSelectedContinentSelection() {
+        resetInactivityTimer();
+
         const options = document.querySelectorAll('.selected-continent__option');
         const selectedOption = options[selectedContinentOptionIndex];
         const action = selectedOption.getAttribute('data-action');
@@ -368,6 +398,7 @@
     // Handle continent selection
     function continentSelection(continentKey) {
         if (!gameActive) {
+            resetInactivityTimer();
             currentContinentKey = continentKey;
             lastQuizId = null; // Reset last quiz when changing continent
             setPhase('selected-continent');
@@ -465,6 +496,8 @@
 
     // Joystick navigation
     function joystickSelection(direction) {
+        resetInactivityTimer();
+
         const result = window.Joystick.moveSelection(
             direction,
             currentPhase,
@@ -483,6 +516,8 @@
     function submitAnswer() {
         if (currentPhase !== 'answer') return;
         if (answerCooldown) return; // Prevent multiple submissions
+
+        resetInactivityTimer();
 
         answerCooldown = true;
         clearInterval(timerInterval);
@@ -555,6 +590,7 @@
     function endGame(targetPhase = 'main-menu', keepContinent = false) {
         gameActive = false;
         clearInterval(timerInterval);
+        clearInactivityTimer();
 
         if (window.HintButton) {
             window.HintButton.stopHintTimer();
@@ -580,6 +616,8 @@
 
     // Handle menu selection
     function handleMenuSelection() {
+        resetInactivityTimer();
+
         const menuOptions = document.querySelectorAll('.menu__option');
         const selectedOption = menuOptions[selectedMenuIndex];
         const action = selectedOption.getAttribute('data-action');
@@ -610,6 +648,8 @@
 
     // Handle main menu selection
     function handleMainMenuSelection() {
+        resetInactivityTimer();
+
         const menuOptions = document.querySelectorAll('.main-menu__option');
         const selectedOption = menuOptions[selectedMainMenuIndex];
         const action = selectedOption.getAttribute('data-action');
@@ -656,6 +696,7 @@
         handleMenuSelection,
         handleSelectedContinentJoystick,
         handleSelectedContinentSelection,
-        handleContinentSelection: continentSelection
+        handleContinentSelection: continentSelection,
+        resetInactivityTimer
     };
 })();

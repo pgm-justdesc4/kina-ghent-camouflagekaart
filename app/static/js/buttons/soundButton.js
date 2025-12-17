@@ -77,6 +77,10 @@
             return;
         }
 
+        if (window.Game.resetInactivityTimer) {
+            window.Game.resetInactivityTimer();
+        }
+
         if (onCooldown) {
             console.log('Sound on cooldown');
             return;
@@ -184,6 +188,13 @@
             playSound();
         }
     }
+
+    // DEBUG: J key for sound
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'j' || event.key === 'J') {
+            playSound();
+        }
+    });
 
     window.SoundButton = {
         handleButtonPress,
