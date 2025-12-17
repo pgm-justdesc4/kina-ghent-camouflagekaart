@@ -12,10 +12,8 @@
             .then(r => r.json())
             .then(data => console.log('Select LED on (main menu):', data));
 
-        // Clear any existing interval
         stopMainMenuLED();
 
-        // Blink every 30 seconds
         mainMenuLEDInterval = setInterval(() => {
             fetch('/select/led/blink', { method: 'POST' })
                 .then(r => r.json())
@@ -33,6 +31,10 @@
     function handleSelectButton(data) {
         console.log('Select button pressed:', data);
 
+        if (window.Game && window.Game.resetInactivityTimer) {
+            window.Game.resetInactivityTimer();
+        }
+
         if (data.timestamp <= lastSelectTimestamp) {
             console.log('Select button: ignoring old timestamp');
             return;
@@ -44,6 +46,10 @@
         }
         selectButtonDebounce = true;
         setTimeout(() => { selectButtonDebounce = false; }, DEBOUNCE_DELAY);
+
+        if (window._closeGuidePopup) {
+            window._closeGuidePopup();
+        }
 
         if (!window.Game) {
             console.error('Game module not loaded');
@@ -82,6 +88,10 @@
         if (currentPhase === 'result') {
             console.log('Moving to menu from result screen');
             window.Game.setPhase('menu');
+            return;
+        }
+
+        if (currentPhase === 'highlight-animal') {
             return;
         }
 

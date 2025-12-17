@@ -9,6 +9,28 @@
     let selectedMenuIndex = 0;
     let selectedMainMenuIndex = 0;
     let gameData = null;
+    let lastQuizId = null;
+    let answerCooldown = false;
+    let inactivityTimer = null;
+    const INACTIVITY_TIMEOUT = 60000;
+
+    function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+
+        if (currentPhase === 'main-menu') {
+            return;
+        }
+
+        inactivityTimer = setTimeout(() => {
+            console.log('Inactivity timeout - returning to main menu');
+            endGame('main-menu', false);
+        }, INACTIVITY_TIMEOUT);
+    }
+
+    function clearInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        inactivityTimer = null;
+    }
 
     // Screen management
     function showScreen(screenId) {
@@ -28,6 +50,9 @@
     function setPhase(phase) {
         currentPhase = phase;
         console.log('Phase changed to:', phase);
+
+        // Reset inactivity timer on phase change
+        resetInactivityTimer();
 
         switch (phase) {
             case 'main-menu':
@@ -60,6 +85,9 @@
     function mainMenuPhase() {
         showScreen('screen-main-menu');
 
+        // Clear inactivity timer on main menu
+        clearInactivityTimer();
+
         if (window.Continents) {
             window.Continents.deactivate();
         }
@@ -82,6 +110,13 @@
 
     function infoPhase() {
         showScreen('screen-info');
+
+        const nextButton = document.querySelector('.info__next-button');
+        if (nextButton) {
+            nextButton.onclick = () => {
+                setPhase('continents');
+            };
+        }
 
         fetch('/select/led/on', { method: 'POST' })
             .then(r => r.json())
@@ -108,9 +143,45 @@
     function selectedContinentPhase() {
         showScreen('screen-selected-continent');
 
+        // Deactivate continent selection to prevent changing continent on this screen
+        if (window.Continents) {
+            window.Continents.deactivate();
+        }
+
         const continentNameEl = document.getElementById('selected-continent-name');
         if (continentNameEl && currentContinentKey && gameData.continents[currentContinentKey]) {
             continentNameEl.textContent = gameData.continents[currentContinentKey].name;
+        }
+
+        // Update continent SVG image and background color
+        const continentSvgEl = document.getElementById('selected-continent-svg');
+        const continentSvgContainer = document.querySelector('.selected-continent__svg-container');
+
+        if (continentSvgEl && currentContinentKey) {
+            const continentSvgMap = {
+                'afrika': '/static/img/Continents-AF.svg',
+                'azie': '/static/img/Continents-AS.svg',
+                'europa': '/static/img/Continents-EU.svg',
+                'noord-amerika': '/static/img/Continents-NA.svg',
+                'zuid-amerika': '/static/img/Continents-SA.svg',
+                'oceanie': '/static/img/Continents-AU.svg',
+                'antarctica': '/static/img/Antartica.svg'
+            };
+            continentSvgEl.src = continentSvgMap[currentContinentKey] || '';
+        }
+
+        // Set background color per continent
+        if (continentSvgContainer && currentContinentKey) {
+            const continentColorMap = {
+                'afrika': '#f7784f',
+                'azie': '#26d1a6',
+                'europa': '#f5f2e3',
+                'noord-amerika': '#00f0a8ff',
+                'zuid-amerika': '#ff0707ff',
+                'oceanie': '#f7784f',
+                'antarctica': '#b5b1b1ff'
+            };
+            continentSvgContainer.style.backgroundColor = continentColorMap[currentContinentKey] || '#26d1a6';
         }
 
         const options = document.querySelectorAll('.selected-continent__option');
@@ -140,6 +211,8 @@
 
     // Handle joystick
     function handleSelectedContinentJoystick(direction) {
+        resetInactivityTimer();
+
         const options = document.querySelectorAll('.selected-continent__option');
         if (options.length === 0) return;
 
@@ -155,6 +228,8 @@
     }
 
     function handleSelectedContinentSelection() {
+        resetInactivityTimer();
+
         const options = document.querySelectorAll('.selected-continent__option');
         const selectedOption = options[selectedContinentOptionIndex];
         const action = selectedOption.getAttribute('data-action');
@@ -203,7 +278,7 @@
 
         const choicesContainer = document.getElementById('quiz-choices');
         if (choicesContainer) {
-            choicesContainer.style.display = 'none';
+            choicesContainer.style.display = 'flex';
         }
 
         const timer = document.getElementById('timer');
@@ -300,13 +375,32 @@
             return null;
         }
 
-        return quizzes[Math.floor(Math.random() * quizzes.length)];
+        // If there's only one quiz, return it
+        if (quizzes.length === 1) {
+            return quizzes[0];
+        }
+
+        // Filter out the last played quiz if possible
+        let availableQuizzes = quizzes;
+        if (lastQuizId !== null) {
+            availableQuizzes = quizzes.filter(q => q.id !== lastQuizId);
+            // If filtering resulted in no quizzes, use all quizzes
+            if (availableQuizzes.length === 0) {
+                availableQuizzes = quizzes;
+            }
+        }
+
+        const selectedQuiz = availableQuizzes[Math.floor(Math.random() * availableQuizzes.length)];
+        lastQuizId = selectedQuiz.id;
+        return selectedQuiz;
     }
 
     // Handle continent selection
     function continentSelection(continentKey) {
         if (!gameActive) {
+            resetInactivityTimer();
             currentContinentKey = continentKey;
+            lastQuizId = null; // Reset last quiz when changing continent
             setPhase('selected-continent');
         }
     }
@@ -367,6 +461,7 @@
     function startGame(quiz, continentKey) {
         if (gameActive || !quiz) return;
         gameActive = true;
+        answerCooldown = false; // Reset cooldown for new game
         currentQuiz = quiz;
         currentContinentKey = continentKey;
 
@@ -396,11 +491,13 @@
         // Select first choice by default
         selectedChoiceIndex = 0;
         choiceElements[0].classList.add('quiz__choice--selected');
-        choicesContainer.style.display = 'grid';
+        choicesContainer.style.display = 'flex';
     }
 
     // Joystick navigation
     function joystickSelection(direction) {
+        resetInactivityTimer();
+
         const result = window.Joystick.moveSelection(
             direction,
             currentPhase,
@@ -418,7 +515,11 @@
     // Submit answer
     function submitAnswer() {
         if (currentPhase !== 'answer') return;
+        if (answerCooldown) return; // Prevent multiple submissions
 
+        resetInactivityTimer();
+
+        answerCooldown = true;
         clearInterval(timerInterval);
 
         const selectedChoiceName = quizChoices[selectedChoiceIndex];
@@ -428,6 +529,8 @@
         const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
 
         if (isCorrect) {
+            setPhase('highlight-animal');
+
             // Stop hint timer
             if (window.HintButton && window.HintButton.stopHintTimer) {
                 window.HintButton.stopHintTimer();
@@ -451,19 +554,20 @@
 
             setTimeout(() => {
                 showResult();
+                // Cooldown will be reset when new game starts
             }, 4000);
         } else {
             choiceElements[selectedChoiceIndex].classList.add('quiz__choice--incorrect');
 
             setTimeout(() => {
                 choiceElements.forEach(el => {
-                    el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct', 'quiz__choice--selected');
+                    el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct');
                 });
 
-                selectedChoiceIndex = 0;
-                choiceElements[0].classList.add('quiz__choice--selected');
+                choiceElements[selectedChoiceIndex].classList.add('quiz__choice--selected');
 
                 setPhase('answer');
+                answerCooldown = false; // Reset cooldown after animation
             }, 1500);
         }
     }
@@ -475,7 +579,6 @@
         const resultDescription = document.getElementById('result-description');
 
         resultTitle.textContent = currentQuiz.animalName;
-        resultTitle.className = 'result__title';
 
         resultImage.src = currentQuiz.animalImage;
         resultDescription.innerHTML = currentQuiz.description;
@@ -487,6 +590,7 @@
     function endGame(targetPhase = 'main-menu', keepContinent = false) {
         gameActive = false;
         clearInterval(timerInterval);
+        clearInactivityTimer();
 
         if (window.HintButton) {
             window.HintButton.stopHintTimer();
@@ -512,6 +616,8 @@
 
     // Handle menu selection
     function handleMenuSelection() {
+        resetInactivityTimer();
+
         const menuOptions = document.querySelectorAll('.menu__option');
         const selectedOption = menuOptions[selectedMenuIndex];
         const action = selectedOption.getAttribute('data-action');
@@ -542,6 +648,8 @@
 
     // Handle main menu selection
     function handleMainMenuSelection() {
+        resetInactivityTimer();
+
         const menuOptions = document.querySelectorAll('.main-menu__option');
         const selectedOption = menuOptions[selectedMainMenuIndex];
         const action = selectedOption.getAttribute('data-action');
@@ -587,6 +695,8 @@
         handleMainMenuSelection,
         handleMenuSelection,
         handleSelectedContinentJoystick,
-        handleSelectedContinentSelection
+        handleSelectedContinentSelection,
+        handleContinentSelection: continentSelection,
+        resetInactivityTimer
     };
 })();

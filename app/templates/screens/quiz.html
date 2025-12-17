@@ -1,23 +1,51 @@
 <div id="screen-quiz" class="screen">
-  <div class="quiz">
-    <div class="quiz__photo-container">
-      <img id="photoCamouflage" class="quiz__photo quiz__photo--active" src="" alt="Camouflage Dier">
-      <img id="hint-image" class="quiz__photo-hint" alt="Hint">
+  <main class="gamepage-main">
+    <section class="gamepage-section">
+      <h1 class="gamepage-section__title">Welk dier verstopt zich?</h1>
+      <div class="gamepage-frame-section">
+        <div class="gamepage-image-frame">
+          <img
+            id="photoCamouflage"
+            class="quiz__photo quiz__photo--active"
+            src=""
+            alt="Camouflage Dier"
+          />
+          <img id="hint-image" class="quiz__photo-hint" alt="Hint" />
+        </div>
+      </div>
+      <div id="quiz-choices" class="anwser-buttons">
+        <button class="anwser-button quiz__choice" data-index="0">
+          {# <span class="animal-answer-icon">&#128004;</span> #}
+          <span class="quiz__choice-text"></span>
+        </button>
+        <button class="anwser-button quiz__choice" data-index="1">
+          {# <span class="animal-answer-icon">&#128004;</span> #}
+          <span class="quiz__choice-text"></span>
+        </button>
+        <button class="anwser-button quiz__choice" data-index="2">
+          {# <span class="animal-answer-icon">&#128004;</span> #}
+          <span class="quiz__choice-text"></span>
+        </button>
+      </div>
+    </section>
+    <img
+      class="pawstrail-left"
+      src="/static/icons/Pawstrail.png"
+      alt="Pawstrail"
+    />
+    <img
+      class="pawstrail-right"
+      src="/static/icons/Pawstrail.png"
+      alt="Pawstrail"
+    />
+    <div id="timer" class="quiz__timer"></div>
+    <div class="counter-wrapper counter-wrapper--sounds">
+      <span class="counter-indicator counter-indicator--yellow"></span>
+      <h2 id="sound-counter" class="gamepage-frame-sounds"></h2>
     </div>
-
-    <div id="quiz-choices" class="quiz__choices" style="display: none;">
-      <div class="quiz__choice" data-index="0">
-        <p class="quiz__choice-text"></p>
-      </div>
-      <div class="quiz__choice" data-index="1">
-        <p class="quiz__choice-text"></p>
-      </div>
-      <div class="quiz__choice" data-index="2">
-        <p class="quiz__choice-text"></p>
-      </div>
+    <div class="counter-wrapper counter-wrapper--hints">
+      <span class="counter-indicator counter-indicator--green"></span>
+      <h2 id="hint-counter" class="gamepage-frame-hints"></h2>
     </div>
-
-    <div id="hint-counter" class="quiz__hint-counter">0/3</div>
-    <div id="timer" class="quiz__timer">00:30</div>
-  </div>
+  </main>
 </div>

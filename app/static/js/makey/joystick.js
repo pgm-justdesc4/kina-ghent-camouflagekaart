@@ -84,22 +84,29 @@
 
     function handleKeyDown(event, callback) {
         let direction = null;
-        if (event.code === 'KeyW') {
-            if (keysPressed[event.code]) return;
-            keysPressed[event.code] = true;
-            direction = 'up';
-        } else if (event.code === 'KeyS') {
-            if (keysPressed[event.code]) return;
-            keysPressed[event.code] = true;
-            direction = 'down';
-        } else if (event.code === 'KeyA') {
-            if (keysPressed[event.code]) return;
-            keysPressed[event.code] = true;
-            direction = 'left';
-        } else if (event.code === 'KeyD') {
-            if (keysPressed[event.code]) return;
-            keysPressed[event.code] = true;
-            direction = 'right';
+        switch (event.code) {
+            case 'KeyW':
+                if (keysPressed[event.code]) return;
+                keysPressed[event.code] = true;
+                direction = 'up';
+                break;
+            case 'KeyS':
+                if (keysPressed[event.code]) return;
+                keysPressed[event.code] = true;
+                direction = 'down';
+                break;
+            case 'KeyA':
+                if (keysPressed[event.code]) return;
+                keysPressed[event.code] = true;
+                direction = 'left';
+                break;
+            case 'KeyD':
+                if (keysPressed[event.code]) return;
+                keysPressed[event.code] = true;
+                direction = 'right';
+                break;
+            default:
+                break;
         }
 
         if (direction && callback) {

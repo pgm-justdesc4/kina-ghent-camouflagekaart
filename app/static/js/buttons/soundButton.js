@@ -2,74 +2,87 @@
     const audio = document.getElementById('audioPlayer');
     const soundStatus = document.getElementById('sound-status');
 
-    let soundsAvailable = 0;
     let soundsUsed = 0;
     let isPlaying = false;
     let lastButtonTimestamp = 0;
     let soundTimerInterval = null;
-    let soundTimeLeft = 45;
+    let soundTimeLeft = 0;
     let gameActive = false;
-    const MAX_SOUNDS = 2;
-    const SOUND_INTERVAL = 45;
+    let onCooldown = false;
+    const MAX_SOUNDS = 3;
+    const COOLDOWN_TIME = 15;
 
     function updateSoundLed() {
         if (!gameActive) {
             return;
         }
 
-        if (soundsAvailable > 0) {
-            fetch('/sound/led/off', { method: 'POST' })
-                .catch(e => console.error('Failed to turn sound LED off:', e));
-        } else {
+        if (onCooldown || soundsUsed >= MAX_SOUNDS) {
             fetch('/sound/led/on', { method: 'POST' })
                 .catch(e => console.error('Failed to turn sound LED on:', e));
+        } else {
+            fetch('/sound/led/off', { method: 'POST' })
+                .catch(e => console.error('Failed to turn sound LED off:', e));
         }
     }
 
-    function startSoundTimer() {
-        clearInterval(soundTimerInterval);
-        gameActive = true;
-        soundTimeLeft = SOUND_INTERVAL;
+    function updateSoundDisplay() {
+        const soundCounter = document.getElementById('sound-counter');
+
+        if (soundCounter) {
+            const soundsRemaining = MAX_SOUNDS - soundsUsed;
+            if (onCooldown && soundTimeLeft > 0) {
+                const timeDisplay = soundTimeLeft < 10 ? `00:0${soundTimeLeft}` : `00:${soundTimeLeft}`;
+                soundCounter.textContent = `Sounds: ${soundsRemaining} | ${timeDisplay}`;
+            } else {
+                soundCounter.textContent = `Sounds: ${soundsRemaining}`;
+            }
+            soundCounter.style.display = 'block';
+        }
+    }
+
+    function startCooldown() {
+        if (soundsUsed >= MAX_SOUNDS) {
+            return;
+        }
+
+        onCooldown = true;
+        soundTimeLeft = COOLDOWN_TIME;
+        updateSoundDisplay();
         updateSoundLed();
 
+        clearInterval(soundTimerInterval);
         soundTimerInterval = setInterval(() => {
             soundTimeLeft--;
+            updateSoundDisplay();
 
-            // Timer reached 0 - add a new sound availability
             if (soundTimeLeft <= 0) {
-                if (soundsAvailable < MAX_SOUNDS) {
-                    soundsAvailable++;
-                    console.log(`Sound available: ${soundsAvailable}/${MAX_SOUNDS}`);
+                onCooldown = false;
+                clearInterval(soundTimerInterval);
+                updateSoundDisplay();
+                updateSoundLed();
 
-                    fetch('/sound/led/blink', { method: 'POST' })
-                        .then(() => {
-                            // After blink, update LED state (will turn off since sounds > 0)
-                            setTimeout(() => updateSoundLed(), 3000);
-                        })
-                        .catch(e => console.error('Failed to blink sound LED:', e));
-
-                    if (soundsAvailable < MAX_SOUNDS) {
-                        soundTimeLeft = SOUND_INTERVAL;
-                    } else {
-                        clearInterval(soundTimerInterval);
-                    }
-                } else {
-                    clearInterval(soundTimerInterval);
-                }
+                fetch('/sound/led/blink', { method: 'POST' })
+                    .then(() => {
+                        setTimeout(() => updateSoundLed(), 3000);
+                    })
+                    .catch(e => console.error('Failed to blink sound LED:', e));
             }
         }, 1000);
     }
 
     async function playSound() {
-        // Check if game is active
         if (!window.Game || !window.Game.isActive()) {
             console.log('Game not active, sound button ignored');
             return;
         }
 
-        // Check if sounds are available
-        if (soundsAvailable <= 0) {
-            console.log('No sounds available yet');
+        if (window.Game.resetInactivityTimer) {
+            window.Game.resetInactivityTimer();
+        }
+
+        if (onCooldown) {
+            console.log('Sound on cooldown');
             return;
         }
 
@@ -86,12 +99,11 @@
             return;
         }
 
-        // Use a sound
-        soundsAvailable--;
         soundsUsed++;
-        console.log(`Sound used: ${soundsUsed}/${MAX_SOUNDS}, Available: ${soundsAvailable}`);
+        console.log(`Sound used: ${soundsUsed}/${MAX_SOUNDS}`);
 
-        updateSoundLed();
+        updateSoundDisplay();
+        startCooldown();
 
         audio.src = currentQuiz.sound;
 
@@ -148,18 +160,26 @@
     });
 
     function resetSounds() {
-        soundsAvailable = 0;
         soundsUsed = 0;
+        onCooldown = false;
+        soundTimeLeft = 0;
         clearInterval(soundTimerInterval);
-        startSoundTimer();
+        gameActive = true;
+        updateSoundDisplay();
+        updateSoundLed();
     }
 
     function stopSoundTimer() {
         gameActive = false;
         clearInterval(soundTimerInterval);
-        soundsAvailable = 0;
         soundsUsed = 0;
-        soundTimeLeft = 45;
+        onCooldown = false;
+        soundTimeLeft = 0;
+
+        const soundCounter = document.getElementById('sound-counter');
+        if (soundCounter) {
+            soundCounter.style.display = 'none';
+        }
     }
 
     function handleButtonPress(data) {
@@ -168,6 +188,13 @@
             playSound();
         }
     }
+
+    // DEBUG: J key for sound
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'j' || event.key === 'J') {
+            playSound();
+        }
+    });
 
     window.SoundButton = {
         handleButtonPress,

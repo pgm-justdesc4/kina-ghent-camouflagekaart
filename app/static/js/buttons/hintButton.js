@@ -1,20 +1,25 @@
 (function () {
-    let hintsAvailable = 0;
     let hintsUsed = 0;
     let lastHintTimestamp = 0;
     let hintTimerInterval = null;
-    let hintTimeLeft = 30;
+    let hintTimeLeft = 0;
     let gameActive = false;
+    let onCooldown = false;
     const MAX_HINTS = 3;
-    const HINT_INTERVAL = 30;
+    const COOLDOWN_TIME = 15;
 
     function updateHintDisplay() {
         const hintCounter = document.getElementById('hint-counter');
         const hintImage = document.getElementById('hint-image');
 
         if (hintCounter) {
-            const timeDisplay = hintTimeLeft < 10 ? `00:0${hintTimeLeft}` : `00:${hintTimeLeft}`;
-            hintCounter.textContent = `Hints: ${hintsAvailable} | ${timeDisplay}`;
+            const hintsRemaining = MAX_HINTS - hintsUsed;
+            if (onCooldown && hintTimeLeft > 0) {
+                const timeDisplay = hintTimeLeft < 10 ? `00:0${hintTimeLeft}` : `00:${hintTimeLeft}`;
+                hintCounter.textContent = `Hints: ${hintsRemaining} | ${timeDisplay}`;
+            } else {
+                hintCounter.textContent = `Hints: ${hintsRemaining}`;
+            }
             hintCounter.style.display = 'block';
         }
 
@@ -34,7 +39,7 @@
             return;
         }
 
-        if (hintsAvailable === 0) {
+        if (onCooldown || hintsUsed >= MAX_HINTS) {
             fetch('/hint/led/on', { method: 'POST' })
                 .catch(e => console.error('Failed to turn hint LED on:', e));
         } else {
@@ -43,38 +48,32 @@
         }
     }
 
-    function startHintTimer() {
-        clearInterval(hintTimerInterval);
-        gameActive = true;
-        hintTimeLeft = HINT_INTERVAL;
+    function startCooldown() {
+        if (hintsUsed >= MAX_HINTS) {
+            return;
+        }
+
+        onCooldown = true;
+        hintTimeLeft = COOLDOWN_TIME;
         updateHintDisplay();
         updateHintLed();
 
+        clearInterval(hintTimerInterval);
         hintTimerInterval = setInterval(() => {
             hintTimeLeft--;
             updateHintDisplay();
 
             if (hintTimeLeft <= 0) {
-                if (hintsAvailable < MAX_HINTS) {
-                    hintsAvailable++;
-                    console.log(`Hint available: ${hintsAvailable}/${MAX_HINTS}`);
+                onCooldown = false;
+                clearInterval(hintTimerInterval);
+                updateHintDisplay();
+                updateHintLed();
 
-                    fetch('/hint/led/blink', { method: 'POST' })
-                        .then(() => {
-                            setTimeout(() => updateHintLed(), 3000);
-                        })
-                        .catch(e => console.error('Failed to blink hint LED:', e));
-
-                    updateHintDisplay();
-
-                    if (hintsAvailable < MAX_HINTS) {
-                        hintTimeLeft = HINT_INTERVAL;
-                    } else {
-                        clearInterval(hintTimerInterval);
-                    }
-                } else {
-                    clearInterval(hintTimerInterval);
-                }
+                fetch('/hint/led/blink', { method: 'POST' })
+                    .then(() => {
+                        setTimeout(() => updateHintLed(), 3000);
+                    })
+                    .catch(e => console.error('Failed to blink hint LED:', e));
             }
         }, 1000);
     }
@@ -84,8 +83,17 @@
             return;
         }
 
-        if (hintsAvailable <= 0) {
-            console.log('No hints available yet');
+        if (window.Game.resetInactivityTimer) {
+            window.Game.resetInactivityTimer();
+        }
+
+        const currentPhase = window.Game.getCurrentPhase();
+        if (currentPhase !== 'quiz' && currentPhase !== 'answer') {
+            return;
+        }
+
+        if (onCooldown) {
+            console.log('Hint on cooldown');
             return;
         }
 
@@ -94,33 +102,42 @@
             return;
         }
 
-        // Use a hint
-        hintsAvailable--;
         hintsUsed++;
-        console.log(`Hint used: ${hintsUsed}/${MAX_HINTS}, Available: ${hintsAvailable}`);
+        console.log(`Hint used: ${hintsUsed}/${MAX_HINTS}`);
 
         updateHintDisplay();
-        updateHintLed();
+        startCooldown();
     }
 
     function resetHints() {
-        hintsAvailable = 0;
         hintsUsed = 0;
+        onCooldown = false;
+        hintTimeLeft = 0;
         clearInterval(hintTimerInterval);
-        startHintTimer();
+        gameActive = true;
+        updateHintDisplay();
+        updateHintLed();
     }
 
     function stopHintTimer() {
         gameActive = false;
         clearInterval(hintTimerInterval);
-        hintsAvailable = 0;
         hintsUsed = 0;
-        hintTimeLeft = 30;
+        onCooldown = false;
+        hintTimeLeft = 0;
 
         const hintImage = document.getElementById('hint-image');
         if (hintImage) {
             hintImage.style.display = 'none';
         }
+
+        const hintCounter = document.getElementById('hint-counter');
+        if (hintCounter) {
+            hintCounter.style.display = 'none';
+        }
+
+        fetch('/hint/led/off', { method: 'POST' })
+            .catch(e => console.error('Failed to turn hint LED off:', e));
     }
 
     function handleButtonPress(data) {
@@ -129,6 +146,13 @@
             useHint();
         }
     }
+
+    // DEBUG: H key for hint
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'h' || event.key === 'H') {
+            useHint();
+        }
+    });
 
     window.HintButton = {
         handleButtonPress,
