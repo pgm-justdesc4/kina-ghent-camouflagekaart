@@ -150,7 +150,7 @@
                 'afrika': '#f7784f',
                 'azie': '#26d1a6',
                 'europa': '#f5f2e3',
-                'noord-amerika': '#2000f0ff',
+                'noord-amerika': '#00f0a8ff',
                 'zuid-amerika': '#ff0707ff',
                 'oceanie': '#f7784f',
                 'antarctica': '#b5b1b1ff'

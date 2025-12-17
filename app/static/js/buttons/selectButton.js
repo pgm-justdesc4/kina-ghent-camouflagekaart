@@ -43,6 +43,11 @@
         selectButtonDebounce = true;
         setTimeout(() => { selectButtonDebounce = false; }, DEBOUNCE_DELAY);
 
+        // Close guide popup if it's open
+        if (window._closeGuidePopup) {
+            window._closeGuidePopup();
+        }
+
         if (!window.Game) {
             console.error('Game module not loaded');
             return;
