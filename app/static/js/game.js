@@ -9,6 +9,8 @@
     let selectedMenuIndex = 0;
     let selectedMainMenuIndex = 0;
     let gameData = null;
+    let lastQuizId = null;
+    let answerCooldown = false;
 
     // Screen management
     function showScreen(screenId) {
@@ -114,6 +116,11 @@
 
     function selectedContinentPhase() {
         showScreen('screen-selected-continent');
+
+        // Deactivate continent selection to prevent changing continent on this screen
+        if (window.Continents) {
+            window.Continents.deactivate();
+        }
 
         const continentNameEl = document.getElementById('selected-continent-name');
         if (continentNameEl && currentContinentKey && gameData.continents[currentContinentKey]) {
@@ -338,13 +345,31 @@
             return null;
         }
 
-        return quizzes[Math.floor(Math.random() * quizzes.length)];
+        // If there's only one quiz, return it
+        if (quizzes.length === 1) {
+            return quizzes[0];
+        }
+
+        // Filter out the last played quiz if possible
+        let availableQuizzes = quizzes;
+        if (lastQuizId !== null) {
+            availableQuizzes = quizzes.filter(q => q.id !== lastQuizId);
+            // If filtering resulted in no quizzes, use all quizzes
+            if (availableQuizzes.length === 0) {
+                availableQuizzes = quizzes;
+            }
+        }
+
+        const selectedQuiz = availableQuizzes[Math.floor(Math.random() * availableQuizzes.length)];
+        lastQuizId = selectedQuiz.id;
+        return selectedQuiz;
     }
 
     // Handle continent selection
     function continentSelection(continentKey) {
         if (!gameActive) {
             currentContinentKey = continentKey;
+            lastQuizId = null; // Reset last quiz when changing continent
             setPhase('selected-continent');
         }
     }
@@ -405,6 +430,7 @@
     function startGame(quiz, continentKey) {
         if (gameActive || !quiz) return;
         gameActive = true;
+        answerCooldown = false; // Reset cooldown for new game
         currentQuiz = quiz;
         currentContinentKey = continentKey;
 
@@ -456,7 +482,9 @@
     // Submit answer
     function submitAnswer() {
         if (currentPhase !== 'answer') return;
+        if (answerCooldown) return; // Prevent multiple submissions
 
+        answerCooldown = true;
         clearInterval(timerInterval);
 
         const selectedChoiceName = quizChoices[selectedChoiceIndex];
@@ -491,6 +519,7 @@
 
             setTimeout(() => {
                 showResult();
+                // Cooldown will be reset when new game starts
             }, 4000);
         } else {
             choiceElements[selectedChoiceIndex].classList.add('quiz__choice--incorrect');
@@ -503,6 +532,7 @@
                 choiceElements[selectedChoiceIndex].classList.add('quiz__choice--selected');
 
                 setPhase('answer');
+                answerCooldown = false; // Reset cooldown after animation
             }, 1500);
         }
     }
