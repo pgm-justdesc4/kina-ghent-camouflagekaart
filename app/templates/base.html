@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Camouflagekaart - Vind het dier!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/reset.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="body--main-color">
+  {% block content %}{% endblock %}
+
+  <!-- Audio player -->
+  <audio id="audioPlayer" preload="auto">
+    <source src="{{ url_for('static', filename='audio/' + audio_file) }}" type="audio/wav">
+  </audio>
+
+  <!-- Websocket -->
+  <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/websocket.js') }}"></script>
+
+  <!-- Button handlers -->
+  <script src="{{ url_for('static', filename='js/buttons/soundButton.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/buttons/hintButton.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/buttons/selectButton.js') }}"></script>
+
+  <!-- Makey/Joystick handlers -->
+  <script src="{{ url_for('static', filename='js/makey/joystick.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/makey/continents.js') }}"></script>
+
+  <!-- Main game logic -->
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

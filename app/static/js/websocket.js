@@ -33,6 +33,5 @@
         }
     });
 
-    // Export socket for other scripts to use
     window.AppSocket = socket;
 })();
