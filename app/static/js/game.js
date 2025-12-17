@@ -497,11 +497,10 @@
 
             setTimeout(() => {
                 choiceElements.forEach(el => {
-                    el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct', 'quiz__choice--selected');
+                    el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct');
                 });
 
-                selectedChoiceIndex = 0;
-                choiceElements[0].classList.add('quiz__choice--selected');
+                choiceElements[selectedChoiceIndex].classList.add('quiz__choice--selected');
 
                 setPhase('answer');
             }, 1500);
