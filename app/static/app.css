@@ -353,7 +353,7 @@ body {
 .continents {
   position: relative;
   width: 1400px;
-  top: 7rem;
+  top: 8rem;
   left: 50%;
   transform: translateX(-50%);
 }
