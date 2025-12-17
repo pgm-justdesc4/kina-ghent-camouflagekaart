@@ -15,13 +15,13 @@
             "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur2.png",
             "/static/images/quizzes/afrika/gekko/Uroplatus sikorae blur3.png"
           ],
+          "sound": "/static/audio/gekko.m4a",
+          "description": "<h2>Mosbladstaartgekko’s zijn <strong>meesters in camouflage!</strong></h2> <ul> <li>Ze gaan volledig op in boomschors en bladeren, waardoor roofdieren hen bijna niet kunnen zien.</li> <li>Hun schutkleur en bladachtige staart helpen ook bij het jagen: insecten merken de gekko niet op tot het te laat is.</li> </ul>"
           "choices": [
             "Mosbladstaartgekko",
             "Wandelende tak",
             "Kameleon"
-          ],
-          "sound": "/static/audio/jachtluipaard.wav",
-          "description": "<h2>Uilen zijn <strong>meesters in verstoppen !</strong></h2> <ul><li>Ze verstoppen zich tussen de takken voor grotere roofvogels die hen willen vangen.</li> <li>Ook helpt camouflage bij het jagen. Muizen zien de uil niet aankomen</li></ul>"
+          ]
         },
         {
           "id": 2,
@@ -34,13 +34,13 @@
             "/static/images/quizzes/afrika/giraf/giraf blur2.png",
             "/static/images/quizzes/afrika/giraf/giraf blur3.png"
           ],
+          "sound": "/static/audio/giraf.mp3",
+          "description": "<h2>Giraffen zijn <strong>meesters in overleven!</strong></h2> <ul> <li>Dankzij hun lange nek kunnen ze bladeren eten die voor andere dieren onbereikbaar zijn.</li> <li>Hun gevlekte vacht werkt als camouflage tussen bomen en struiken op de savanne.</li> </ul>"
           "choices": [
             "Giraf",
             "Struisvogel",
             "Neushoorn"
-          ],
-          "sound": "/static/audio/afrikaanse_olifant.wav",
-          "description": "De Afrikaanse olifant is het grootste landdier ter wereld. Het heeft grote oren die helpen bij het reguleren van de lichaamstemperatuur en een grijze huid die helpt bij het camoufleren in de savanne."
+          ]
         },
         {
           "id": 3,
@@ -53,13 +53,13 @@
             "/static/images/quizzes/afrika/luipaard/luipaard blur2.png",
             "/static/images/quizzes/afrika/luipaard/luipaard blur3.png"
           ],
+          "sound": "/static/audio/luipaard.wav",
+          "description": "<h2>Luipaarden zijn <strong>meesters in sluipen!</strong></h2> <ul> <li>Hun gevlekte vacht zorgt voor perfecte camouflage in gras en bomen, waardoor prooien hen niet zien aankomen.</li> <li>Ze zijn uitstekende klimmers en slepen hun prooi vaak een boom in om die veilig op te eten.</li> </ul>"
           "choices": [
             "Luipaard",
             "Cheetah",
             "Jachtluipaard"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     },
@@ -78,13 +78,13 @@
             "/static/images/quizzes/Azië/Panda/panda blur2.png",
             "/static/images/quizzes/Azië/Panda/panda blur3.png"
           ],
+          "sound": "/static/audio/panda.m4a",
+          "description": "<h2>Panda’s zijn <strong>meesters in bamboe eten!</strong></h2> <ul> <li>Ze hebben sterke kaken en kiezen waarmee ze harde bamboestengels kunnen vermalen.</li> <li>Hun zwart-witte vacht helpt bij camouflage in bamboebossen met schaduw en sneeuw.</li> </ul>"
           "choices": [
             "Panda",
             "Reuzenmiereneter",
             "Wasbeer"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 2,
@@ -97,13 +97,13 @@
             "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur2.png",
             "/static/images/quizzes/Azië/sneeuwpanter/sneeuwpanter blur3.png"
           ],
+          "sound": "/static/audio/sneeuwpanter.m4a",
+          "description": "<h2>Sneeuwpanters zijn <strong>meesters in camouflage!</strong></h2> <ul> <li>Hun dikke, lichtgekleurde vacht met vlekken laat hen bijna verdwijnen in rotsen en sneeuw.</li> <li>Dankzij hun krachtige poten kunnen ze grote sprongen maken om prooien in bergachtig gebied te verrassen.</li> </ul>"
           "choices": [
             "Sneeuwpanter",
             "IJsbeer",
             "Arctische vos"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 3,
@@ -116,13 +116,13 @@
             "/static/images/quizzes/Azië/spookkrab/spookkrab blur2.png",
             "/static/images/quizzes/Azië/spookkrab/spookkrab blur3.png"
           ],
+          "sound": "/static/audio/spookkrab.m4a",
+          "description": "<h2>Spookkrabben zijn <strong>meesters in het strandleven!</strong></h2> <ul> <li>Hun lichtgekleurde lichaam gaat perfect op in zandstranden.</li> <li>Ze bewegen razendsnel en verdwijnen bliksemsnel in hun holen.</li> </ul>"
           "choices": [
             "Spookkrab",
             "Kluizenaarskreeft",
             "Zeester"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 4,
@@ -135,13 +135,13 @@
             "/static/images/quizzes/Azië/tijger/bengaalse tijger blur2.png",
             "/static/images/quizzes/Azië/tijger/bengaalse tijger blur3.png"
           ],
+          "sound": "/static/audio/tijger.mp3",
+          "description": "<h2>Bengaalse tijgers zijn <strong>meesters in sluipen!</strong></h2> <ul> <li>Hun gestreepte vacht breekt hun silhouet in hoog gras en bos.</li> <li>Ze besluipen hun prooi geruisloos voordat ze toeslaan.</li> </ul>"
           "choices": [
             "Bengaalse tijger",
             "Leeuw",
             "Luipaard"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     },
@@ -160,13 +160,13 @@
             "/static/images/quizzes/Europa/goudplevier/goudplevier blur2.png",
             "/static/images/quizzes/Europa/goudplevier/goudplevier blur3.png"
           ],
+          "sound": "/static/audio/goudplevier.m4a",
+          "description": "<h2>Goudplevieren zijn <strong>meesters in opgaan in de natuur!</strong></h2> <ul> <li>Hun verenkleed camoufleert perfect tussen gras en toendra.</li> <li>Ze blijven vaak stil zitten zodat roofdieren hen niet opmerken.</li> </ul>"
           "choices": [
             "Goudplevier",
             "Graspieper",
             "Kievit"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 2,
@@ -179,13 +179,13 @@
             "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur2.png",
             "/static/images/quizzes/Europa/nachtzwaluw/nachtzwaluw blur3.png"
           ],
+          "sound": "/static/audio/nachtzwaluw.m4a",
+          "description": "<h2>Nachtzwaluwen zijn <strong>meesters van de nacht!</strong></h2> <ul> <li>Hun schutkleur laat hen verdwijnen op boomschors en grond.</li> <li>Ze jagen ’s nachts op insecten, wanneer ze minder worden gezien.</li> </ul>"
           "choices": [
             "Nachtzwaluw",
             "Uil",
             "Muis"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 3,
@@ -198,13 +198,13 @@
             "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur2.png",
             "/static/images/quizzes/Europa/paarse strandloper/paarse strandloper blur3.png"
           ],
+          "sound": "/static/audio/paarse strandloper.m4a",
+          "description": "<h2>Paarse strandlopers zijn <strong>meesters in kustcamouflage!</strong></h2> <ul> <li>Hun donkere veren passen bij rotsige kusten en zeewier.</li> <li>Ze zoeken voedsel tussen stenen waar ze nauwelijks opvallen.</li> </ul>"
           "choices": [
             "Paarse strandloper",
             "Kleine plevier",
             "Bonte strandloper"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 4,
@@ -217,13 +217,13 @@
             "/static/images/quizzes/Europa/zonnespin/zonnespin blur2.png",
             "/static/images/quizzes/Europa/zonnespin/zonnespin blur3.png"
           ],
+          "sound": "/static/audio/spin.mp3",
+          "description": "<h2>Zonnespinnen zijn <strong>meesters in verstoppen!</strong></h2> <ul> <li>Hun zandkleurige lichaam camoufleert perfect in woestijnen.</li> <li>Ze verschuilen zich onder stenen en in holen tegen hitte en vijanden.</li> </ul>"
           "choices": [
             "Zonnespin",
             "Wolfspider",
             "Kleine trilspin"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 5,
@@ -236,13 +236,13 @@
             "/static/images/quizzes/Europa/vos/vos blur2.png",
             "/static/images/quizzes/Europa/vos/vos blur3.png"
           ],
+          "sound": "/static/audio/vos.m4a",
+          "description": "<h2>Vossen zijn <strong>meesters in aanpassing!</strong></h2> <ul> <li>Hun vachtkleur helpt hen opgaan in bossen, velden en sneeuw.</li> <li>Ze zijn slim en gebruiken verschillende jachttechnieken.</li> </ul>"
           "choices": [
             "Vos",
             "Wolf",
             "Hond"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     },
@@ -261,13 +261,13 @@
             "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur2.png",
             "/static/images/quizzes/NoordAmerika/hagedis/Padhagedis blur3.png"
           ],
+          "sound": "/static/audio/gekko.m4a",
+          "description": "<h2>Padhagedissen zijn <strong>meesters in schutkleur!</strong></h2> <ul> <li>Hun ruwe huid en aardkleuren laten hen opgaan in rotsen en droge grond.</li> <li>Ze blijven vaak onbeweeglijk zitten zodat roofdieren hen niet opmerken.</li> </ul>"
           "choices": [
             "Padhagedis",
             "Kameleon",
             "Leguaan"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 2,
@@ -280,13 +280,13 @@
             "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur2.png",
             "/static/images/quizzes/NoordAmerika/kolibri/kolibri blur3.png"
           ],
+          "sound": "/static/audio/kolibrie.m4a",
+          "description": "<h2>Kolibries zijn <strong>meesters in vliegen!</strong></h2> <ul> <li>Ze kunnen stil in de lucht hangen en zelfs achteruit vliegen.</li> <li>Hun snelle vleugelslagen helpen bij het drinken van nectar uit bloemen.</li> </ul>"
           "choices": [
             "Kolibrie",
             "Pauw",
             "Toekan"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 3,
@@ -299,13 +299,13 @@
             "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur2.png",
             "/static/images/quizzes/NoordAmerika/rode lynx/rode lynx blur3.png"
           ],
+          "sound": "/static/audio/rode lynx.m4a",
+          "description": "<h2>Rode lynxen zijn <strong>meesters in sluipen!</strong></h2> <ul> <li>Hun gevlekte vacht camoufleert perfect in bossen en struikgewas.</li> <li>Ze bespringen hun prooi met snelle, krachtige sprongen.</li> </ul>"
           "choices": [
             "Rode Lynx",
             "Bobcat",
             "Serval"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 4,
@@ -318,13 +318,13 @@
             "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur2.png",
             "/static/images/quizzes/NoordAmerika/sneeuwuil/sneeuwuil blur3.png"
           ],
+          "sound": "/static/audio/sneeuwuil.m4a",
+          "description": "<h2>Sneeuwuilen zijn <strong>meesters in camouflage!</strong></h2> <ul> <li>Hun witte verenkleed laat hen opgaan in sneeuw en ijs.</li> <li>Ze zitten vaak stil te wachten tot een prooi voorbij komt.</li> </ul>"
           "choices": [
             "Sneeuwuil",
             "Arctische uil",
             "Bosuil"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     },
@@ -343,13 +343,13 @@
             "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur2.png",
             "/static/images/quizzes/ZuidAmerika/jaguar/jaguar blur3.png"
           ],
+          "sound": "/static/audio/jaguar.m4a",
+          "description": "<h2>Jaguars zijn <strong>meesters in de jungle!</strong></h2> <ul> <li>Hun gevlekte vacht zorgt voor perfecte camouflage in dichte begroeiing.</li> <li>Ze hebben een extreem sterke beet om hun prooi te doden.</li> </ul>"
           "choices": [
             "Jaguar",
             "Luipaard",
             "Cheetah"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 2,
@@ -362,13 +362,13 @@
             "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur2.png",
             "/static/images/quizzes/ZuidAmerika/koperkop/koperkop blur3.png"
           ],
+          "sound": "/static/audio/koperkop.m4a",
+          "description": "<h2>Koperkoppen zijn <strong>meesters in hinderlaagjacht!</strong></h2> <ul> <li>Hun koperkleurige patroon laat hen verdwijnen tussen bladeren.</li> <li>Ze wachten onbeweeglijk tot een prooi dichtbij komt.</li> </ul>"
           "choices": [
             "Koperkop",
             "Boa constrictor",
             "Anaconda"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 3,
@@ -381,13 +381,13 @@
             "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur2.png",
             "/static/images/quizzes/ZuidAmerika/pijlgifkikker/pijlgifkikker blur3.png"
           ],
+          "sound": "/static/audio/pijlgifkikker.m4a",
+          "description": "<h2>Pijlgifkikkers zijn <strong>meesters in waarschuwing!</strong></h2> <ul> <li>Hun felle kleuren waarschuwen roofdieren voor hun giftigheid.</li> <li>Het gif beschermt hen tegen aanvallen.</li> </ul>"
           "choices": [
             "Pijlgifkikker",
             "Boomkikker",
             "Rana"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     },
@@ -406,13 +406,13 @@
             "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur2.png",
             "/static/images/quizzes/Oceanie/Bladstaartsalamander/Bladstaartsalamander blur3.png"
           ],
+          "sound": "/static/audio/gekko.m4a",
+          "description": "<h2>Bladstaartsalamanders zijn <strong>meesters in nabootsing!</strong></h2> <ul> <li>Hun staart lijkt op een dood blad, wat perfecte camouflage geeft.</li> <li>Ze blijven stil liggen om niet op te vallen.</li> </ul>"
           "choices": [
             "Bladstaartsalamander",
             "Kikker",
             "Salamander"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 2,
@@ -425,13 +425,13 @@
             "/static/images/quizzes/Oceanie/koala/koala blur2.png",
             "/static/images/quizzes/Oceanie/koala/koala blur3.png"
           ],
+          "sound": "/static/audio/koala.mp3",
+          "description": "<h2>Koala’s zijn <strong>meesters in rust!</strong></h2> <ul> <li>Ze slapen veel om energie te besparen.</li> <li>Hun grijze vacht camoufleert tussen boomstammen en takken.</li> </ul>"
           "choices": [
             "Koala",
             "Kangoeroe",
             "Wombat"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 3,
@@ -444,13 +444,13 @@
             "/static/images/quizzes/Oceanie/steenvis/steenvis blur2.png",
             "/static/images/quizzes/Oceanie/steenvis/steenvis blur3.png"
           ],
+          "sound": "/static/audio/steenvis.mp3",
+          "description": "<h2>Steenvissen zijn <strong>meesters in vermomming!</strong></h2> <ul> <li>Ze lijken op stenen of koraal op de zeebodem.</li> <li>Hun gifstekels beschermen tegen roofdieren.</li> </ul>"
           "choices": [
             "Steenvis",
             "Kogelvis",
             "Koraalduivel"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     },
@@ -469,13 +469,13 @@
             "/static/images/quizzes/Antartica/poolvos/poolvos blur2.png",
             "/static/images/quizzes/Antartica/poolvos/poolvos blur3.png"
           ],
+          "sound": "/static/audio/poolvos.m4a",
+          "description": "<h2>Poolvossen zijn <strong>meesters in aanpassen!</strong></h2> <ul> <li>Hun vacht verandert van kleur met de seizoenen.</li> <li>De dikke vacht beschermt tegen extreme kou.</li> </ul>"
           "choices": [
             "Poolvos",
             "IJsbeer",
             "Arctische wolf"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         },
         {
           "id": 2,
@@ -488,13 +488,13 @@
             "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur2.png",
             "/static/images/quizzes/Antartica/sneeuwstormvogel/sneeuwstormvogel blur3.png"
           ],
+          "sound": "/static/audio/sneeuwstormvogel.mp3",
+          "description": "<h2>Sneeuwstormvogels zijn <strong>meesters van de oceaan!</strong></h2> <ul> <li>Ze kunnen lange tijd boven zee vliegen.</li> <li>Hun verenkleed beschermt tegen kou en stormen.</li> </ul>"
           "choices": [
             "Sneeuwstormvogel",
             "Albatros",
             "Pinguïn"
-          ],
-          "sound": "/static/audio/leeuw.wav",
-          "description": "De leeuw, ook wel de koning van de jungle genoemd, is een krachtig roofdier. Zijn zandkleurige vacht helpt hem om te camoufleren in de droge graslanden van Afrika."
+          ]
         }
       ]
     }
