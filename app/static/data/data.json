@@ -224,7 +224,7 @@
           "id": 5,
           "animalName": "Vos",
           "animalImage": "/static/images/quizzes/Europa/vos/vos wiki.jpg",
-          "camouflageImage": "/static/images/quizzes/Europa/vos/vos.jpg",
+          "camouflageImage": "/static/images/quizzes/Europa/vos/vos.png",
           "highlightImage": "/static/images/quizzes/Europa/vos/vos gevonden.png",
           "hints": [
             "/static/images/quizzes/Europa/vos/vos blur1.png",

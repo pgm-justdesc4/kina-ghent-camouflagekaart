@@ -83,6 +83,13 @@
     function infoPhase() {
         showScreen('screen-info');
 
+        const nextButton = document.querySelector('.info__next-button');
+        if (nextButton) {
+            nextButton.onclick = () => {
+                setPhase('continents');
+            };
+        }
+
         fetch('/select/led/on', { method: 'POST' })
             .then(r => r.json())
             .then(data => console.log('Select LED on:', data));
