@@ -462,7 +462,7 @@
           "id": 1,
           "animalName": "Poolvos",
           "animalImage": "/static/images/quizzes/Antartica/poolvos/poolvos wiki.webp",
-          "camouflageImage": "/static/images/quizzes/Antartica/poolvos/poolvos.jpg",
+          "camouflageImage": "/static/images/quizzes/Antartica/poolvos/poolvos.png",
           "highlightImage": "/static/images/quizzes/Antartica/poolvos/poolvos gevonden.png",
           "hints": [
             "/static/images/quizzes/Antartica/poolvos/poolvos blur1.png",
