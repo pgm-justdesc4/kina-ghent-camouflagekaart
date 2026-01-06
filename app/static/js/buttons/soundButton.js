@@ -28,16 +28,27 @@
 
     function updateSoundDisplay() {
         const soundCounter = document.getElementById('sound-counter');
+        const soundIndicator = document.querySelector('.counter-wrapper--sounds .counter-indicator');
 
         if (soundCounter) {
             const soundsRemaining = MAX_SOUNDS - soundsUsed;
-            if (onCooldown && soundTimeLeft > 0) {
-                const timeDisplay = soundTimeLeft < 10 ? `00:0${soundTimeLeft}` : `00:${soundTimeLeft}`;
-                soundCounter.textContent = `Sounds: ${soundsRemaining} | ${timeDisplay}`;
-            } else {
-                soundCounter.textContent = `Sounds: ${soundsRemaining}`;
-            }
+            soundCounter.textContent = `Geluid: ${soundsRemaining}`;
             soundCounter.style.display = 'block';
+        }
+
+        if (soundIndicator) {
+            if (soundsUsed >= MAX_SOUNDS) {
+                // All sounds used - set to low opacity
+                soundIndicator.style.opacity = 0.3;
+            } else if (onCooldown && soundTimeLeft > 0) {
+                // Calculate opacity based on time remaining (0.3 to 1.0)
+                const progress = 1 - (soundTimeLeft / COOLDOWN_TIME);
+                const opacity = 0.3 + (progress * 0.7);
+                soundIndicator.style.opacity = opacity;
+            } else {
+                // Sounds available and not on cooldown
+                soundIndicator.style.opacity = 1;
+            }
         }
     }
 
@@ -182,11 +193,6 @@
         soundsUsed = 0;
         onCooldown = false;
         soundTimeLeft = 0;
-
-        const soundCounter = document.getElementById('sound-counter');
-        if (soundCounter) {
-            soundCounter.style.display = 'none';
-        }
     }
 
     function handleButtonPress(data) {

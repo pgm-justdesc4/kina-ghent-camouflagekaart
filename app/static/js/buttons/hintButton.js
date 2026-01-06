@@ -10,17 +10,28 @@
 
     function updateHintDisplay() {
         const hintCounter = document.getElementById('hint-counter');
+        const hintIndicator = document.querySelector('.counter-wrapper--hints .counter-indicator');
         const hintImage = document.getElementById('hint-image');
 
         if (hintCounter) {
             const hintsRemaining = MAX_HINTS - hintsUsed;
-            if (onCooldown && hintTimeLeft > 0) {
-                const timeDisplay = hintTimeLeft < 10 ? `00:0${hintTimeLeft}` : `00:${hintTimeLeft}`;
-                hintCounter.textContent = `Hints: ${hintsRemaining} | ${timeDisplay}`;
-            } else {
-                hintCounter.textContent = `Hints: ${hintsRemaining}`;
-            }
+            hintCounter.textContent = `Hints: ${hintsRemaining}`;
             hintCounter.style.display = 'block';
+        }
+
+        if (hintIndicator) {
+            if (hintsUsed >= MAX_HINTS) {
+                // All hints used - set to low opacity
+                hintIndicator.style.opacity = 0.3;
+            } else if (onCooldown && hintTimeLeft > 0) {
+                // Calculate opacity based on time remaining (0.3 to 1.0)
+                const progress = 1 - (hintTimeLeft / COOLDOWN_TIME);
+                const opacity = 0.3 + (progress * 0.7);
+                hintIndicator.style.opacity = opacity;
+            } else {
+                // Hints available and not on cooldown
+                hintIndicator.style.opacity = 1;
+            }
         }
 
         if (hintImage && hintsUsed > 0) {
