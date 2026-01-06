@@ -95,6 +95,12 @@
             return;
         }
 
+        if (gameActive && currentPhase === 'grid-game') {
+            console.log('Submitting grid answer');
+            window.Game.submitGridAnswer();
+            return;
+        }
+
         if (gameActive && currentPhase === 'answer') {
             console.log('Submitting answer');
             window.Game.submitAnswer();

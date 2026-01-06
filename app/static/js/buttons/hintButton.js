@@ -88,7 +88,8 @@
         }
 
         const currentPhase = window.Game.getCurrentPhase();
-        if (currentPhase !== 'quiz' && currentPhase !== 'answer') {
+        // Only allow hints during grid-game phase
+        if (currentPhase !== 'grid-game') {
             return;
         }
 

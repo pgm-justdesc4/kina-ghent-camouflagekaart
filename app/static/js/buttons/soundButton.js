@@ -81,6 +81,13 @@
             window.Game.resetInactivityTimer();
         }
 
+        const currentPhase = window.Game.getCurrentPhase();
+        // Only allow sounds during grid-game phase
+        if (currentPhase !== 'grid-game') {
+            console.log('Sound only available during grid game phase');
+            return;
+        }
+
         if (onCooldown) {
             console.log('Sound on cooldown');
             return;

@@ -21,7 +21,8 @@
             "Mosbladstaartgekko",
             "Wandelende tak",
             "Kameleon"
-          ]
+          ],
+          "gridPosition": [2,6,7]
         },
         {
           "id": 2,
@@ -40,7 +41,8 @@
             "Giraf",
             "Struisvogel",
             "Neushoorn"
-          ]
+          ],
+          "gridPosition": [4,8,12]
         },
         {
           "id": 3,
@@ -59,7 +61,8 @@
             "Luipaard",
             "Cheetah",
             "Jachtluipaard"
-          ]
+          ],
+          "gridPosition": 12
         }
       ]
     },

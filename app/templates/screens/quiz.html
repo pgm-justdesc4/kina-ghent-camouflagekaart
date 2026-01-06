@@ -1,7 +1,8 @@
 <div id="screen-quiz" class="screen">
   <main class="gamepage-main">
-    <section class="gamepage-section">
-      <h1 class="gamepage-section__title">Welk dier verstopt zich?</h1>
+    {# Grid Game Phase - Find the animal in the grid #}
+    <section id="grid-game-section" class="gamepage-section">
+      <h1 class="gamepage-section__title">Vind het dier in de afbeelding!</h1>
       <div class="gamepage-frame-section">
         <div class="gamepage-image-frame">
           <img
@@ -11,6 +12,45 @@
             alt="Camouflage Dier"
           />
           <img id="hint-image" class="quiz__photo-hint" alt="Hint" />
+          {# Grid overlay with 4x3 grid #}
+          <div id="grid-overlay" class="grid-overlay">
+            <div class="grid-cell" data-grid-position="1"></div>
+            <div class="grid-cell" data-grid-position="2"></div>
+            <div class="grid-cell" data-grid-position="3"></div>
+            <div class="grid-cell" data-grid-position="4"></div>
+            <div class="grid-cell" data-grid-position="5"></div>
+            <div class="grid-cell" data-grid-position="6"></div>
+            <div class="grid-cell" data-grid-position="7"></div>
+            <div class="grid-cell" data-grid-position="8"></div>
+            <div class="grid-cell" data-grid-position="9"></div>
+            <div class="grid-cell" data-grid-position="10"></div>
+            <div class="grid-cell" data-grid-position="11"></div>
+            <div class="grid-cell" data-grid-position="12"></div>
+          </div>
+        </div>
+      </div>
+      <div class="counter-wrapper counter-wrapper--sounds">
+        <span class="counter-indicator counter-indicator--yellow"></span>
+        <h2 id="sound-counter" class="gamepage-frame-sounds"></h2>
+      </div>
+      <div class="counter-wrapper counter-wrapper--hints">
+        <span class="counter-indicator counter-indicator--green"></span>
+        <h2 id="hint-counter" class="gamepage-frame-hints"></h2>
+      </div>
+    </section>
+
+    {# Multiple Choice Game Phase - Select which animal #}
+    <section id="choice-game-section" class="gamepage-section" style="display: none;">
+      <h1 class="gamepage-section__title">Welk dier verstopt zich?</h1>
+      <div class="gamepage-frame-section">
+        <div class="gamepage-image-frame">
+          <img
+            id="photoCamouflageChoice"
+            class="quiz__photo quiz__photo--active"
+            src=""
+            alt="Camouflage Dier"
+          />
+          <img id="highlight-image" class="quiz__photo-hint" alt="Highlight" />
         </div>
       </div>
       <div id="quiz-choices" class="anwser-buttons">
@@ -28,6 +68,7 @@
         </button>
       </div>
     </section>
+
     <img
       class="pawstrail-left"
       src="/static/icons/Pawstrail.png"
@@ -39,13 +80,5 @@
       alt="Pawstrail"
     />
     <div id="timer" class="quiz__timer"></div>
-    <div class="counter-wrapper counter-wrapper--sounds">
-      <span class="counter-indicator counter-indicator--yellow"></span>
-      <h2 id="sound-counter" class="gamepage-frame-sounds"></h2>
-    </div>
-    <div class="counter-wrapper counter-wrapper--hints">
-      <span class="counter-indicator counter-indicator--green"></span>
-      <h2 id="hint-counter" class="gamepage-frame-hints"></h2>
-    </div>
   </main>
 </div>

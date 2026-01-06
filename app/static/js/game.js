@@ -12,6 +12,9 @@
     let lastQuizId = null;
     let answerCooldown = false;
     let inactivityTimer = null;
+    let selectedGridPosition = 1; // For grid navigation
+    let gridAnswerCooldown = false;
+    let currentTimeLeft = 0; // Track remaining time
     const INACTIVITY_TIMEOUT = 60000;
 
     function resetInactivityTimer() {
@@ -66,6 +69,9 @@
                 break;
             case 'selected-continent':
                 selectedContinentPhase();
+                break;
+            case 'grid-game':
+                gridGamePhase();
                 break;
             case 'quiz':
                 quizPhase();
@@ -258,12 +264,18 @@
         }
     }
 
-
-    function quizPhase() {
+    function gridGamePhase() {
         showScreen('screen-quiz');
+
+        // Show grid game section, hide choice game section
+        const gridSection = document.getElementById('grid-game-section');
+        const choiceSection = document.getElementById('choice-game-section');
+        if (gridSection) gridSection.style.display = 'flex';
+        if (choiceSection) choiceSection.style.display = 'none';
 
         const animalImg = document.getElementById("photoCamouflage");
         const hintImg = document.getElementById("hint-image");
+        const gridOverlay = document.getElementById("grid-overlay");
 
         if (animalImg && currentQuiz) {
             animalImg.src = currentQuiz.camouflageImage;
@@ -276,9 +288,16 @@
             hintImg.src = '';
         }
 
-        const choicesContainer = document.getElementById('quiz-choices');
-        if (choicesContainer) {
-            choicesContainer.style.display = 'flex';
+        if (gridOverlay) {
+            gridOverlay.style.display = 'grid';
+            // Reset grid cells
+            const cells = gridOverlay.querySelectorAll('.grid-cell');
+            cells.forEach(cell => {
+                cell.classList.remove('grid-cell--selected', 'grid-cell--correct', 'grid-cell--incorrect');
+            });
+            // Select first cell by default
+            selectedGridPosition = 1;
+            cells[0].classList.add('grid-cell--selected');
         }
 
         const timer = document.getElementById('timer');
@@ -291,12 +310,73 @@
             hintCounter.style.display = 'block';
         }
 
+        const soundCounter = document.getElementById('sound-counter');
+        if (soundCounter) {
+            soundCounter.style.display = 'block';
+        }
+
         if (window.HintButton) {
             window.HintButton.resetHints();
         }
 
         if (window.SoundButton) {
             window.SoundButton.resetSounds();
+        }
+
+        gridAnswerCooldown = false;
+
+        fetch('/select/led/on', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('Select LED on:', data));
+
+        // Start timer
+        startTimer(120);
+    }
+
+
+    function quizPhase() {
+        showScreen('screen-quiz');
+
+        // Hide grid game section, show choice game section
+        const gridSection = document.getElementById('grid-game-section');
+        const choiceSection = document.getElementById('choice-game-section');
+        if (gridSection) gridSection.style.display = 'none';
+        if (choiceSection) choiceSection.style.display = 'flex';
+
+        const animalImg = document.getElementById("photoCamouflageChoice");
+        const highlightImg = document.getElementById("highlight-image");
+
+        // Show highlight image instead of camouflage in second game
+        if (animalImg && currentQuiz) {
+            animalImg.src = currentQuiz.highlightImage;
+            animalImg.style.opacity = '1';
+        }
+
+        if (highlightImg) {
+            highlightImg.style.display = 'none';
+            highlightImg.style.opacity = '0';
+            highlightImg.src = '';
+        }
+
+        const choicesContainer = document.getElementById('quiz-choices');
+        if (choicesContainer) {
+            choicesContainer.style.display = 'flex';
+        }
+
+        const timer = document.getElementById('timer');
+        if (timer) {
+            timer.style.display = 'inline-block';
+        }
+
+        // Hide hint and sound counters in quiz phase
+        const hintCounter = document.getElementById('hint-counter');
+        if (hintCounter) {
+            hintCounter.style.display = 'none';
+        }
+
+        const soundCounter = document.getElementById('sound-counter');
+        if (soundCounter) {
+            soundCounter.style.display = 'none';
         }
 
         // Display choices
@@ -306,8 +386,7 @@
             .then(r => r.json())
             .then(data => console.log('Select LED on:', data));
 
-        // Start timer
-        startTimer(120);
+        // Timer will be started separately after grid game or when starting fresh
     }
 
     function resultPhase() {
@@ -421,6 +500,7 @@
     function startTimer(duration) {
         clearInterval(timerInterval);
         let timeLeft = duration;
+        currentTimeLeft = timeLeft;
         const display = document.getElementById("timer");
 
         function formatTime(seconds) {
@@ -435,11 +515,12 @@
 
         timerInterval = setInterval(() => {
             timeLeft--;
+            currentTimeLeft = timeLeft;
             if (display) {
                 display.textContent = formatTime(timeLeft);
             }
 
-            // Switch to answer phase at 119 seconds (after 1 second)
+            // Switch to answer phase at 119 seconds (after 1 second) for quiz phase only
             if (timeLeft === 119 && currentPhase === 'quiz') {
                 setPhase('answer');
             }
@@ -451,10 +532,72 @@
                 }
 
                 if (currentPhase === 'answer') {
-                    endGame('menu', true);
+                    // Show correct answer and then go to result
+                    handleTimeoutQuiz();
+                } else if (currentPhase === 'grid-game') {
+                    // Show correct grid position and then go to quiz phase
+                    handleTimeoutGrid();
                 }
             }
         }, 1000);
+    }
+
+    // Handle grid game timeout
+    function handleTimeoutGrid() {
+        console.log('Grid game timeout - showing correct answer');
+
+        const gridOverlay = document.getElementById('grid-overlay');
+        if (!gridOverlay) return;
+
+        const cells = gridOverlay.querySelectorAll('.grid-cell');
+
+        // Highlight the correct cell(s)
+        if (Array.isArray(currentQuiz.gridPosition)) {
+            currentQuiz.gridPosition.forEach(pos => {
+                cells[pos - 1].classList.add('grid-cell--correct');
+            });
+        } else {
+            cells[currentQuiz.gridPosition - 1].classList.add('grid-cell--correct');
+        }
+
+        // Stop hint and sound timers
+        if (window.HintButton && window.HintButton.stopHintTimer) {
+            window.HintButton.stopHintTimer();
+        }
+        if (window.SoundButton && window.SoundButton.stopSoundTimer) {
+            window.SoundButton.stopSoundTimer();
+        }
+
+        // Wait to show correct answer, then move to quiz phase
+        setTimeout(() => {
+            if (gridOverlay) {
+                gridOverlay.style.display = 'none';
+            }
+            setPhase('quiz');
+            startTimer(120);
+        }, 3000);
+    }
+
+    // Handle quiz timeout
+    function handleTimeoutQuiz() {
+        console.log('Quiz timeout - showing correct answer');
+
+        const choicesContainer = document.getElementById('quiz-choices');
+        const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
+
+        // Find and highlight the correct answer
+        quizChoices.forEach((choiceName, index) => {
+            if (choiceName === currentQuiz.animalName) {
+                choiceElements[index].classList.add('quiz__choice--correct');
+            }
+        });
+
+        setPhase('highlight-animal');
+
+        // Wait to show correct answer, then show result
+        setTimeout(() => {
+            showResult();
+        }, 3000);
     }
 
     // Start game
@@ -462,6 +605,7 @@
         if (gameActive || !quiz) return;
         gameActive = true;
         answerCooldown = false; // Reset cooldown for new game
+        gridAnswerCooldown = false; // Reset grid cooldown for new game
         currentQuiz = quiz;
         currentContinentKey = continentKey;
 
@@ -473,7 +617,8 @@
             return;
         }
 
-        setPhase('quiz');
+        // Start with grid game phase
+        setPhase('grid-game');
     }
 
     // Display choices
@@ -498,6 +643,12 @@
     function joystickSelection(direction) {
         resetInactivityTimer();
 
+        // Handle grid navigation separately
+        if (currentPhase === 'grid-game') {
+            navigateGrid(direction);
+            return;
+        }
+
         const result = window.Joystick.moveSelection(
             direction,
             currentPhase,
@@ -510,6 +661,113 @@
         selectedMainMenuIndex = result.selectedMainMenuIndex;
         selectedChoiceIndex = result.selectedChoiceIndex;
         selectedMenuIndex = result.selectedMenuIndex;
+    }
+
+    // Grid navigation
+    function navigateGrid(direction) {
+        if (currentPhase !== 'grid-game') return;
+
+        resetInactivityTimer();
+
+        const gridOverlay = document.getElementById('grid-overlay');
+        if (!gridOverlay) return;
+
+        const cells = gridOverlay.querySelectorAll('.grid-cell');
+
+        // Remove selected class from current position
+        const oldPosition = selectedGridPosition;
+        cells[oldPosition - 1].classList.remove('grid-cell--selected');
+
+        // Grid is 4 columns x 3 rows (12 cells total)
+        const cols = 4;
+        const rows = 3;
+        const currentRow = Math.floor((selectedGridPosition - 1) / cols);
+        const currentCol = (selectedGridPosition - 1) % cols;
+
+        switch (direction) {
+            case 'up':
+                if (currentRow > 0) {
+                    selectedGridPosition -= cols;
+                }
+                break;
+            case 'down':
+                if (currentRow < rows - 1) {
+                    selectedGridPosition += cols;
+                }
+                break;
+            case 'left':
+                if (currentCol > 0) {
+                    selectedGridPosition -= 1;
+                }
+                break;
+            case 'right':
+                if (currentCol < cols - 1) {
+                    selectedGridPosition += 1;
+                }
+                break;
+        }
+
+        // Add selected class to new position
+        cells[selectedGridPosition - 1].classList.add('grid-cell--selected');
+    }
+
+    // Submit grid answer
+    function submitGridAnswer() {
+        if (currentPhase !== 'grid-game') return;
+        if (gridAnswerCooldown) return;
+
+        resetInactivityTimer();
+
+        gridAnswerCooldown = true;
+
+        const gridOverlay = document.getElementById('grid-overlay');
+        if (!gridOverlay) return;
+
+        const cells = gridOverlay.querySelectorAll('.grid-cell');
+        const selectedCell = cells[selectedGridPosition - 1];
+
+        // Check if gridPosition is an array or a single number
+        let isCorrect = false;
+        if (Array.isArray(currentQuiz.gridPosition)) {
+            isCorrect = currentQuiz.gridPosition.includes(selectedGridPosition);
+        } else {
+            isCorrect = currentQuiz.gridPosition === selectedGridPosition;
+        }
+
+        if (isCorrect) {
+            console.log('Correct grid position!');
+            selectedCell.classList.add('grid-cell--correct');
+
+            // Stop hint and sound timers
+            if (window.HintButton && window.HintButton.stopHintTimer) {
+                window.HintButton.stopHintTimer();
+            }
+            if (window.SoundButton && window.SoundButton.stopSoundTimer) {
+                window.SoundButton.stopSoundTimer();
+            }
+
+            // Wait a moment, then transition to quiz phase
+            setTimeout(() => {
+                // Hide grid overlay
+                if (gridOverlay) {
+                    gridOverlay.style.display = 'none';
+                }
+                // Stop the grid game timer before starting quiz phase
+                clearInterval(timerInterval);
+                setPhase('quiz');
+                // Start a new 2-minute timer for the quiz phase
+                startTimer(120);
+            }, 2000);
+        } else {
+            console.log('Incorrect grid position');
+            selectedCell.classList.add('grid-cell--incorrect');
+
+            setTimeout(() => {
+                selectedCell.classList.remove('grid-cell--incorrect');
+                // Don't add selected class back - just leave it transparent
+                gridAnswerCooldown = false;
+            }, 1500);
+        }
     }
 
     // Submit answer
@@ -539,23 +797,11 @@
             // Mark the selected choice as correct
             choiceElements[selectedChoiceIndex].classList.add('quiz__choice--correct');
 
-            // Show highlight image after delay
-            setTimeout(() => {
-                const camouflageImg = document.getElementById('photoCamouflage');
-                const hintImg = document.getElementById('hint-image');
-
-                if (camouflageImg && hintImg && currentQuiz.highlightImage) {
-                    hintImg.src = currentQuiz.highlightImage;
-                    hintImg.style.display = 'block';
-                    hintImg.style.opacity = '1';
-                    camouflageImg.style.opacity = '0';
-                }
-            }, 1500);
-
+            // Image is already showing the highlight, just wait before showing result
             setTimeout(() => {
                 showResult();
                 // Cooldown will be reset when new game starts
-            }, 4000);
+            }, 3000);
         } else {
             choiceElements[selectedChoiceIndex].classList.add('quiz__choice--incorrect');
 
@@ -568,6 +814,8 @@
 
                 setPhase('answer');
                 answerCooldown = false; // Reset cooldown after animation
+                // Restart timer with remaining time
+                startTimer(currentTimeLeft);
             }, 1500);
         }
     }
@@ -604,8 +852,16 @@
             window.Continents.deactivate();
         }
 
+        // Reset grid overlay
+        const gridOverlay = document.getElementById('grid-overlay');
+        if (gridOverlay) {
+            gridOverlay.style.display = 'none';
+        }
+
         currentQuiz = null;
         quizChoices = [];
+        selectedGridPosition = 1;
+        gridAnswerCooldown = false;
 
         if (!keepContinent) {
             currentContinentKey = null;
@@ -692,6 +948,7 @@
         getCurrentPhase: () => currentPhase,
         setPhase,
         submitAnswer,
+        submitGridAnswer,
         handleMainMenuSelection,
         handleMenuSelection,
         handleSelectedContinentJoystick,
