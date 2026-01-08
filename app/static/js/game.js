@@ -165,30 +165,30 @@
 
         if (continentSvgEl && currentContinentKey) {
             const continentSvgMap = {
-                'afrika': '/static/img/Continents-AF.svg',
-                'azie': '/static/img/Continents-AS.svg',
-                'europa': '/static/img/Continents-EU.svg',
-                'noord-amerika': '/static/img/Continents-NA.svg',
-                'zuid-amerika': '/static/img/Continents-SA.svg',
-                'oceanie': '/static/img/Continents-AU.svg',
+                'afrika': '/static/img/Continents-AF.png',
+                'azie': '/static/img/Continents-AS.png',
+                'europa': '/static/img/Continents-EU.png',
+                'noord-amerika': '/static/img/Continents-NA.png',
+                'zuid-amerika': '/static/img/Continents-SA.png',
+                'oceanie': '/static/img/Continents-AU.png',
                 'antarctica': '/static/img/Antartica.svg'
             };
             continentSvgEl.src = continentSvgMap[currentContinentKey] || '';
         }
 
-        // Set background color per continent
-        if (continentSvgContainer && currentContinentKey) {
-            const continentColorMap = {
-                'afrika': '#f7784f',
-                'azie': '#26d1a6',
-                'europa': '#f5f2e3',
-                'noord-amerika': '#00f0a8ff',
-                'zuid-amerika': '#ff0707ff',
-                'oceanie': '#f7784f',
-                'antarctica': '#b5b1b1ff'
-            };
-            continentSvgContainer.style.backgroundColor = continentColorMap[currentContinentKey] || '#26d1a6';
-        }
+        // // Set background color per continent
+        // if (continentSvgContainer && currentContinentKey) {
+        //     const continentColorMap = {
+        //         'afrika': '#f7784f',
+        //         'azie': '#26d1a6',
+        //         'europa': '#f5f2e3',
+        //         'noord-amerika': '#00f0a8ff',
+        //         'zuid-amerika': '#ff0707ff',
+        //         'oceanie': '#f7784f',
+        //         'antarctica': '#b5b1b1ff'
+        //     };
+        //     continentSvgContainer.style.backgroundColor = continentColorMap[currentContinentKey] || '#26d1a6';
+        // }
 
         const options = document.querySelectorAll('.selected-continent__option');
         options.forEach((option, index) => {
