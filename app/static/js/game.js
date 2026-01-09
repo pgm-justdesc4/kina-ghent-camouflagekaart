@@ -9,12 +9,12 @@
     let selectedMenuIndex = 0;
     let selectedMainMenuIndex = 0;
     let gameData = null;
-    let lastQuizId = null;
+    let playedQuizIds = [];
     let answerCooldown = false;
     let inactivityTimer = null;
-    let selectedGridPosition = 1; // For grid navigation
+    let selectedGridPosition = 1;
     let gridAnswerCooldown = false;
-    let currentTimeLeft = 0; // Track remaining time
+    let currentTimeLeft = 0;
     const INACTIVITY_TIMEOUT = 60000;
 
     function resetInactivityTimer() {
@@ -116,13 +116,6 @@
 
     function infoPhase() {
         showScreen('screen-info');
-
-        const nextButton = document.querySelector('.info__next-button');
-        if (nextButton) {
-            nextButton.onclick = () => {
-                setPhase('continents');
-            };
-        }
 
         fetch('/select/led/on', { method: 'POST' })
             .then(r => r.json())
@@ -253,13 +246,11 @@
                 setPhase('continents');
                 break;
             case 'start':
-                console.log('Starting game with continent:', currentContinentKey);
-                if (!gameActive && currentContinentKey) {
-                    const quiz = getRandomQuiz(currentContinentKey);
-                    if (quiz) {
-                        startGame(quiz, currentContinentKey);
-                    }
-                }
+                fetch('/select/led/off', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(data => console.log('Select LED turned off:', data))
+                    .catch(err => console.error('Failed to turn off select LED:', err));
+                setPhase('info');
                 break;
         }
     }
@@ -415,12 +406,34 @@
         showScreen('screen-menu');
 
         const menuOptions = document.querySelectorAll('.menu__option');
+        const continueButton = document.querySelector('.menu__option[data-action="continue"]');
 
-        // Reset and select first option
-        selectedMenuIndex = 0;
+        // Check if all quizzes have been played
+        if (continueButton && currentContinentKey && allQuizzesPlayed(currentContinentKey)) {
+            continueButton.disabled = true;
+            continueButton.classList.add('menu__option--disabled');
+            continueButton.innerHTML = `
+                <img src="/static/img/continentpin.png" alt="Continent" class="continent-icon-endpage" />
+                Werelddeel voltooid!
+            `;
+            // Select the second option (change continent) instead
+            selectedMenuIndex = 1;
+        } else {
+            if (continueButton) {
+                continueButton.disabled = false;
+                continueButton.classList.remove('menu__option--disabled');
+                continueButton.innerHTML = `
+                    <img src="/static/img/continentpin.png" alt="Continent" class="continent-icon-endpage" />
+                    <span style="font-size: 1.4rem; margin-top: 0.5rem;">Verder spelen in hetzelfde werelddeel?</span>
+                `;
+            }
+            selectedMenuIndex = 0;
+        }
+
+        // Reset and select appropriate option
         menuOptions.forEach((option, index) => {
             option.classList.remove('menu__option--selected');
-            if (index === 0) {
+            if (index === selectedMenuIndex) {
                 option.classList.add('menu__option--selected');
             }
         });
@@ -441,6 +454,15 @@
         }
     }
 
+    // Check if all quizzes in continent have been played
+    function allQuizzesPlayed(continentKey) {
+        if (!gameData || !gameData.continents[continentKey]) {
+            return false;
+        }
+        const quizzes = gameData.continents[continentKey].quizzes;
+        return playedQuizIds.length >= quizzes.length;
+    }
+
     // Quiz management
     function getRandomQuiz(continentKey) {
         if (!gameData || !gameData.continents[continentKey]) {
@@ -459,18 +481,19 @@
             return quizzes[0];
         }
 
-        // Filter out the last played quiz if possible
-        let availableQuizzes = quizzes;
-        if (lastQuizId !== null) {
-            availableQuizzes = quizzes.filter(q => q.id !== lastQuizId);
-            // If filtering resulted in no quizzes, use all quizzes
-            if (availableQuizzes.length === 0) {
-                availableQuizzes = quizzes;
-            }
+        // Filter out already played quizzes in this session
+        let availableQuizzes = quizzes.filter(q => !playedQuizIds.includes(q.id));
+
+        // If all quizzes have been played, reset and start over
+        if (availableQuizzes.length === 0) {
+            console.log('All quizzes played, resetting for new round');
+            playedQuizIds = [];
+            availableQuizzes = quizzes;
         }
 
         const selectedQuiz = availableQuizzes[Math.floor(Math.random() * availableQuizzes.length)];
-        lastQuizId = selectedQuiz.id;
+        playedQuizIds.push(selectedQuiz.id);
+        console.log('Selected quiz:', selectedQuiz.id, 'Played so far:', playedQuizIds);
         return selectedQuiz;
     }
 
@@ -479,7 +502,7 @@
         if (!gameActive) {
             resetInactivityTimer();
             currentContinentKey = continentKey;
-            lastQuizId = null; // Reset last quiz when changing continent
+            playedQuizIds = []; // Reset played quizzes when changing continent
             setPhase('selected-continent');
         }
     }
@@ -738,6 +761,14 @@
             console.log('Correct grid position!');
             selectedCell.classList.add('grid-cell--correct');
 
+            // Turn LED strip green for correct answer
+            fetch('/ledstrip/color', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ color: 120 })
+            }).then(r => r.json())
+                .then(data => console.log('LED strip green:', data));
+
             // Stop hint and sound timers
             if (window.HintButton && window.HintButton.stopHintTimer) {
                 window.HintButton.stopHintTimer();
@@ -748,6 +779,11 @@
 
             // Wait a moment, then transition to quiz phase
             setTimeout(() => {
+                // Turn off LED strip
+                fetch('/ledstrip/off', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(data => console.log('LED strip off:', data));
+
                 // Hide grid overlay
                 if (gridOverlay) {
                     gridOverlay.style.display = 'none';
@@ -762,7 +798,20 @@
             console.log('Incorrect grid position');
             selectedCell.classList.add('grid-cell--incorrect');
 
+            // Turn LED strip red for incorrect answer
+            fetch('/ledstrip/color', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ color: 0 })
+            }).then(r => r.json())
+                .then(data => console.log('LED strip red:', data));
+
             setTimeout(() => {
+                // Turn off LED strip
+                fetch('/ledstrip/off', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(data => console.log('LED strip off:', data));
+
                 selectedCell.classList.remove('grid-cell--incorrect');
                 // Don't add selected class back - just leave it transparent
                 gridAnswerCooldown = false;
@@ -789,6 +838,14 @@
         if (isCorrect) {
             setPhase('highlight-animal');
 
+            // Turn LED strip green for correct answer
+            fetch('/ledstrip/color', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ color: 120 })
+            }).then(r => r.json())
+                .then(data => console.log('LED strip green:', data));
+
             // Stop hint timer
             if (window.HintButton && window.HintButton.stopHintTimer) {
                 window.HintButton.stopHintTimer();
@@ -799,13 +856,31 @@
 
             // Image is already showing the highlight, just wait before showing result
             setTimeout(() => {
+                // Turn off LED strip
+                fetch('/ledstrip/off', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(data => console.log('LED strip off:', data));
+
                 showResult();
                 // Cooldown will be reset when new game starts
             }, 3000);
         } else {
             choiceElements[selectedChoiceIndex].classList.add('quiz__choice--incorrect');
 
+            // Turn LED strip red for incorrect answer
+            fetch('/ledstrip/color', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ color: 0 })
+            }).then(r => r.json())
+                .then(data => console.log('LED strip red:', data));
+
             setTimeout(() => {
+                // Turn off LED strip
+                fetch('/ledstrip/off', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(data => console.log('LED strip off:', data));
+
                 choiceElements.forEach(el => {
                     el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct');
                 });
@@ -880,6 +955,12 @@
 
         switch (action) {
             case 'continue':
+                // Check if all quizzes have been played
+                if (currentContinentKey && allQuizzesPlayed(currentContinentKey)) {
+                    console.log('All quizzes played, cannot continue');
+                    return;
+                }
+
                 gameActive = false;
                 clearInterval(timerInterval);
                 document.dispatchEvent(new CustomEvent('game:end'));
@@ -894,9 +975,11 @@
                 }, 100);
                 break;
             case 'change':
+                playedQuizIds = []; // Reset played quizzes when changing continent
                 endGame('continents');
                 break;
             case 'stop':
+                playedQuizIds = []; // Reset played quizzes when stopping
                 endGame();
                 break;
         }
@@ -919,6 +1002,19 @@
                 console.log('Opening info screen');
                 setPhase('info');
                 break;
+        }
+    }
+
+    // Handle info screen selection (select button pressed)
+    function handleInfoSelection() {
+        resetInactivityTimer();
+
+        console.log('Info screen - starting game with continent:', currentContinentKey);
+        if (!gameActive && currentContinentKey) {
+            const quiz = getRandomQuiz(currentContinentKey);
+            if (quiz) {
+                startGame(quiz, currentContinentKey);
+            }
         }
     }
 
@@ -951,6 +1047,7 @@
         submitGridAnswer,
         handleMainMenuSelection,
         handleMenuSelection,
+        handleInfoSelection,
         handleSelectedContinentJoystick,
         handleSelectedContinentSelection,
         handleContinentSelection: continentSelection,

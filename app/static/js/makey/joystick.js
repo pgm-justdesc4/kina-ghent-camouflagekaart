@@ -54,17 +54,30 @@
 
                 menuOptions[selectedMenuIndex].classList.remove('menu__option--selected');
 
+                let newIndex = selectedMenuIndex;
                 switch (direction) {
                     case 'left':
-                        selectedMenuIndex = (selectedMenuIndex - 1 + len) % len;
+                        newIndex = (selectedMenuIndex - 1 + len) % len;
                         break;
                     case 'right':
-                        selectedMenuIndex = (selectedMenuIndex + 1) % len;
+                        newIndex = (selectedMenuIndex + 1) % len;
                         break;
                     default:
                         break;
                 }
 
+                // Skip disabled options
+                let attempts = 0;
+                while (menuOptions[newIndex].disabled && attempts < len) {
+                    if (direction === 'left') {
+                        newIndex = (newIndex - 1 + len) % len;
+                    } else if (direction === 'right') {
+                        newIndex = (newIndex + 1) % len;
+                    }
+                    attempts++;
+                }
+
+                selectedMenuIndex = newIndex;
                 menuOptions[selectedMenuIndex].classList.add('menu__option--selected');
 
                 return { selectedMainMenuIndex, selectedChoiceIndex, selectedMenuIndex };

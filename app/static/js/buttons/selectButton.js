@@ -62,14 +62,14 @@
         console.log('Current state - gameActive:', gameActive, 'currentPhase:', currentPhase);
 
         if (currentPhase === 'main-menu') {
-            console.log('Moving from main menu to info screen');
-            window.Game.setPhase('info');
+            console.log('Select button: going to continents from main menu');
+            window.Game.setPhase('continents');
             return;
         }
 
         if (currentPhase === 'info') {
-            console.log('Moving from info screen to continents');
-            window.Game.setPhase('continents');
+            console.log('Select button: starting game from info screen');
+            window.Game.handleInfoSelection();
             return;
         }
 

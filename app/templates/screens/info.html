@@ -6,7 +6,6 @@
       alt="HuisVanKinaLogo"
     />
     <h1 class="infopage__title">Zoek het dier!</h1>
-    <h2 class="infopage__sub-title">Hoe werkt het spel?</h2>
     <section class="animals">
       <img
         class="animal__parrot--infopage"
@@ -19,117 +18,48 @@
         class="animal__giraffe--infopage"
       />
     </section>
-    <section class="infocards">
-
-
-
-
-<article>
-    <h1>Hoe speel je het spel</h1>
-    <article>
-    <h2>Het dier zoeken</h2>
-    <p>Navigeer met je joystick doorheen het rooster en zoek het dier</p>
-    <p>Als je het dier hebt gevonden moet je ook nog raden welk dier het is</p>
-    </article>
-    <h2>Lukt het even niet</h2>
-    <p>Je kan de hintknoppen gebruiken voor hulp:</p>
-    <div>
-        <div>
-            <img
-          class="infocards-icon"
-          src="/static/icons/EyeIcon.png"
-          alt="EyeIcon"
-        />
-        <div>
-            <h2>Visuele hint</h2>
-            <p>Gebruik de groene knop om een klein gebied te vervagen waar het dier NIET verstopt zit.</p>
+    <section class="info-dialog">
+      <article class="info-dialog__container">
+        <h1 class="info-dialog__main-title">Hoe speel je het spel?</h1>
+        
+        <div class="info-dialog__intro">
+          <h2 class="info-dialog__subtitle">Het dier zoeken</h2>
+          <p class="info-dialog__text">Navigeer met je joystick doorheen het rooster en zoek het dier</p>
+          <p class="info-dialog__text">Als je het dier hebt gevonden moet je ook nog raden welk dier het is</p>
         </div>
-        </div>
-        <div>
 
-            <img
-          class="infocards-icon"
-          src="/static/icons/EyeIcon.png"
-          alt="EyeIcon"
-        />
-        <div>
-            <h2>Geluids hint</h2>
-            <p>Gebruik de gele knop om een geluid af te spelen voor een extra aanwijzing</p>
-        </div>
-        </div>
-    </div>
-    
-</article>
+        <h2 class="info-dialog__subtitle">Lukt het even niet?</h2>
+        <p class="info-dialog__text">Je kan de hintknoppen gebruiken voor hulp:</p>
+        
+        <div class="info-dialog__hints">
+          <div class="info-dialog__hint-box info-dialog__hint-box--green">
+            <div class="info-dialog__icon-circle info-dialog__icon-circle--green">
+              <img class="info-dialog__icon" src="/static/icons/EyeIcon.png" alt="Visuele hint icoon" />
+            </div>
+            <div class="info-dialog__hint-content">
+              <h2 class="info-dialog__hint-title">Visuele hint</h2>
+              <p class="info-dialog__hint-text">Gebruik de groene knop om een klein gebied te vervagen waar het dier NIET verstopt zit.</p>
+            </div>
+          </div>
 
+          <div class="info-dialog__hint-box info-dialog__hint-box--yellow">
+            <div class="info-dialog__icon-circle info-dialog__icon-circle--yellow">
+              <img class="info-dialog__icon" src="/static/icons/SoundIcon.png" alt="Geluids hint icoon" />
+            </div>
+            <div class="info-dialog__hint-content">
+              <h2 class="info-dialog__hint-title">Geluids hint</h2>
+              <p class="info-dialog__hint-text">Gebruik de gele knop om een geluid af te spelen voor een extra aanwijzing</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-dialog__button-container">
+          <button class="info-dialog__next-button" data-action="next">
+            Druk op de witte knop om door te gaan
+            <img src="/static/icons/ArrowIcon.png" alt="Arrow" class="info-dialog__button-icon" />
+          </button>
+        </div>
+      </article>
     </section>
-    {# <section class="infocards">
-      <article class="infocards-article">
-        <img
-          class="infocards-icon"
-          src="/static/icons/MagnifyingglassIcon.png"
-          alt="Vergrootglas icoon"
-        />
-        <div class="infocards-info">
-          <h2 class="infocards-title">1. Kies een wereldeel</h2>
-          <p class="infocards-text">
-            Druk op het wereldeel waar je een dier in wilt zoeken.
-          </p>
-        </div>
-      </article>
-      <article class="infocards-article">
-        <img
-          class="infocards-icon"
-          src="/static/icons/PawIcon.png"
-          alt="Vergrootglas icoon"
-        />
-        <div class="infocards-info">
-          <h2 class="infocards-title">2. Zoek het Dier</h2>
-          <p class="infocards-text">
-            Zoek in de afbeelding een dier dat zich verstopt heeft. Kies uit 3
-            dieren.
-          </p>
-        </div>
-      </article>
-      <article class="infocards-article">
-        <img
-          class="infocards-icon"
-          src="/static/icons/EyeIcon.png"
-          alt="Vergrootglas icoon"
-        />
-        <div class="infocards-info">
-          <h2 class="infocards-title">3. Visuele Hint</h2>
-          <p class="infocards-text">
-            Hulp nodig? Gebruik de groene knop om een klein gebied te vervagen
-            waar het dier NIET verstopt zit.
-          </p>
-        </div>
-      </article>
-      <article class="infocards-article">
-        <img
-          class="infocards-icon"
-          src="/static/icons/SoundIcon.png"
-          alt="Vergrootglas icoon"
-        />
-        <div class="infocards-info">
-          <h2 class="infocards-title">4. Geluidshint</h2>
-          <p class="infocards-text">
-            Luister naar het geluid dat het dier maakt voor een extra
-            aanwijzing!
-          </p>
-        </div>
-      </article>
-    </section> #}
-
-    <div class="info__button-container">
-      <button class="info__next-button" data-action="next">
-        Druk op de witte knop om door te gaan
-
-        <img
-          src="/static/icons/ArrowIcon.png"
-          alt="Arrow"
-          class="info__button-icon"
-        />
-      </button>
-    </div>
   </main>
 </div>
