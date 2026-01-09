@@ -164,6 +164,20 @@ class ArduinoController:
                 print(f"LED strip turned off")
             except Exception as e:
                 print(f"Failed to turn off LED strip: {e}")
+
+    def blink_ledstrip(self, color_value: str = None):
+        """Blink LED strip - can be hue value (0-255) or None for white"""
+        if self.serial:
+            try:
+                if color_value is None or color_value == "white":
+                    self.serial.write(b"LEDSTRIP_BLINK_WHITE\n")
+                    print(f"LED strip blinking white")
+                else:
+                    cmd = f"LEDSTRIP_BLINK_HUE {color_value}\n"
+                    self.serial.write(cmd.encode())
+                    print(f"LED strip blinking hue: {color_value}")
+            except Exception as e:
+                print(f"Failed to blink LED strip: {e}")
     
     def set_button_callback(self, callback: Callable[[], None]):
         self._button_callback = callback
@@ -273,3 +287,9 @@ def set_ledstrip_color(color_value: str) -> None:
 def turn_off_ledstrip() -> None:
     if _arduino:
         _arduino.turn_off_ledstrip()
+
+
+def blink_ledstrip(color_value: str = None) -> None:
+    """color_value = (0-255) or None for white"""
+    if _arduino:
+        _arduino.blink_ledstrip(color_value)

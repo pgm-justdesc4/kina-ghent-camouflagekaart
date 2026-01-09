@@ -27,6 +27,20 @@
                 clearTimeout(autoCloseTimer);
                 autoCloseTimer = null;
             }
+
+            // Only start LED strip blinking if still on continents screen
+            if (isActive && window.Game && window.Game.getCurrentPhase() === 'continents') {
+                setTimeout(() => {
+                    fetch('/ledstrip/blink', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({})
+                    })
+                        .then(r => r.json())
+                        .then(data => console.log('LED strip blinking white after guide close:', data))
+                        .catch(err => console.error('Failed to blink LED strip:', err));
+                }, 300);
+            }
         };
 
         // Close on button click

@@ -23,6 +23,7 @@ unsigned long led3LastToggle = 0;
 
 const int LED_BLINK_DURATION = 3000;
 const int LED_BLINK_INTERVAL = 250;
+const int LEDSTRIP_PAUSE_DURATION = 2000;
 
 #define NUM_LEDS 144
 #define DATA_PIN_1 12
@@ -37,6 +38,13 @@ bool ledsEnabled = false;
 uint8_t lastHue = 0;
 bool lastUseWhite = false;
 bool lastLedsEnabled = false;
+
+bool ledstripBlinking = false;
+unsigned long ledstripBlinkStart = 0;
+unsigned long ledstripLastToggle = 0;
+bool ledstripState = false;
+bool ledstripContinuousBlink = false;
+bool ledstripInPause = false;
 
 void setup() {
   Serial.begin(115200);
@@ -94,6 +102,39 @@ void loop() {
     }
   }
 
+  if (ledstripBlinking) {
+    if (!ledstripContinuousBlink && currentTime - ledstripBlinkStart >= LED_BLINK_DURATION) {
+      ledstripBlinking = false;
+      ledsEnabled = true;
+      ledstripState = true;
+    } else if (ledstripContinuousBlink) {
+      if (ledstripInPause) {
+        if (currentTime - ledstripBlinkStart >= LEDSTRIP_PAUSE_DURATION) {
+          ledstripInPause = false;
+          ledstripBlinkStart = currentTime;
+          ledstripLastToggle = currentTime;
+          ledstripState = true;
+          ledsEnabled = true;
+        }
+      } else {
+        if (currentTime - ledstripBlinkStart >= LED_BLINK_DURATION) {
+          ledstripInPause = true;
+          ledstripBlinkStart = currentTime;
+          ledsEnabled = false;
+          ledstripState = false;
+        } else if (currentTime - ledstripLastToggle >= LED_BLINK_INTERVAL) {
+          ledstripState = !ledstripState;
+          ledsEnabled = ledstripState;
+          ledstripLastToggle = currentTime;
+        }
+      }
+    } else if (currentTime - ledstripLastToggle >= LED_BLINK_INTERVAL) {
+      ledstripState = !ledstripState;
+      ledsEnabled = ledstripState;
+      ledstripLastToggle = currentTime;
+    }
+  }
+
   bool currentButtonState1 = digitalRead(buttonPin1);
   if (currentButtonState1 == LOW && lastButtonState1 == HIGH) {
     Serial.println("BUTTON1_PRESSED");
@@ -138,16 +179,36 @@ void loop() {
         currentHue = constrain(value, 0, 255);
         useWhite = false;
         ledsEnabled = true;
+        ledstripBlinking = false;
+        ledstripContinuousBlink = false;
+        ledstripInPause = false;
       }
     }
 
     else if (cmd == "SET_WHITE") {
       useWhite = true;
       ledsEnabled = true;
+      ledstripBlinking = false;
+      ledstripContinuousBlink = false;
+      ledstripInPause = false;
     }
 
     else if (cmd == "LEDSTRIP_OFF") {
       ledsEnabled = false;
+      ledstripBlinking = false;
+      ledstripContinuousBlink = false;
+      ledstripInPause = false;
+    }
+
+    else if (cmd == "LEDSTRIP_BLINK_WHITE") {
+      useWhite = true;
+      ledsEnabled = true;
+      ledstripBlinking = true;
+      ledstripContinuousBlink = true;
+      ledstripInPause = false;
+      ledstripBlinkStart = currentTime;
+      ledstripLastToggle = currentTime;
+      ledstripState = true;
     }
   }
 

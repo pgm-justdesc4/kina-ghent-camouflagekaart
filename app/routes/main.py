@@ -176,3 +176,14 @@ def ledstrip_off():
     from app.services.arduino import turn_off_ledstrip
     turn_off_ledstrip()
     return jsonify(state='off')
+
+
+@bp.post('/ledstrip/blink')
+def ledstrip_blink():
+    from flask import request
+    data = request.get_json() or {}
+    color_value = data.get('color')
+    
+    from app.services.arduino import blink_ledstrip
+    blink_ledstrip(color_value)
+    return jsonify(state='blinking', color=color_value)

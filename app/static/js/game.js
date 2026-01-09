@@ -135,6 +135,12 @@
         fetch('/select/led/off', { method: 'POST' })
             .then(r => r.json())
             .then(data => console.log('Select LED off:', data));
+
+        // Explicitly turn off LED strip - it will start blinking when guide popup is closed
+        fetch('/ledstrip/off', { method: 'POST' })
+            .then(r => r.json())
+            .then(data => console.log('LED strip off:', data))
+            .catch(err => console.error('Failed to turn off LED strip:', err));
     }
 
     let selectedContinentOptionIndex = 1;
@@ -554,7 +560,7 @@
                     display.textContent = "00:00";
                 }
 
-                if (currentPhase === 'answer') {
+                if (currentPhase === 'answer' || currentPhase === 'quiz') {
                     // Show correct answer and then go to result
                     handleTimeoutQuiz();
                 } else if (currentPhase === 'grid-game') {
@@ -765,7 +771,7 @@
             fetch('/ledstrip/color', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ color: 120 })
+                body: JSON.stringify({ color: 96 })
             }).then(r => r.json())
                 .then(data => console.log('LED strip green:', data));
 
@@ -842,7 +848,7 @@
             fetch('/ledstrip/color', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ color: 120 })
+                body: JSON.stringify({ color: 96 })
             }).then(r => r.json())
                 .then(data => console.log('LED strip green:', data));
 
