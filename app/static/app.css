@@ -376,7 +376,7 @@ body {
   width: 400px;
   height: 500px;
   bottom: -12rem;
-  left: 20rem;
+  right: 3rem;
   z-index: 1;
 }
 
@@ -392,54 +392,54 @@ body {
 .info-dialog__container {
   background-color: #ffffff;
   border-radius: 32px;
-  padding: 3rem 4rem;
-  max-width: 900px;
+  padding: 1.5rem 2.5rem;
+  max-width: 850px;
   width: 90%;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
 .info-dialog__main-title {
   font-family: "Mabry Pro", sans-serif;
-  font-size: 52px;
+  font-size: 38px;
   color: #f7784f;
-  margin: 0 0 2rem 0;
+  margin: 0 0 1rem 0;
   text-align: center;
   font-weight: 900;
 }
 
 .info-dialog__intro {
-  margin-bottom: 2rem;
+  margin-bottom: 0.8rem;
 }
 
 .info-dialog__subtitle {
   font-family: "Mabry Pro", sans-serif;
-  font-size: 36px;
+  font-size: 24px;
   color: #f7784f;
-  margin: 1.5rem 0 1rem 0;
+  margin: 0.8rem 0 0.3rem 0;
   font-weight: 900;
 }
 
 .info-dialog__text {
   font-family: "Lato", sans-serif;
-  font-size: 28px;
+  font-size: 20px;
   color: #333;
-  margin: 0.8rem 0;
-  line-height: 1.5;
+  margin: 0.3rem 0;
+  line-height: 1.3;
 }
 
 .info-dialog__hints {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin: 2rem 0;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
 }
 
 .info-dialog__hint-box {
   display: flex;
   align-items: center;
-  gap: 2rem;
-  padding: 2rem;
-  border-radius: 24px;
+  gap: 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
 }
 
 .info-dialog__hint-box--green {
@@ -451,8 +451,8 @@ body {
 }
 
 .info-dialog__icon-circle {
-  width: 80px;
-  height: 80px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -469,8 +469,8 @@ body {
 }
 
 .info-dialog__icon {
-  width: 45px;
-  height: 45px;
+  width: 35px;
+  height: 35px;
   filter: brightness(0) invert(1);
 }
 
@@ -480,39 +480,39 @@ body {
 
 .info-dialog__hint-title {
   font-family: "Mabry Pro", sans-serif;
-  font-size: 32px;
+  font-size: 24px;
   color: #333;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.2rem 0;
   font-weight: 900;
 }
 
 .info-dialog__hint-text {
   font-family: "Lato", sans-serif;
-  font-size: 26px;
+  font-size: 18px;
   color: #333;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.3;
 }
 
 .info-dialog__button-container {
   display: flex;
   justify-content: center;
-  margin-top: 2.5rem;
+  margin-top: 1rem;
 }
 
 .info-dialog__next-button {
   background-color: #f06b00;
   color: #ffffff;
-  padding: 1.2rem 3rem;
+  padding: 0.8rem 2rem;
   border: none;
   border-radius: 18px;
   font-family: "Lato", sans-serif;
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 1rem;
   cursor: pointer;
   transition: background-color 200ms ease, transform 150ms ease;
 }
