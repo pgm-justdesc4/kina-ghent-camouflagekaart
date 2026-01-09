@@ -45,7 +45,6 @@ def _on_button_press():
     global _last_button_press
     _last_button_press = time.time()
     
-    # Emit WebSocket event to all connected clients
     socketio.emit('button_pressed', {'pressed': True, 'timestamp': _last_button_press})
 
 
@@ -53,7 +52,6 @@ def _on_hint_button_press():
     global _last_hint_press
     _last_hint_press = time.time()
     
-    # Emit WebSocket event
     socketio.emit('hint-button_pressed', {'pressed': True, 'timestamp': _last_hint_press})
     print(f"Hint button pressed at {_last_hint_press}")
 
@@ -62,7 +60,6 @@ def _on_select_button_press():
     global _last_select_press
     _last_select_press = time.time()
     
-    # Emit WebSocket event
     socketio.emit('select-button_pressed', {'pressed': True, 'timestamp': _last_select_press})
     print(f"Select button pressed at {_last_select_press}")
 
@@ -76,6 +73,7 @@ def initialize_gpio():
     set_button3_callback(_on_select_button_press)
 
 
+# Routes
 @bp.get('/')
 def index():
     return render_template('index.html', audio_file=AUDIO_FILE)
@@ -180,10 +178,6 @@ def ledstrip_off():
 
 @bp.post('/ledstrip/blink')
 def ledstrip_blink():
-    from flask import request
-    data = request.get_json() or {}
-    color_value = data.get('color')
-    
     from app.services.arduino import blink_ledstrip
-    blink_ledstrip(color_value)
-    return jsonify(state='blinking', color=color_value)
+    blink_ledstrip()
+    return jsonify(state='blinking')

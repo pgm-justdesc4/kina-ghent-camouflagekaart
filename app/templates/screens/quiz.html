@@ -22,7 +22,6 @@
   </div>
   
   <main class="gamepage-main">
-    {# Grid Game Phase - Find the animal in the grid #}
     <section id="grid-game-section" class="gamepage-section">
       <h1 class="gamepage-section__title">Zoek het dier!</h1>
       <div class="gamepage-frame-section">
@@ -34,7 +33,6 @@
             alt="Camouflage Dier"
           />
           <img id="hint-image" class="quiz__photo-hint" alt="Hint" />
-          {# Grid overlay with 4x3 grid #}
           <div id="grid-overlay" class="grid-overlay">
             <div class="grid-cell" data-grid-position="1"></div>
             <div class="grid-cell" data-grid-position="2"></div>
@@ -61,7 +59,11 @@
       </div>
     </section>
 
-    {# Multiple Choice Game Phase - Select which animal #}
+
+
+
+  
+
     <section id="choice-game-section" class="gamepage-section" style="display: none;">
       <h1 class="gamepage-section__title">Welk dier is het?</h1>
       <div class="gamepage-frame-section">
@@ -77,15 +79,12 @@
       </div>
       <div id="quiz-choices" class="anwser-buttons">
         <button class="anwser-button quiz__choice" data-index="0">
-          {# <span class="animal-answer-icon">&#128004;</span> #}
           <span class="quiz__choice-text"></span>
         </button>
         <button class="anwser-button quiz__choice" data-index="1">
-          {# <span class="animal-answer-icon">&#128004;</span> #}
           <span class="quiz__choice-text"></span>
         </button>
         <button class="anwser-button quiz__choice" data-index="2">
-          {# <span class="animal-answer-icon">&#128004;</span> #}
           <span class="quiz__choice-text"></span>
         </button>
       </div>

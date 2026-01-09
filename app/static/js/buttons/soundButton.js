@@ -38,15 +38,12 @@
 
         if (soundIndicator) {
             if (soundsUsed >= MAX_SOUNDS) {
-                // All sounds used - set to low opacity
                 soundIndicator.style.opacity = 0.3;
             } else if (onCooldown && soundTimeLeft > 0) {
-                // Calculate opacity based on time remaining (0.3 to 1.0)
                 const progress = 1 - (soundTimeLeft / COOLDOWN_TIME);
                 const opacity = 0.3 + (progress * 0.7);
                 soundIndicator.style.opacity = opacity;
             } else {
-                // Sounds available and not on cooldown
                 soundIndicator.style.opacity = 1;
             }
         }
@@ -93,7 +90,6 @@
         }
 
         const currentPhase = window.Game.getCurrentPhase();
-        // Only allow sounds during grid-game phase
         if (currentPhase !== 'grid-game') {
             console.log('Sound only available during grid game phase');
             return;

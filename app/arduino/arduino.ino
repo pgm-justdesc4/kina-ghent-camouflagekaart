@@ -200,7 +200,7 @@ void loop() {
       ledstripInPause = false;
     }
 
-    else if (cmd == "LEDSTRIP_BLINK_WHITE") {
+    else if (cmd == "LEDSTRIP_BLINK") {
       useWhite = true;
       ledsEnabled = true;
       ledstripBlinking = true;

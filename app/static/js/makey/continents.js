@@ -1,34 +1,15 @@
 (function () {
     let isActive = false;
-    let autoCloseTimer = null;
-
-    function initialize(onContinentSelected) {
-        document.addEventListener("keydown", (event) => {
-            handleContinentKeys(event, onContinentSelected);
-        });
-
-        // Initialize guide popup
-        initializeGuidePopup();
-    }
 
     function initializeGuidePopup() {
         const popup = document.getElementById('guide-popup');
-        const closeBtn = popup?.querySelector('.guide-popup__close');
-        const overlay = popup?.querySelector('.guide-popup__overlay');
         const closeButton = popup?.querySelector('.popup-close-button');
 
         if (!popup) return;
 
-        // Close popup function
         const closePopup = () => {
             popup.classList.remove('guide-popup--active');
-            // Clear auto-close timer if popup is manually closed
-            if (autoCloseTimer) {
-                clearTimeout(autoCloseTimer);
-                autoCloseTimer = null;
-            }
 
-            // Only start LED strip blinking if still on continents screen
             if (isActive && window.Game && window.Game.getCurrentPhase() === 'continents') {
                 setTimeout(() => {
                     fetch('/ledstrip/blink', {
@@ -43,49 +24,26 @@
             }
         };
 
-        // Close on button click
-        closeBtn?.addEventListener('click', closePopup);
-
-        // Close on new close button click
         closeButton?.addEventListener('click', closePopup);
 
-        // Close on overlay click
-        overlay?.addEventListener('click', closePopup);
-
-        // Close on Escape key
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && popup.classList.contains('guide-popup--active')) {
-                closePopup();
-            }
-        });
-
-        // Store closePopup function for use in other functions
         window._closeGuidePopup = closePopup;
     }
 
     function activate() {
         isActive = true;
-        // Show guide popup immediately when screen becomes active
         const popup = document.getElementById('guide-popup');
         if (popup) {
             if (isActive) {
                 popup.classList.add('guide-popup--active');
-                // Geen auto-close timer meer
             }
         }
     }
 
     function deactivate() {
         isActive = false;
-        // Hide guide popup when screen becomes inactive
         const popup = document.getElementById('guide-popup');
         if (popup) {
             popup.classList.remove('guide-popup--active');
-        }
-        // Clear auto-close timer
-        if (autoCloseTimer) {
-            clearTimeout(autoCloseTimer);
-            autoCloseTimer = null;
         }
     }
 
@@ -127,6 +85,14 @@
         if (continentKey) {
             onContinentSelected(continentKey);
         }
+    }
+
+    function initialize(onContinentSelected) {
+        document.addEventListener("keydown", (event) => {
+            handleContinentKeys(event, onContinentSelected);
+        });
+
+        initializeGuidePopup();
     }
 
     window.Continents = {

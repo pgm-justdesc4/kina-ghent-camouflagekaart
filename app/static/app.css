@@ -205,143 +205,6 @@ body {
 }
 
 /* InfoPage*/
-
-/* Old InfoPage styles - commented out
-.infopage__main {
-  min-height: 100vh;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-
-.infopage__title {
-  color: white;
-  font-family: "Mabry Pro", sans-serif;
-  z-index: 2;
-  position: absolute;
-  font-size: 85px;
-  width: 15rem;
-  line-height: 5rem;
-  bottom: 4rem;
-  left: 7rem;
-}
-
-.infopage__sub-title {
-  color: white;
-  font-family: "Lato", sans-serif;
-  z-index: 2;
-  position: absolute;
-  font-size: 32px;
-  width: 20rem;
-  line-height: 2.5rem;
-  top: 12rem;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.animal__parrot--infopage {
-  position: absolute;
-  width: 250px;
-  top: 8rem;
-  left: 6rem;
-}
-
-.animal__giraffe--infopage {
-  position: absolute;
-  width: 400px;
-  height: 500px;
-  bottom: 0;
-  left: 20rem;
-  bottom: -12rem;
-}
-
-.infocards {
-  position: absolute;
-  right: 9rem;
-  bottom: 13rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 18px;
-}
-
-.infocards-article {
-  display: flex;
-  justify-content: flex-start;
-  gap: 40px;
-  background-color: #f5f2e3;
-  padding: 1rem 3rem;
-  border-radius: 28px;
-  max-width: 850px;
-  height: 180px;
-}
-
-.infocards-text {
-  font-family: "lato", sans-serif;
-  font-size: 26px;
-}
-
-.infocards-icon {
-  filter: invert(56%) sepia(64%) saturate(640%) hue-rotate(330deg) brightness(101%) contrast(99%);
-  width: 55px;
-  height: 55px;
-  margin-top: 0.8rem;
-}
-
-.infocards-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.infocards-title {
-  color: #f7784f;
-  font-family: "Lato", sans-serif;
-  font-size: 30px;
-}
-
-.info__button-container {
-  position: absolute;
-  bottom: 3rem;
-  right: 9rem;
-}
-
-.info__next-button {
-  background-color: #f06b00;
-  color: #ffffff;
-  padding: 1rem 3rem;
-  border: none;
-  border-radius: 18px;
-  font-family: "Lato", sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-.info__next-button::after {
-  content: "";
-}
-
-.info__next-button:hover {
-  background-color: #f5f2e3;
-  color: #f06b00;
-}
-
-.info__button-icon {
-  width: 24px;
-  height: 24px;
-  filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);
-}
-*/
-
-/* InfoPage*/
 .infopage__main {
   min-height: 100vh;
   display: flex;
@@ -1009,8 +872,8 @@ body {
 }
 
 .grid-cell--selected {
-  background-color: rgba(240, 107, 0, 0.5) !important;
-  border: 3px solid #f06b00 !important;
+  background-color: rgba(0, 152, 240, 0.5) !important;
+  border: 3px solid #0098f0 !important;
 }
 
 .grid-cell--correct {
@@ -1641,7 +1504,10 @@ body {
   font-weight: 700;
   cursor: pointer;
   margin-top: 30px;
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
   width: 100%;
   transition: background-color 200ms ease, transform 150ms ease;
   box-shadow: 0 6px 20px rgba(240, 107, 0, 0.3);

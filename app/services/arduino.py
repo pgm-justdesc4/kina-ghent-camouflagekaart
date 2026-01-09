@@ -165,20 +165,15 @@ class ArduinoController:
             except Exception as e:
                 print(f"Failed to turn off LED strip: {e}")
 
-    def blink_ledstrip(self, color_value: str = None):
-        """Blink LED strip - can be hue value (0-255) or None for white"""
+    def blink_ledstrip(self):
         if self.serial:
             try:
-                if color_value is None or color_value == "white":
-                    self.serial.write(b"LEDSTRIP_BLINK_WHITE\n")
-                    print(f"LED strip blinking white")
-                else:
-                    cmd = f"LEDSTRIP_BLINK_HUE {color_value}\n"
-                    self.serial.write(cmd.encode())
-                    print(f"LED strip blinking hue: {color_value}")
+                self.serial.write(b"LEDSTRIP_BLINK\n")
+                print(f"LED strip blinking")
             except Exception as e:
                 print(f"Failed to blink LED strip: {e}")
     
+    # Callbacks
     def set_button_callback(self, callback: Callable[[], None]):
         self._button_callback = callback
     
@@ -188,8 +183,8 @@ class ArduinoController:
     def set_button3_callback(self, callback: Callable[[], None]):
         self._button3_callback = callback
     
+    # Close connection
     def close(self):
-        """Close serial connection"""
         self._running = False
         if self.serial:
             self.serial.close()
@@ -200,7 +195,7 @@ _button_callback: Callable[[], None] | None = None
 _button2_callback: Callable[[], None] | None = None
 _button3_callback: Callable[[], None] | None = None
 
-
+# Initialize
 def initialize_hardware() -> None:
     global _arduino
     if _arduino is None:
@@ -289,7 +284,6 @@ def turn_off_ledstrip() -> None:
         _arduino.turn_off_ledstrip()
 
 
-def blink_ledstrip(color_value: str = None) -> None:
-    """color_value = (0-255) or None for white"""
+def blink_ledstrip() -> None:
     if _arduino:
-        _arduino.blink_ledstrip(color_value)
+        _arduino.blink_ledstrip()

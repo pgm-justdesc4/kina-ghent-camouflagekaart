@@ -5,16 +5,16 @@
         switch (currentPhase) {
             case 'main-menu': {
                 const menuOptions = document.querySelectorAll('.main-menu__option');
-                const len = menuOptions.length || 2;
+                const length = menuOptions.length || 2;
 
                 menuOptions[selectedMainMenuIndex].classList.remove('main-menu__option--selected');
 
                 switch (direction) {
                     case 'up':
-                        selectedMainMenuIndex = (selectedMainMenuIndex - 1 + len) % len;
+                        selectedMainMenuIndex = (selectedMainMenuIndex - 1 + length) % length;
                         break;
                     case 'down':
-                        selectedMainMenuIndex = (selectedMainMenuIndex + 1) % len;
+                        selectedMainMenuIndex = (selectedMainMenuIndex + 1) % length;
                         break;
                     default:
                         break;
@@ -28,16 +28,16 @@
             case 'answer': {
                 const choicesContainer = document.getElementById('quiz-choices');
                 const choiceElements = choicesContainer.querySelectorAll('.quiz__choice');
-                const len = choiceElements.length || 3;
+                const length = choiceElements.length || 3;
 
                 choiceElements[selectedChoiceIndex].classList.remove('quiz__choice--selected');
 
                 switch (direction) {
                     case 'left':
-                        selectedChoiceIndex = (selectedChoiceIndex - 1 + len) % len;
+                        selectedChoiceIndex = (selectedChoiceIndex - 1 + length) % length;
                         break;
                     case 'right':
-                        selectedChoiceIndex = (selectedChoiceIndex + 1) % len;
+                        selectedChoiceIndex = (selectedChoiceIndex + 1) % length;
                         break;
                     default:
                         break;
@@ -50,17 +50,17 @@
 
             case 'menu': {
                 const menuOptions = document.querySelectorAll('.menu__option');
-                const len = menuOptions.length || 3;
+                const length = menuOptions.length || 3;
 
                 menuOptions[selectedMenuIndex].classList.remove('menu__option--selected');
 
                 let newIndex = selectedMenuIndex;
                 switch (direction) {
                     case 'left':
-                        newIndex = (selectedMenuIndex - 1 + len) % len;
+                        newIndex = (selectedMenuIndex - 1 + length) % length;
                         break;
                     case 'right':
-                        newIndex = (selectedMenuIndex + 1) % len;
+                        newIndex = (selectedMenuIndex + 1) % length;
                         break;
                     default:
                         break;
@@ -68,11 +68,11 @@
 
                 // Skip disabled options
                 let attempts = 0;
-                while (menuOptions[newIndex].disabled && attempts < len) {
+                while (menuOptions[newIndex].disabled && attempts < length) {
                     if (direction === 'left') {
-                        newIndex = (newIndex - 1 + len) % len;
+                        newIndex = (newIndex - 1 + length) % length;
                     } else if (direction === 'right') {
-                        newIndex = (newIndex + 1) % len;
+                        newIndex = (newIndex + 1) % length;
                     }
                     attempts++;
                 }

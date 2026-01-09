@@ -146,6 +146,9 @@
     let selectedContinentOptionIndex = 1;
 
     function selectedContinentPhase() {
+        // Reset to default selection (Start button)
+        selectedContinentOptionIndex = 1;
+
         showScreen('screen-selected-continent');
 
         // Deactivate continent selection to prevent changing continent on this screen
@@ -174,20 +177,6 @@
             };
             continentSvgEl.src = continentSvgMap[currentContinentKey] || '';
         }
-
-        // // Set background color per continent
-        // if (continentSvgContainer && currentContinentKey) {
-        //     const continentColorMap = {
-        //         'afrika': '#f7784f',
-        //         'azie': '#26d1a6',
-        //         'europa': '#f5f2e3',
-        //         'noord-amerika': '#00f0a8ff',
-        //         'zuid-amerika': '#ff0707ff',
-        //         'oceanie': '#f7784f',
-        //         'antarctica': '#b5b1b1ff'
-        //     };
-        //     continentSvgContainer.style.backgroundColor = continentColorMap[currentContinentKey] || '#26d1a6';
-        // }
 
         const options = document.querySelectorAll('.selected-continent__option');
         options.forEach((option, index) => {
