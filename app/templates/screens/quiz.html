@@ -1,4 +1,26 @@
 <div id="screen-quiz" class="screen">
+  <div class="controls-card">
+    <h3 class="controls-card__title">Besturing</h3>
+    <div class="controls-card__items">
+      <div class="controls-card__item">
+        <img src="/static/img/joystick.png" alt="Joystick" class="controls-card__icon controls-card__icon--joystick">
+        <span class="controls-card__text">Navigeren</span>
+      </div>
+      <div class="controls-card__item">
+        <div class="controls-card__icon controls-card__icon--circle controls-card__icon--green"></div>
+        <span class="controls-card__text">Visuele hint</span>
+      </div>
+      <div class="controls-card__item">
+        <div class="controls-card__icon controls-card__icon--circle controls-card__icon--yellow"></div>
+        <span class="controls-card__text">Geluidshint</span>
+      </div>
+      <div class="controls-card__item">
+        <div class="controls-card__icon controls-card__icon--circle controls-card__icon--white"></div>
+        <span class="controls-card__text">Selecteren</span>
+      </div>
+    </div>
+  </div>
+  
   <main class="gamepage-main">
     {# Grid Game Phase - Find the animal in the grid #}
     <section id="grid-game-section" class="gamepage-section">
@@ -80,5 +102,7 @@
       alt="Pawstrail"
     />
     <div id="timer" class="quiz__timer"></div>
+
+
   </main>
 </div>

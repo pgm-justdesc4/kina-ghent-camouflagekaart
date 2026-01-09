@@ -2,12 +2,36 @@
   <div id="guide-popup" class="guide-popup">
     <div class="guide-popup__overlay"></div>
     <div class="guide-popup__content">
-      <img src="/static/img/Guide.png" alt="Guide" class="guide-popup__image" />
+      <div class="popup-icon-wrapper">
+        <img src="/static/icons/handprintIcon.png" alt="Guide">
+        <img src="/static/icons/ArrowIcon.png" alt="Guide">
+        <img src="/static/icons/personIcon.png" alt="Guide">
+        <img src="/static/icons/ArrowIcon.png" alt="Guide">
+        <img src="/static/icons/screwIcon.png" alt="Guide">
+      </div>
+      
+      <div class="popup-steps">
+        <div class="popup-step">
+          <div class="popup-step__number">1</div>
+          <p class="popup-step__text">Leg één hand op de ijzeren plaat</p>
+        </div>
+        <div class="popup-step">
+          <div class="popup-step__number">2</div>
+          <p class="popup-step__text">Raak met je andere hand het schroefje aan</p>
+        </div>
+      </div>
+      
+      <div class="popup-warning">
+        <span class="popup-warning__icon">⚠️</span>
+        <p class="popup-warning__text">Doe dit <span class="popup-warning__highlight">alleen</span> - met 2 personen werkt het niet!</p>
+      </div>
+      
+      <button class="popup-close-button">Druk op de witte knop</button>
     </div>
   </div>
 
   <main class="continentspage__main">
-    <h1 class="continentspage__main--title">Kies een wereldeel</h1>
+    <h1 class="continentspage__main--title">Kies een werelddeel</h1>
     <div class="continents-map">
       <img
         class="continents"

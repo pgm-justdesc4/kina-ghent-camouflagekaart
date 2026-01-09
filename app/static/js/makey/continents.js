@@ -15,6 +15,7 @@
         const popup = document.getElementById('guide-popup');
         const closeBtn = popup?.querySelector('.guide-popup__close');
         const overlay = popup?.querySelector('.guide-popup__overlay');
+        const closeButton = popup?.querySelector('.popup-close-button');
 
         if (!popup) return;
 
@@ -30,6 +31,9 @@
 
         // Close on button click
         closeBtn?.addEventListener('click', closePopup);
+
+        // Close on new close button click
+        closeButton?.addEventListener('click', closePopup);
 
         // Close on overlay click
         overlay?.addEventListener('click', closePopup);
@@ -47,20 +51,13 @@
 
     function activate() {
         isActive = true;
-        // Show guide popup after 2 seconds when screen becomes active
+        // Show guide popup immediately when screen becomes active
         const popup = document.getElementById('guide-popup');
         if (popup) {
-            setTimeout(() => {
-                if (isActive) {
-                    popup.classList.add('guide-popup--active');
-
-                    // Auto-close after 10 seconds
-                    autoCloseTimer = setTimeout(() => {
-                        popup.classList.remove('guide-popup--active');
-                        autoCloseTimer = null;
-                    }, 10000);
-                }
-            }, 2000);
+            if (isActive) {
+                popup.classList.add('guide-popup--active');
+                // Geen auto-close timer meer
+            }
         }
     }
 

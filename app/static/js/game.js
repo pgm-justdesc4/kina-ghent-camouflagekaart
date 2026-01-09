@@ -15,7 +15,7 @@
     let selectedGridPosition = 1;
     let gridAnswerCooldown = false;
     let currentTimeLeft = 0;
-    const INACTIVITY_TIMEOUT = 60000;
+    const INACTIVITY_TIMEOUT = 120000;
 
     function resetInactivityTimer() {
         clearTimeout(inactivityTimer);
