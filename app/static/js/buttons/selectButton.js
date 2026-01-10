@@ -1,8 +1,8 @@
 import { isActive, getCurrentPhase } from '../game/main.js';
 import { reset as resetInactivityTimer } from '../game/inactivity.js';
 import { setPhase } from '../game/phases.js';
-import { submitAnswer as submitQuizAnswer } from '../game/gameChoices.js';
-import { submitAnswer as submitGridAnswer } from '../game/gameGrid.js';
+import { submitAnswer as submitQuizAnswer } from '../game/variants/choicesGame.js';
+import { submitAnswer as submitGridAnswer } from '../game/variants/gridGame.js';
 import { handleInfoSelection, handleMenuSelection, handleSelectedContinentSelection } from '../game/navigation.js';
 
 // Debounce to prevent multiple rapid presses

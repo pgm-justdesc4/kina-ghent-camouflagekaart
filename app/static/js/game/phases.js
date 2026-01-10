@@ -2,8 +2,8 @@ import * as Globals from './globalVariables.js';
 import * as Screens from './screens.js';
 import * as Inactivity from './inactivity.js';
 import * as Data from './data.js';
-import * as GameGrid from './gameGrid.js';
-import * as GameChoices from './gameChoices.js';
+import * as GameGrid from './variants/gridGame.js';
+import * as GameChoices from './variants/choicesGame.js';
 import * as Continents from '../makey/continents.js';
 import { startMainMenuLED, stopMainMenuLED } from '../buttons/selectButton.js';
 import { stopHintTimer } from '../buttons/hintButton.js';
@@ -106,13 +106,13 @@ function selectedContinentPhase() {
     const continentSvgEl = document.getElementById('selected-continent-svg');
     if (continentSvgEl && currentContinentKey) {
         const continentSvgMap = {
-            'afrika': '/static/img/Continents-AF.png',
-            'azie': '/static/img/Continents-AS.png',
-            'europa': '/static/img/Continents-EU.png',
-            'noord-amerika': '/static/img/Continents-NA.png',
-            'zuid-amerika': '/static/img/Continents-SA.png',
-            'oceanie': '/static/img/Continents-AU.png',
-            'antarctica': '/static/img/Antartica.svg'
+            'afrika': '/static/images/ui/Continents-AF.png',
+            'azie': '/static/images/ui/Continents-AS.png',
+            'europa': '/static/images/ui/Continents-EU.png',
+            'noord-amerika': '/static/images/ui/Continents-NA.png',
+            'zuid-amerika': '/static/images/ui/Continents-SA.png',
+            'oceanie': '/static/images/ui/Continents-AU.png',
+            'antarctica': '/static/images/ui/Antartica.svg'
         };
         continentSvgEl.src = continentSvgMap[currentContinentKey] || '';
     }
@@ -171,7 +171,7 @@ function menuPhase() {
         continueButton.disabled = true;
         continueButton.classList.add('menu__option--disabled');
         continueButton.innerHTML = `
-            <img src="/static/img/continentpin.png" alt="Continent" class="continent-icon-endpage" />
+            <img src="/static/images/ui/continentpin.png" alt="Continent" class="continent-icon-endpage" />
             Werelddeel voltooid!
         `;
         Globals.set('selectedMenuIndex', 1);
@@ -180,7 +180,7 @@ function menuPhase() {
             continueButton.disabled = false;
             continueButton.classList.remove('menu__option--disabled');
             continueButton.innerHTML = `
-                <img src="/static/img/continentpin.png" alt="Continent" class="continent-icon-endpage" />
+                <img src="/static/images/ui/continentpin.png" alt="Continent" class="continent-icon-endpage" />
                 <span style="font-size: 1.4rem; margin-top: 0.5rem;">Verder spelen in hetzelfde werelddeel?</span>
             `;
         }

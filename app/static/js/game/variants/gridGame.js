@@ -1,9 +1,9 @@
-import * as Globals from './globalVariables.js';
-import * as Screens from './screens.js';
-import * as Inactivity from './inactivity.js';
-import * as Timer from './timer.js';
-import { resetHints, stopHintTimer } from '../buttons/hintButton.js';
-import { resetSounds, stopSoundTimer } from '../buttons/soundButton.js';
+import * as Globals from '../globalVariables.js';
+import * as Screens from '../screens.js';
+import * as Inactivity from '../inactivity.js';
+import * as Timer from '../timer.js';
+import { resetHints, stopHintTimer } from '../../buttons/hintButton.js';
+import { resetSounds, stopSoundTimer } from '../../buttons/soundButton.js';
 
 // Callback will be set by phases module
 let phaseCallback = null;

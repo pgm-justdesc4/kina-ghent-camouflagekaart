@@ -48,7 +48,7 @@ body {
 #screen-quiz,
 #screen-result,
 #screen-menu {
-  background-image: url("/static/img/camouflageBackground.png");
+  background-image: url("/static/images/ui/camouflageBackground.png");
   background-color: #26d1a6;
   background-blend-mode: normal;
   background-attachment: fixed;
@@ -57,7 +57,7 @@ body {
 }
 
 #screen-continents {
-  background-image: url("/static/img/camouflageBackground.png");
+  background-image: url("/static/images/ui/camouflageBackground.png");
   background-color: #f5f2e3;
   background-blend-mode: normal;
   background-attachment: fixed;
@@ -99,7 +99,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-image: url("../img/camouflageBackground.png");
+  background-image: url("../images/ui/camouflageBackground.png");
   background-color: #26d1a6;
   position: relative;
   background-blend-mode: normal;
@@ -1211,7 +1211,7 @@ body {
   height: 18rem;
 }
 
-/* animaties  */
+/* animations  */
 @keyframes title-glow {
 
   0%,
@@ -1317,7 +1317,7 @@ body {
   }
 }
 
-/* Guide Popup Styles */
+/* GuidePopup continents */
 .guide-popup {
   display: none;
   position: fixed;

@@ -2,7 +2,7 @@ import * as Globals from './globalVariables.js';
 import * as Inactivity from './inactivity.js';
 import * as Phases from './phases.js';
 import * as Data from './data.js';
-import * as GameGrid from './gameGrid.js';
+import * as GameGrid from './variants/gridGame.js';
 import * as Joystick from '../makey/joystick.js';
 
 // Callbacks will be set by main.js
