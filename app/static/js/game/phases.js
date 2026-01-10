@@ -11,7 +11,6 @@ import { stopSoundTimer } from '../buttons/soundButton.js';
 
 export function setPhase(phase) {
     Globals.set('currentPhase', phase);
-    console.log('Phase changed to:', phase);
 
     Inactivity.reset();
 
@@ -69,8 +68,7 @@ function infoPhase() {
     Screens.show('screen-info');
 
     fetch('/select/led/on', { method: 'POST' })
-        .then(r => r.json())
-        .then(data => console.log('Select LED on:', data));
+        .then(r => r.json());
 }
 
 function continentsPhase() {
@@ -80,12 +78,10 @@ function continentsPhase() {
     stopMainMenuLED();
 
     fetch('/select/led/off', { method: 'POST' })
-        .then(r => r.json())
-        .then(data => console.log('Select LED off:', data));
+        .then(r => r.json());
 
     fetch('/ledstrip/off', { method: 'POST' })
         .then(r => r.json())
-        .then(data => console.log('LED strip off:', data))
         .catch(err => console.error('Failed to turn off LED strip:', err));
 }
 
@@ -134,13 +130,11 @@ function selectedContinentPhase() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ color: color })
         })
-            .then(r => r.json())
-            .then(data => console.log('LED strip color set:', data));
+            .then(r => r.json());
     }
 
     fetch('/select/led/on', { method: 'POST' })
-        .then(r => r.json())
-        .then(data => console.log('Select LED on (selected continent):', data));
+        .then(r => r.json());
 }
 
 function resultPhase() {
@@ -150,13 +144,11 @@ function resultPhase() {
     stopSoundTimer();
 
     fetch('/select/led/on', { method: 'POST' })
-        .then(r => r.json())
-        .then(data => console.log('Select LED on:', data));
+        .then(r => r.json());
 
     setTimeout(() => {
         fetch('/select/led/blink', { method: 'POST' })
-            .then(r => r.json())
-            .then(data => console.log('Select LED blinking:', data));
+            .then(r => r.json());
     }, 10000);
 }
 
@@ -196,6 +188,5 @@ function menuPhase() {
     });
 
     fetch('/select/led/on', { method: 'POST' })
-        .then(r => r.json())
-        .then(data => console.log('Select LED on:', data));
+        .then(r => r.json());
 }

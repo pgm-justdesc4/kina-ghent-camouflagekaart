@@ -70,19 +70,16 @@ export function handleSelectedContinentSelection() {
 
     fetch('/ledstrip/off', { method: 'POST' })
         .then(r => r.json())
-        .then(data => console.log('LED strip turned off:', data))
         .catch(err => console.error('Failed to turn off LED strip:', err));
 
     switch (action) {
         case 'back':
-            console.log('Going back to continent selection');
             Globals.set('currentContinentKey', null);
             Phases.setPhase('continents');
             break;
         case 'start':
             fetch('/select/led/off', { method: 'POST' })
                 .then(r => r.json())
-                .then(data => console.log('Select LED turned off:', data))
                 .catch(err => console.error('Failed to turn off select LED:', err));
             Phases.setPhase('info');
             break;
@@ -99,11 +96,9 @@ export function handleMainMenuSelection() {
 
     switch (action) {
         case 'start':
-            console.log('Starting game - going to continents');
             Phases.setPhase('continents');
             break;
         case 'info':
-            console.log('Opening info screen');
             Phases.setPhase('info');
             break;
     }
@@ -122,7 +117,6 @@ export function handleMenuSelection() {
     switch (action) {
         case 'continue':
             if (currentContinentKey && Data.allQuizzesPlayed(currentContinentKey)) {
-                console.log('All quizzes played, cannot continue');
                 return;
             }
 
@@ -161,7 +155,6 @@ export function handleInfoSelection() {
     const currentContinentKey = Globals.get('currentContinentKey');
     const gameActive = Globals.get('gameActive');
 
-    console.log('Info screen - starting game with continent:', currentContinentKey);
     if (!gameActive && currentContinentKey) {
         const quiz = Data.getRandomQuiz(currentContinentKey);
         if (quiz && startGameCallback) {

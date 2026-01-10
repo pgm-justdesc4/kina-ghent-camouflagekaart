@@ -5,7 +5,6 @@ export async function load() {
         const response = await fetch('/static/data/data.json');
         const Data = await response.json();
         Globals.set('Data', Data);
-        console.log('Game data loaded:', Data);
     } catch (error) {
         console.error('Error loading game data:', error);
     }
@@ -44,7 +43,6 @@ export function getRandomQuiz(continentKey) {
     let availableQuizzes = quizzes.filter(q => !playedQuizIds.includes(q.id));
 
     if (availableQuizzes.length === 0) {
-        console.log('All quizzes played, resetting for new round');
         playedQuizIds = [];
         Globals.set('playedQuizIds', playedQuizIds);
         availableQuizzes = quizzes;
@@ -53,7 +51,6 @@ export function getRandomQuiz(continentKey) {
     const selectedQuiz = availableQuizzes[Math.floor(Math.random() * availableQuizzes.length)];
     playedQuizIds.push(selectedQuiz.id);
     Globals.set('playedQuizIds', playedQuizIds);
-    console.log('Selected quiz:', selectedQuiz.id, 'Played so far:', playedQuizIds);
     return selectedQuiz;
 }
 

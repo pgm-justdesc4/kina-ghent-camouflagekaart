@@ -18,7 +18,6 @@ export function reset() {
 
     const INACTIVITY_TIMEOUT = Globals.get('INACTIVITY_TIMEOUT');
     const newTimer = setTimeout(() => {
-        console.log('Inactivity timeout - returning to main menu');
         if (endGameCallback) {
             endGameCallback('main-menu', false);
         }

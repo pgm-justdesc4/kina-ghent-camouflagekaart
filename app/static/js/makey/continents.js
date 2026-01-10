@@ -19,7 +19,6 @@ function initializeGuidePopup() {
                     body: JSON.stringify({})
                 })
                     .then(r => r.json())
-                    .then(data => console.log('LED strip blinking white after guide close:', data))
                     .catch(err => console.error('Failed to blink LED strip:', err));
             }, 300);
         }
@@ -52,8 +51,6 @@ function handleContinentKeys(event, onContinentSelected) {
     if (!isActive || !onContinentSelected) {
         return;
     }
-
-    console.log('Continent key pressed:', event.code);
 
     let continentKey = null;
 

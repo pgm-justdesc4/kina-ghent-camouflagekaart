@@ -101,17 +101,14 @@ function useHint() {
     }
 
     if (onCooldown) {
-        console.log('Hint on cooldown');
         return;
     }
 
     if (hintsUsed >= MAX_HINTS) {
-        console.log('All hints already used');
         return;
     }
 
     hintsUsed++;
-    console.log(`Hint used: ${hintsUsed}/${MAX_HINTS}`);
 
     updateHintDisplay();
     startCooldown();

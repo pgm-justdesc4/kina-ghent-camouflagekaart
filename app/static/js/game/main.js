@@ -20,8 +20,6 @@ export function startGame(quiz, continentKey) {
     Globals.set('currentQuiz', quiz);
     Globals.set('currentContinentKey', continentKey);
 
-    console.log('Starting game with quiz:', quiz);
-
     const quizChoices = Data.generateQuizChoices(quiz, continentKey);
     if (!quizChoices) {
         console.error('Failed to generate quiz choices');

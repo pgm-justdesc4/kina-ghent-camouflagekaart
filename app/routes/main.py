@@ -53,7 +53,6 @@ def _on_hint_button_press():
     _last_hint_press = time.time()
     
     socketio.emit('hint-button_pressed', {'pressed': True, 'timestamp': _last_hint_press})
-    print(f"Hint button pressed at {_last_hint_press}")
 
 
 def _on_select_button_press():
@@ -61,7 +60,6 @@ def _on_select_button_press():
     _last_select_press = time.time()
     
     socketio.emit('select-button_pressed', {'pressed': True, 'timestamp': _last_select_press})
-    print(f"Select button pressed at {_last_select_press}")
 
 
 def initialize_gpio():

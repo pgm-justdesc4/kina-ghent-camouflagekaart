@@ -102,8 +102,7 @@ export function submitAnswer() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ color: 96 })
-        }).then(r => r.json())
-            .then(data => console.log('LED strip green:', data));
+        }).then(r => r.json());
 
         stopHintTimer();
 
@@ -111,8 +110,7 @@ export function submitAnswer() {
 
         setTimeout(() => {
             fetch('/ledstrip/off', { method: 'POST' })
-                .then(r => r.json())
-                .then(data => console.log('LED strip off:', data));
+                .then(r => r.json());
 
             showResult();
         }, 3000);
@@ -123,13 +121,11 @@ export function submitAnswer() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ color: 0 })
-        }).then(r => r.json())
-            .then(data => console.log('LED strip red:', data));
+        }).then(r => r.json());
 
         setTimeout(() => {
             fetch('/ledstrip/off', { method: 'POST' })
-                .then(r => r.json())
-                .then(data => console.log('LED strip off:', data));
+                .then(r => r.json());
 
             choiceElements.forEach(el => {
                 el.classList.remove('quiz__choice--incorrect', 'quiz__choice--correct');
@@ -149,7 +145,6 @@ export function submitAnswer() {
 }
 
 export function handleTimeout() {
-    console.log('Quiz timeout - showing correct answer');
 
     const quizChoices = Globals.get('quizChoices');
     const currentQuiz = Globals.get('currentQuiz');

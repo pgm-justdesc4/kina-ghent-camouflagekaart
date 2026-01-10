@@ -5,7 +5,6 @@ export function show(screenId) {
     const targetScreen = document.getElementById(screenId);
     if (targetScreen) {
         targetScreen.classList.add('screen--active');
-        console.log('Showing screen:', screenId);
     } else {
         console.error('Screen not found:', screenId);
     }

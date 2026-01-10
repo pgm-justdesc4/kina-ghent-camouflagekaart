@@ -14,7 +14,6 @@ except ImportError:
 def _find_arduino_port():
     import subprocess
     ports = sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))
-    print(f"Available ports: {ports}")
     
     # Look for ATMEL device (arduino)
     for port in ports:
@@ -22,12 +21,10 @@ def _find_arduino_port():
             result = subprocess.run(['udevadm', 'info', '-q', 'property', '-n', port], 
                                   capture_output=True, text=True, timeout=2)
             if 'ID_VENDOR=ATMEL' in result.stdout or 'ID_VENDOR=Atmel' in result.stdout:
-                print(f"Sound Button Arduino (ATMEL) found on: {port}")
                 return port
         except Exception as e:
             print(f"Error checking {port}: {e}")
     
-    print("No ATMEL Arduino found for Sound Button!")
     return None
 
 
@@ -46,13 +43,12 @@ class ArduinoController:
             try:
                 self.serial = serial.Serial(self.port, self.baudrate, timeout=1)
                 time.sleep(2)
-                print(f"Arduino connected on {self.port}")
                 self._start_reader()
             except Exception as e:
                 print(f"Failed to connect to Arduino on {self.port}: {e}")
                 self.serial = None
         else:
-            print(f"Arduino: No port or serial not available")
+            pass
     
     def _start_reader(self):
         """read button presses from Arduino"""
@@ -89,7 +85,7 @@ class ArduinoController:
             try:
                 self.serial.write(b"LED2_OFF\n")
             except Exception as e:
-                print(f"Failed to send LED2_OFF: {e}")
+                pass
     
     def hint_led_blink(self):
         if self.serial:
@@ -149,11 +145,9 @@ class ArduinoController:
             try:
                 if color_value == "SET_WHITE":
                     self.serial.write(b"SET_WHITE\n")
-                    print(f"LED strip set to white")
                 else:
                     cmd = f"SET_HUE {color_value}\n"
                     self.serial.write(cmd.encode())
-                    print(f"LED strip set to hue: {color_value}")
             except Exception as e:
                 print(f"Failed to set LED strip color: {e}")
 
@@ -161,7 +155,6 @@ class ArduinoController:
         if self.serial:
             try:
                 self.serial.write(b"LEDSTRIP_OFF\n")
-                print(f"LED strip turned off")
             except Exception as e:
                 print(f"Failed to turn off LED strip: {e}")
 
@@ -169,7 +162,6 @@ class ArduinoController:
         if self.serial:
             try:
                 self.serial.write(b"LEDSTRIP_BLINK\n")
-                print(f"LED strip blinking")
             except Exception as e:
                 print(f"Failed to blink LED strip: {e}")
     

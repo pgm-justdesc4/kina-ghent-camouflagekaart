@@ -61,8 +61,7 @@ export function initPhase() {
     Globals.set('gridAnswerCooldown', false);
 
     fetch('/select/led/on', { method: 'POST' })
-        .then(r => r.json())
-        .then(data => console.log('Select LED on:', data));
+        .then(r => r.json());
 
     Timer.start(120);
 }
@@ -131,23 +130,20 @@ export function submitAnswer() {
     }
 
     if (isCorrect) {
-        console.log('Correct grid position!');
         selectedCell.classList.add('grid-cell--correct');
 
         fetch('/ledstrip/color', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ color: 96 })
-        }).then(r => r.json())
-            .then(data => console.log('LED strip green:', data));
+        }).then(r => r.json());
 
         stopHintTimer();
         stopSoundTimer();
 
         setTimeout(() => {
             fetch('/ledstrip/off', { method: 'POST' })
-                .then(r => r.json())
-                .then(data => console.log('LED strip off:', data));
+                .then(r => r.json());
 
             if (gridOverlay) {
                 gridOverlay.style.display = 'none';
@@ -162,20 +158,17 @@ export function submitAnswer() {
             Timer.start(120);
         }, 2000);
     } else {
-        console.log('Incorrect grid position');
         selectedCell.classList.add('grid-cell--incorrect');
 
         fetch('/ledstrip/color', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ color: 0 })
-        }).then(r => r.json())
-            .then(data => console.log('LED strip red:', data));
+        }).then(r => r.json());
 
         setTimeout(() => {
             fetch('/ledstrip/off', { method: 'POST' })
-                .then(r => r.json())
-                .then(data => console.log('LED strip off:', data));
+                .then(r => r.json());
 
             selectedCell.classList.remove('grid-cell--incorrect');
             Globals.set('gridAnswerCooldown', false);
@@ -184,7 +177,6 @@ export function submitAnswer() {
 }
 
 export function handleTimeout() {
-    console.log('Grid game timeout - showing correct answer');
 
     const currentQuiz = Globals.get('currentQuiz');
     const gridOverlay = document.getElementById('grid-overlay');

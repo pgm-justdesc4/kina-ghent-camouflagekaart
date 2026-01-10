@@ -83,7 +83,6 @@ function startCooldown() {
 
 async function playSound() {
     if (!isActive()) {
-        console.log('Game not active, sound button ignored');
         return;
     }
 
@@ -91,17 +90,14 @@ async function playSound() {
 
     const currentPhase = getCurrentPhase();
     if (currentPhase !== 'grid-game') {
-        console.log('Sound only available during grid game phase');
         return;
     }
 
     if (onCooldown) {
-        console.log('Sound on cooldown');
         return;
     }
 
     if (soundsUsed >= MAX_SOUNDS) {
-        console.log('All sounds already used');
         return;
     }
 
@@ -109,12 +105,10 @@ async function playSound() {
 
     const currentQuiz = getCurrentQuiz();
     if (!currentQuiz || !currentQuiz.sound) {
-        console.log('No quiz or sound available');
         return;
     }
 
     soundsUsed++;
-    console.log(`Sound used: ${soundsUsed}/${MAX_SOUNDS}`);
 
     updateSoundDisplay();
     startCooldown();
