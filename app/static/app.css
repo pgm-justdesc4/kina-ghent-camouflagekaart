@@ -866,14 +866,9 @@ body {
   position: relative;
 }
 
-.grid-cell:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
 .grid-cell--selected {
-  background-color: rgba(0, 152, 240, 0.5) !important;
-  border: 3px solid #0098f0 !important;
+  background-color: rgba(255, 153, 51, 0.3) !important;
+  border: 3px solid #ff9933 !important;
 }
 
 .grid-cell--correct {

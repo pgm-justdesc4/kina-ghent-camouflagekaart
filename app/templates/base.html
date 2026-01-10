@@ -17,18 +17,18 @@
 
   <!-- Websocket -->
   <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/websocket.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/websocket.js') }}"></script>
 
   <!-- Button handlers -->
-  <script src="{{ url_for('static', filename='js/buttons/soundButton.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/buttons/hintButton.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/buttons/selectButton.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/buttons/soundButton.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/buttons/hintButton.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/buttons/selectButton.js') }}"></script>
 
   <!-- Makey/Joystick handlers -->
-  <script src="{{ url_for('static', filename='js/makey/joystick.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/makey/continents.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/makey/joystick.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/makey/continents.js') }}"></script>
 
-  <!-- Main game logic -->
-  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+  <!-- Game logic -->
+  <script type="module" src="{{ url_for('static', filename='js/game/main.js') }}"></script>
 </body>
 </html>
