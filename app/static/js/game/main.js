@@ -87,11 +87,6 @@ export function getCurrentPhase() {
     return Globals.get('currentPhase');
 }
 
-// Initialize the game when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-        initialize();
-    });
-} else {
-    initialize();
-}
+// Initialize script
+initialize();
+
