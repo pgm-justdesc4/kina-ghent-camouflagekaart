@@ -40,7 +40,7 @@ Een interactieve educatieve installatie voor kinderen over camouflage in de natu
 - **Type:** WS2812B of compatibel (FastLED)
 - **Aantal:** 2 strips van 144 LEDs
 - **Functie:** Visuele feedback voor continent selectie
-- **Power:** Externe 5V voeding (niet via Arduino!)
+- **Power:** Externe 5V voeding
 - **Kleuren:** HSV kleuren per continent (data.json)
 
 #### 4. **Fysieke Knoppen**
