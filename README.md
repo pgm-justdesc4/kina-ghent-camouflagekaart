@@ -5,7 +5,7 @@ Een interactieve educatieve installatie voor kinderen over camouflage in de natu
 ## Tech Stack
 
 ### Hardware
-- **Raspberry Pi** - Hoofdcomputer die de applicatie draait
+- **Raspberry Pi** - Controller die de applicatie draait
 - **Arduino** - Bestuurt LED-strips en fysieke knoppen
 - **MakeyMakey** - Joystick en continenten
 - **LED Strips** - 2x 144 LED strips (FastLED library)
