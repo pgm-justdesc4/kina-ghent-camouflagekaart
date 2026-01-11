@@ -3,25 +3,10 @@ from app.services.arduino import set_button_callback, set_button2_callback, set_
 from app import socketio
 import wave
 import time
-import json
-import random
 
 AUDIO_FILE = ''
 
 bp = Blueprint('main', __name__)
-
-# Load game data
-def load_game_data():
-    data_path = current_app.root_path + '/static/data/data.json'
-    with open(data_path, 'r') as f:
-        return json.load(f)
-
-def get_random_quiz(continent_key):
-    game_data = load_game_data()
-    if continent_key not in game_data['continents']:
-        return None
-    quizzes = game_data['continents'][continent_key]['quizzes']
-    return random.choice(quizzes) if quizzes else None
 
 _app = None
 _last_button_press = 0
