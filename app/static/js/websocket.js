@@ -2,7 +2,6 @@ import { handleButtonPress as handleSoundButton } from './buttons/soundButton.js
 import { handleButtonPress as handleHintButton } from './buttons/hintButton.js';
 import { handleButtonPress as handleSelectButton } from './buttons/selectButton.js';
 
-// WebSocket for arduino button events
 const socket = io({
     reconnection: true,
     reconnectionDelay: 500,

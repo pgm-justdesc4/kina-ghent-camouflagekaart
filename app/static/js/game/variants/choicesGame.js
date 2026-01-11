@@ -2,7 +2,7 @@ import * as Globals from '../globalVariables.js';
 import * as Screens from '../screens.js';
 import * as Inactivity from '../inactivity.js';
 import * as Timer from '../timer.js'; import { stopHintTimer } from '../../buttons/hintButton.js';
-// Callback will be set by phases module
+
 let phaseCallback = null;
 
 export function setPhaseCallback(callback) {

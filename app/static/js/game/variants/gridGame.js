@@ -5,7 +5,6 @@ import * as Timer from '../timer.js';
 import { resetHints, stopHintTimer } from '../../buttons/hintButton.js';
 import { resetSounds, stopSoundTimer } from '../../buttons/soundButton.js';
 
-// Callback will be set by phases module
 let phaseCallback = null;
 
 export function setPhaseCallback(callback) {

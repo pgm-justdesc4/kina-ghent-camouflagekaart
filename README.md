@@ -2,7 +2,7 @@
 
 Een interactieve educatieve installatie voor kinderen over camouflage in de natuur. Het project combineert een fysieke wereldkaart met LED-verlichting, Arduino-bediening en een webgebaseerde quiz-interface.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Hardware
 - **Raspberry Pi** - Hoofdcomputer die de applicatie draait
@@ -26,7 +26,7 @@ Een interactieve educatieve installatie voor kinderen over camouflage in de natu
 - **Jinja** - Template engine
 - **Socket.IO** - Websockets
 
-### Hardware Componenten
+## Hardware Componenten
 
 #### 1. **Raspberry Pi**
 - **Model:** Raspberry Pi
@@ -58,7 +58,7 @@ Een interactieve educatieve installatie voor kinderen over camouflage in de natu
 #### 6. **Display**
 - **Functie:** Weergave van quiz interface
 
-### Data toevoegen
+## Data toevoegen
 
 #### Stap 1: Bereid je afbeeldingen en audio voor
 
@@ -128,5 +128,5 @@ Open [/app/static/data/data.json](app/static/data/data.json) en voeg een nieuw q
 - **choices**: Array met 3 antwoordopties (de juiste + 2 foute)
 - **gridPosition**: Voor grid game - posities waar het dier zich bevind (0-12)
 
-### Auteurs
+## Auteurs
 Justin Descan, Bavo De Bondt, Jarno Pennoit, Mathijs De Langhe

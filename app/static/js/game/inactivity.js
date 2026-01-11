@@ -1,6 +1,5 @@
 import * as Globals from './globalVariables.js';
 
-// Will be set by main.js to avoid circular dependency
 let endGameCallback = null;
 
 export function setEndGameCallback(callback) {

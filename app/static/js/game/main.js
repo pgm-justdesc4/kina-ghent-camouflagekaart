@@ -59,7 +59,6 @@ export function endGame(targetPhase = 'main-menu', keepContinent = false) {
 }
 
 export async function initialize() {
-    // Set up circular dependency callbacks
     Inactivity.setEndGameCallback(endGame);
     Timer.setCallbacks(Phases.setPhase, GameChoices.handleTimeout, GameGrid.handleTimeout);
     GameGrid.setPhaseCallback(Phases.setPhase);

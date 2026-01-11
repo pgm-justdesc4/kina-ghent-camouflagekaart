@@ -1,6 +1,5 @@
 import * as Globals from './globalVariables.js';
 
-// Callbacks will be set by phases module to avoid circular dependency
 let setPhaseCallback = null;
 let handleQuizTimeoutCallback = null;
 let handleGridTimeoutCallback = null;

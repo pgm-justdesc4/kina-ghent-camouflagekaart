@@ -5,7 +5,6 @@ import * as Data from './data.js';
 import * as GameGrid from './variants/gridGame.js';
 import * as Joystick from '../makey/joystick.js';
 
-// Callbacks will be set by main.js
 let startGameCallback = null;
 let endGameCallback = null;
 
