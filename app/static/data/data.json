@@ -87,7 +87,8 @@
             "Panda",
             "Reuzenmiereneter",
             "Wasbeer"
-          ]
+          ],
+          "gridPosition": [7,11]
         },
         {
           "id": 2,
@@ -106,7 +107,8 @@
             "Sneeuwpanter",
             "IJsbeer",
             "Arctische vos"
-          ]
+          ],
+          "gridPosition": [6,10]
         },
         {
           "id": 3,
@@ -125,7 +127,8 @@
             "Spookkrab",
             "Kluizenaarskreeft",
             "Zeester"
-          ]
+          ],
+          "gridPosition": 6
         },
         {
           "id": 4,
@@ -144,7 +147,8 @@
             "Bengaalse tijger",
             "Leeuw",
             "Luipaard"
-          ]
+          ],
+          "gridPosition": [7,8,12]
         }
       ]
     },
@@ -169,7 +173,8 @@
             "Goudplevier",
             "Graspieper",
             "Kievit"
-          ]
+          ],
+          "gridPosition": 6
         },
         {
           "id": 2,
@@ -188,7 +193,8 @@
             "Nachtzwaluw",
             "Uil",
             "Muis"
-          ]
+          ],
+          "gridPosition": [6,7]
         },
         {
           "id": 3,
@@ -207,7 +213,8 @@
             "Paarse strandloper",
             "Kleine plevier",
             "Bonte strandloper"
-          ]
+          ],
+          "gridPosition": 7
         },
         {
           "id": 4,
@@ -226,7 +233,8 @@
             "Zonnespin",
             "Wolfspider",
             "Kleine trilspin"
-          ]
+          ],
+          "gridPosition": 7
         },
         {
           "id": 5,
@@ -245,7 +253,8 @@
             "Vos",
             "Wolf",
             "Hond"
-          ]
+          ],
+          "gridPosition": 6
         }
       ]
     },
@@ -270,7 +279,8 @@
             "Padhagedis",
             "Kameleon",
             "Leguaan"
-          ]
+          ],
+          "gridPosition": [1,2,6]
         },
         {
           "id": 2,
@@ -289,7 +299,8 @@
             "Kolibrie",
             "Pauw",
             "Toekan"
-          ]
+          ],
+          "gridPosition": 6
         },
         {
           "id": 3,
@@ -308,7 +319,8 @@
             "Rode Lynx",
             "Bobcat",
             "Serval"
-          ]
+          ],
+          "gridPosition": 10
         },
         {
           "id": 4,
@@ -327,7 +339,8 @@
             "Sneeuwuil",
             "Arctische uil",
             "Bosuil"
-          ]
+          ],
+          "gridPosition": [7,11]
         }
       ]
     },
@@ -352,7 +365,8 @@
             "Jaguar",
             "Luipaard",
             "Cheetah"
-          ]
+          ],
+          "gridPosition": [7,8,11]
         },
         {
           "id": 2,
@@ -371,7 +385,8 @@
             "Koperkop",
             "Boa constrictor",
             "Anaconda"
-          ]
+          ],
+          "gridPosition": [6,7]
         },
         {
           "id": 3,
@@ -390,7 +405,8 @@
             "Pijlgifkikker",
             "Boomkikker",
             "Rana"
-          ]
+          ],
+          "gridPosition": 11
         }
       ]
     },
@@ -415,7 +431,8 @@
             "Bladstaartsalamander",
             "Kikker",
             "Salamander"
-          ]
+          ],
+          "gridPosition": [1,2,3,8]
         },
         {
           "id": 2,
@@ -434,7 +451,8 @@
             "Koala",
             "Kangoeroe",
             "Wombat"
-          ]
+          ],
+          "gridPosition": [6,10]
         },
         {
           "id": 3,
@@ -453,7 +471,8 @@
             "Steenvis",
             "Kogelvis",
             "Koraalduivel"
-          ]
+          ],
+          "gridPosition": [6,7]
         }
       ]
     },
@@ -478,7 +497,8 @@
             "Poolvos",
             "IJsbeer",
             "Arctische wolf"
-          ]
+          ],
+          "gridPosition": 7
         },
         {
           "id": 2,
@@ -497,7 +517,8 @@
             "Sneeuwstormvogel",
             "Albatros",
             "Pinguïn"
-          ]
+          ],
+          "gridPosition": 7
         }
       ]
     }
