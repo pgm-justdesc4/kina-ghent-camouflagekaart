@@ -14,17 +14,27 @@ except ImportError:
 def _find_arduino_port():
     import subprocess
     ports = sorted(glob.glob('/dev/ttyUSB*') + glob.glob('/dev/ttyACM*'))
+    print(f"Available ports: {ports}")
     
-    # Look for ATMEL device (arduino)
+    # Look for arduino
     for port in ports:
         try:
             result = subprocess.run(['udevadm', 'info', '-q', 'property', '-n', port], 
                                   capture_output=True, text=True, timeout=2)
-            if 'ID_VENDOR=ATMEL' in result.stdout or 'ID_VENDOR=Atmel' in result.stdout:
+            vendor = result.stdout
+            if any(v in vendor for v in ('ID_VENDOR=ATMEL', 'ID_VENDOR=Atmel',
+                                         'ID_VENDOR=Arduino', 'ID_VENDOR_ID=2341')):
+                print(f"Arduino found on: {port}")
                 return port
         except Exception as e:
             print(f"Error checking {port}: {e}")
     
+    # Fallback
+    if ports:
+        print(f"No vendor match found, falling back to first port: {ports[0]}")
+        return ports[0]
+    
+    print("No Arduino port found!")
     return None
 
 
